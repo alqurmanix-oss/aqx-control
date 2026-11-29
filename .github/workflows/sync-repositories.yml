@@ -19,7 +19,7 @@ jobs:
 
       - name: Fetch all repositories visible to the owner token
         env:
-          AQX_REPOS_TOKEN: \${{ secrets.AQX_REPOS_TOKEN }}
+          AQX_REPOS_TOKEN: ${{ secrets.AQX_REPOS_TOKEN }}
           OWNER: alqurmanix-oss
         run: |
           node <<'NODE'
