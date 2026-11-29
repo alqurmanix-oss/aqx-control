@@ -1,0 +1,158 @@
+{
+  "owner": "alqurmanix-oss",
+  "generated_at": "2026-11-29T13:21:56.223Z",
+  "repositories": [
+    {
+      "name": "alqurmanix",
+      "full_name": "alqurmanix-oss/alqurmanix",
+      "private": true,
+      "description": "مستودع رئيسي",
+      "html_url": "https://github.com/alqurmanix-oss/alqurmanix",
+      "default_branch": "main"
+    },
+    {
+      "name": "temp-mail",
+      "full_name": "alqurmanix-oss/temp-mail",
+      "private": false,
+      "description": "البريد المؤقت",
+      "html_url": "https://github.com/alqurmanix-oss/temp-mail",
+      "default_branch": "main"
+    },
+    {
+      "name": "alqurmani-x-",
+      "full_name": "alqurmanix-oss/alqurmani-x-",
+      "private": false,
+      "description": "الاشتراكات وتسجيل الدخول",
+      "html_url": "https://github.com/alqurmanix-oss/alqurmani-x-",
+      "default_branch": "main"
+    },
+    {
+      "name": "hab_alqurmanix",
+      "full_name": "alqurmanix-oss/hab_alqurmanix",
+      "private": false,
+      "description": "موقع / مشروع",
+      "html_url": "https://github.com/alqurmanix-oss/hab_alqurmanix",
+      "default_branch": "main"
+    },
+    {
+      "name": "ramadan.alqurmanix",
+      "full_name": "alqurmanix-oss/ramadan.alqurmanix",
+      "private": false,
+      "description": "مشروع رمضان",
+      "html_url": "https://github.com/alqurmanix-oss/ramadan.alqurmanix",
+      "default_branch": "main"
+    },
+    {
+      "name": "aqx-food",
+      "full_name": "alqurmanix-oss/aqx-food",
+      "private": false,
+      "description": "مشروع الطعام",
+      "html_url": "https://github.com/alqurmanix-oss/aqx-food",
+      "default_branch": "main"
+    },
+    {
+      "name": "aqx-images",
+      "full_name": "alqurmanix-oss/aqx-images",
+      "private": false,
+      "description": "أصول الصور",
+      "html_url": "https://github.com/alqurmanix-oss/aqx-images",
+      "default_branch": "main"
+    },
+    {
+      "name": "aqx-control",
+      "full_name": "alqurmanix-oss/aqx-control",
+      "private": false,
+      "description": "مركز التحكم",
+      "html_url": "https://github.com/alqurmanix-oss/aqx-control",
+      "default_branch": "main"
+    },
+    {
+      "name": "go.alqurmanix-",
+      "full_name": "alqurmanix-oss/go.alqurmanix-",
+      "private": false,
+      "description": "روابط / تحويل",
+      "html_url": "https://github.com/alqurmanix-oss/go.alqurmanix-",
+      "default_branch": "main"
+    },
+    {
+      "name": "favorites.alqurmanix",
+      "full_name": "alqurmanix-oss/favorites.alqurmanix",
+      "private": false,
+      "description": "المفضلة",
+      "html_url": "https://github.com/alqurmanix-oss/favorites.alqurmanix",
+      "default_branch": "main"
+    },
+    {
+      "name": "wallet",
+      "full_name": "alqurmanix-oss/wallet",
+      "private": false,
+      "description": "محفظة AQX",
+      "html_url": "https://github.com/alqurmanix-oss/wallet",
+      "default_branch": "main"
+    },
+    {
+      "name": "aqx-main-website",
+      "full_name": "alqurmanix-oss/aqx-main-website",
+      "private": false,
+      "description": "الموقع الرئيسي",
+      "html_url": "https://github.com/alqurmanix-oss/aqx-main-website",
+      "default_branch": "main"
+    },
+    {
+      "name": "search",
+      "full_name": "alqurmanix-oss/search",
+      "private": false,
+      "description": "البحث",
+      "html_url": "https://github.com/alqurmanix-oss/search",
+      "default_branch": "main"
+    },
+    {
+      "name": "aqx-brand-assets",
+      "full_name": "alqurmanix-oss/aqx-brand-assets",
+      "private": false,
+      "description": "هوية العلامة",
+      "html_url": "https://github.com/alqurmanix-oss/aqx-brand-assets",
+      "default_branch": "main"
+    },
+    {
+      "name": "AQX-Market",
+      "full_name": "alqurmanix-oss/AQX-Market",
+      "private": false,
+      "description": "السوق والإعلانات المبوبة",
+      "html_url": "https://github.com/alqurmanix-oss/AQX-Market",
+      "default_branch": "main"
+    },
+    {
+      "name": "aqx-voice-engine",
+      "full_name": "alqurmanix-oss/aqx-voice-engine",
+      "private": false,
+      "description": "محرك الصوت",
+      "html_url": "https://github.com/alqurmanix-oss/aqx-voice-engine",
+      "default_branch": "main"
+    },
+    {
+      "name": "support.favorites",
+      "full_name": "alqurmanix-oss/support.favorites",
+      "private": false,
+      "description": "دعم المفضلة",
+      "html_url": "https://github.com/alqurmanix-oss/support.favorites",
+      "default_branch": "main"
+    },
+    {
+      "name": "developers.favorites",
+      "full_name": "alqurmanix-oss/developers.favorites",
+      "private": false,
+      "description": "بوابة المطورين",
+      "html_url": "https://github.com/alqurmanix-oss/developers.favorites",
+      "default_branch": "main"
+    },
+    {
+      "name": "food",
+      "full_name": "alqurmanix-oss/food",
+      "private": false,
+      "description": "خدمات الطعام",
+      "html_url": "https://github.com/alqurmanix-oss/food",
+      "default_branch": "main"
+    }
+  ]
+}
