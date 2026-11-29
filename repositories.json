@@ -1,10 +1,10 @@
 {
   "owner": "alqurmanix-oss",
-  "generated_at": "2026-11-29T14:58:51.766Z",
+  "generated_at": "2026-11-29T15:10:08.988Z",
   "totals": {
-    "all": 19,
+    "all": 20,
     "public": 19,
-    "private": 0
+    "private": 1
   },
   "repositories": [
     {
@@ -26,6 +26,16 @@
       "default_branch": "main",
       "updated_at": "2026-11-12T11:22:44Z",
       "language": "HTML"
+    },
+    {
+      "name": "alqurmanix",
+      "full_name": "alqurmanix-oss/alqurmanix",
+      "private": true,
+      "description": "مستودع خاص",
+      "html_url": "https://github.com/alqurmanix-oss/alqurmanix",
+      "default_branch": "main",
+      "updated_at": null,
+      "language": null
     },
     {
       "name": "aqx-brand-assets",
