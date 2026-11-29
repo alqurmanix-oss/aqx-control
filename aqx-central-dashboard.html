@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>AQX | لوحة التحكم المركزية للإدارة</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#263b57;--text:#edf4ff;--muted:#9fb0c8;--accent:#54d6a0;--blue:#6da9ff;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#183455 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#08111fdc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
+.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:1px solid var(--line);background:#15263c;color:var(--text);padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:wait}
+main{max-width:1400px;margin:auto;padding:28px clamp(14px,3vw,38px) 60px}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px}h1{margin:7px 0;font-size:clamp(24px,4vw,38px)}.sub{color:var(--muted);margin:0;line-height:1.8}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:30px;font-weight:900;margin-top:10px;overflow-wrap:anywhere}.section{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}h2{font-size:18px;margin:0}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel-title{font-weight:800;margin-bottom:12px}.data{white-space:pre-wrap;overflow-wrap:anywhere;color:#c8d7ec;font-size:12px;line-height:1.7;max-height:360px;overflow:auto;background:#091423;border:1px solid #20344d;padding:12px;border-radius:10px;direction:ltr;text-align:left}
+.notice{margin-top:18px;padding:13px 15px;border-radius:12px;background:#10283a;border:1px solid #28506a;color:#c9e7f8;line-height:1.7}.error{background:#351824;border-color:#713348;color:#ffd9df}.loading{opacity:.65}
+footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.metric{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AQX<small>CENTRAL ADMINISTRATION</small></div><div class="actions"><button id="refresh">تحديث البيانات</button><button id="logout">تسجيل الخروج الآمن</button></div></header>
+<main>
+ <div class="welcome"><div><div class="eyebrow">لوحة الإدارة المركزية</div><h1>مركز قيادة AQX</h1><p class="sub">متابعة الأنظمة والمشروعات والمنصات والمهام والأحداث من نقطة إدارة واحدة.</p></div><div class="status"><span class="dot"></span><span id="sessionState">التحقق من الجلسة...</span></div></div>
+ <div id="message" class="notice" role="status">جارٍ تحميل بيانات المحرك...</div>
+ <section class="grid" aria-label="ملخص النظام">
+  <article class="card"><div class="metric-label">المشروعات</div><div class="metric" id="projectsCount">—</div></article>
+  <article class="card"><div class="metric-label">المنصات</div><div class="metric" id="platformsCount">—</div></article>
+  <article class="card"><div class="metric-label">النطاقات</div><div class="metric" id="domainsCount">—</div></article>
+  <article class="card"><div class="metric-label">المهام</div><div class="metric" id="tasksCount">—</div></article>
+ </section>
+ <section class="section"><div class="section-head"><h2>بيانات مركز القيادة</h2><span class="eyebrow">LIVE ENGINE DATA</span></div>
+  <div class="panels">
+   <article class="card"><div class="panel-title">ملخص المحرك — overview</div><pre class="data" id="overviewData">بانتظار البيانات...</pre></article>
+   <article class="card"><div class="panel-title">الأحداث الأخيرة</div><pre class="data" id="eventsData">بانتظار البيانات...</pre></article>
+   <article class="card"><div class="panel-title">المشروعات</div><pre class="data" id="projectsData">بانتظار البيانات...</pre></article>
+   <article class="card"><div class="panel-title">المنصات والنطاقات والمهام</div><pre class="data" id="resourcesData">بانتظار البيانات...</pre></article>
+  </div>
+ </section>
+ <div class="notice">هذه اللوحة تستخدم جلسة الإدارة الصادرة من محرك AQX. لا تعرض أي بيانات إذا فشل التحقق من الجلسة أو انتهت صلاحيتها.</div>
+</main>
+<footer>AQX CONTROL · PRIVATE ADMIN CONSOLE</footer>
+<script>
+(() => {
+ "use strict";
+ const API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
+ const TOKEN_KEY="aqx_admin_session_token", EXP_KEY="aqx_admin_session_expires_at";
+ const $=id=>document.getElementById(id);
+ let busy=false;
+ function clearSession(){localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY);}
+ function deny(){clearSession();location.replace("aqx-admin-login.html");}
+ async function call(action,payload={}){
+  const token=localStorage.getItem(TOKEN_KEY)||"";
+  const exp=Date.parse(localStorage.getItem(EXP_KEY)||"");
+  if(!/^[a-f0-9]{64}$/.test(token)||!Number.isFinite(exp)||exp<=Date.now())throw new Error("انتهت جلسة الإدارة أو أنها غير صالحة.");
+  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
+  const body=await res.json().catch(()=>null);
+  if(!res.ok||body?.ok!==true){if(res.status===401)throw Object.assign(new Error("تم رفض جلسة الإدارة."),{unauthorized:true});throw new Error(body?.error||"تعذر الاتصال بمحرك الإدارة.");}
+  return body.data??body;
+ }
+ function pretty(v){return JSON.stringify(v,null,2);}
+ function countFrom(obj,keys){for(const k of keys){if(Array.isArray(obj?.[k]))return obj[k].length;if(Number.isFinite(obj?.[k]))return obj[k];}return "—";}
+ async function refresh(){
+  if(busy)return;busy=true;$("refresh").disabled=true;$("message").classList.remove("error");$("message").textContent="جارٍ التحقق من الجلسة وجلب البيانات...";
+  try{
+   const overview=await call("overview");
+   $("overviewData").textContent=pretty(overview);
+   const results=await Promise.allSettled([call("projects.list"),call("platforms.list"),call("domains.list"),call("tasks.list"),call("events.list")]);
+   if(results.some(x=>x.status==="rejected"&&x.reason?.unauthorized))throw Object.assign(new Error("الجلسة لم تعد صالحة."),{unauthorized:true});
+   const val=i=>results[i].status==="fulfilled"?results[i].value:{error:String(results[i].reason?.message||"تعذر تحميل القسم")};
+   const projects=val(0),platforms=val(1),domains=val(2),tasks=val(3),events=val(4);
+   $("projectsCount").textContent=countFrom(projects,["projects","items","data","count"]);
+   $("platformsCount").textContent=countFrom(platforms,["platforms","items","data","count"]);
+   $("domainsCount").textContent=countFrom(domains,["domains","items","data","count"]);
+   $("tasksCount").textContent=countFrom(tasks,["tasks","items","data","count"]);
+   $("projectsData").textContent=pretty(projects);
+   $("eventsData").textContent=pretty(events);
+   $("resourcesData").textContent=pretty({platforms,domains,tasks});
+   $("sessionState").textContent="جلسة الإدارة مؤكدة";
+   $("message").textContent="تم التحقق من الجلسة والاتصال بمحرك AQX. قد تظهر أقسام منفردة كغير متاحة إذا تعذر تحميلها.";
+  }catch(e){
+   if(e.unauthorized){deny();return;}
+   $("message").classList.add("error");$("message").textContent="تعذر تحميل لوحة الإدارة: "+e.message;
+   $("sessionState").textContent="تعذر التحقق";
+  }finally{busy=false;$("refresh").disabled=false;}
+ }
+ $("refresh").addEventListener("click",refresh);
+ $("logout").addEventListener("click",async()=>{try{await call("auth.logout");}catch{}clearSession();location.replace("aqx-admin-login.html");});
+ addEventListener("pageshow",()=>{if(!busy)refresh();});
+ addEventListener("focus",()=>{if(!busy)refresh();});
+ refresh();
+})();
+</script>
+</body></html>
