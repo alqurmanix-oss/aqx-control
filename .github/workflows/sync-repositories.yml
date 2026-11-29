@@ -67,6 +67,9 @@ jobs:
           console.log('Token OAuth scopes: ' + (privateProbe.headers.get('x-oauth-scopes') || 'not exposed'));
           console.log('Accepted GitHub permissions: ' + (privateProbe.headers.get('x-accepted-github-permissions') || 'not exposed'));
           await privateProbe.arrayBuffer();
+          if (privateProbe.status !== 200) {
+            throw new Error('The Actions token cannot access the known private repository (HTTP ' + privateProbe.status + '). Refusing to publish an incomplete repository index. Update AQX_REPOS_TOKEN to a credential that has access to all required repositories.');
+          }
 
           // Include all user affiliations, then retain only repositories owned by AQX.
             // Follow every page; do not rely on a hard-coded private-repository name.
