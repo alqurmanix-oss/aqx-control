@@ -30,7 +30,7 @@ main{max-width:1440px;margin:auto;padding:26px clamp(14px,3vw,38px) 55px}.header
 </nav>
 <div class="banner" id="notice"><div>ⓘ</div><div><strong>جارٍ التحقق من جلسة الإدارة...</strong><br>يتم تحميل البيانات من محرك AQX وقاعدة البيانات.</div></div>
 <section id="view-overview">
-<div class="panel"><div class="panelhead"><div><h2>مزامنة ملفات جميع المستودعات</h2><p class="muted">يجلب عدد الملفات الفعلي لكل مستودع مرتبط، ويحدّث الإجمالي في النظرة العامة.</p></div><button class="btn primary" id="syncAllFilesBtn">مزامنة إحصائيات الملفات</button></div><div id="syncAllStatus" class="muted">لم تتم مزامنة ملفات المستودعات بعد.</div></div>
+<div class="panel"><div class="panelhead"><div><h2>مزامنة ملفات جميع المستودعات</h2><p class="muted">يجلب عدد الملفات الفعلي لكل مستودع مرتبط، ويحدّث الإجمالي في النظرة العامة.</p></div><button class="btn primary" id="syncAllFilesBtn">تحديث فهرسة الملفات وروابط الصفحات الحية</button></div><div id="syncAllStatus" class="muted">لم تتم مزامنة ملفات المستودعات بعد.</div></div>
 <div class="stats">
 <div class="stat"><span>حسابات GitHub</span><b id="statAccounts">—</b><small>حسابات مرتبطة فعليًا</small></div>
 <div class="stat"><span>المستودعات الكلية</span><b id="statAll">—</b><small>من السجلات المحفوظة</small></div>
@@ -111,7 +111,7 @@ $("syncAllFilesBtn").addEventListener("click",async()=>{
   const latest=await fresh.json();if(fresh.ok&&latest.ok){data=latest;renderOverview();renderAccounts();renderRepos();}
   status.textContent=failed?"تمت مزامنة "+total+" مستودعًا، وتوجد مستودعات تعذر جلب ملفاتها. راجع صلاحيات GitHub ثم أعد المحاولة.":"اكتملت المزامنة. تمت مزامنة "+total+" مستودعًا جديدًا، وإجمالي الملفات: "+Number(data.stats.files||0).toLocaleString("ar-EG")+".";
  }catch(error){status.textContent=error.message||"حدث خطأ أثناء المزامنة.";}
- finally{button.disabled=false;button.textContent="إعادة مزامنة الملفات غير المفهرسة";}
+ finally{button.disabled=false;button.textContent="إعادة تحديث الملفات وروابط Pages";}
 });
 
 function globalLiveUrl(file, repository){const base=repository&&repository.metadata&&repository.metadata.pages_url;if(!base||!["html","htm"].includes(String(file.extension||"").toLowerCase()))return null;const parts=String(file.path||"").split("/").map(encodeURIComponent);if(["index.html","index.htm"].includes((parts[parts.length-1]||"").toLowerCase()))parts.pop();return String(base).replace(/\/$/,"")+(parts.length?"/"+parts.join("/")+"/":"/");}
