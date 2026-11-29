@@ -315,8 +315,7 @@ async function issueAdminSession(firebaseUser){
 }
 async function validateAdminSession(){
   const token=localStorage.getItem(ADMIN_SESSION_KEY)||"";
-  const expiry=Date.parse(localStorage.getItem(ADMIN_SESSION_EXPIRY_KEY)||"");
-  if(!token||!Number.isFinite(expiry)||expiry<=Date.now()){clearAdminSession();return false;}
+  if(!/^[a-f0-9]{64}$/.test(token)){clearAdminSession();return false;}
   try{await engineCall("overview",{},token);return true;}
   catch(error){clearAdminSession();return false;}
 }
@@ -374,7 +373,7 @@ $("loginForm").addEventListener("submit",async e=>{
     showModal({tag:"SESSION ACTIVE",title:"تم التحقق وتفعيل جلسة الإدارة",
       html:`<p class="small">تم اعتماد الهوية وإصدار جلسة محفوظة في قاعدة AQX.</p>
             <div class="gen">AQX CONTROL</div>
-            <p class="role">جلسة الإدارة نشطة ومتحقق منها عبر المحرك<br>تنتهي: ${new Date(issued.expires_at).toLocaleString("ar-EG")}</p>
+            <p class="role">جلسة الإدارة نشطة ومتحقق منها عبر المحرك<br>تُغلق تلقائيًا بعد 15 دقيقة خمول متواصل.</p>
             <div class="bar run"><i></i></div><p class="small">جاري التحويل إلى الفحص الأمني…</p>`});
     mcard.insertAdjacentHTML("afterbegin",`<button class="voice" id="vBtn" aria-label="إعادة الترحيب الصوتي"><i class="fa-solid fa-volume-high"></i></button>`);
     $("vBtn").onclick=()=>speak(WELCOME);
