@@ -36,6 +36,16 @@
   <section class="panel">
    <h2>إرسال إشعار الأيقونة</h2><p class="hint">جهّز إشعار الأيقونة وحدد الجمهور المستهدف. هذه الصفحة مخصصة لإشعارات الأيقونة لحساب AQX الموحد.</p>
    <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option>جميع مستخدمي AQX</option><option>مستخدم محدد</option><option>مجموعة محددة</option></select></div>
+   <div class="field"><label for="targetCountry">الدولة</label><input id="targetCountry" type="text" maxlength="100" placeholder="كل الدول — أو اكتب اسم الدولة / رمزها"></div>
+   <div class="field"><label for="targetGender">الجنس</label><select id="targetGender"><option value="all">كل الأجناس</option><option value="male">ذكر</option><option value="female">أنثى</option><option value="unspecified">غير محدد</option></select></div>
+   <div class="field">
+    <label>العمر (من — إلى)</label>
+    <div class="row">
+     <input id="ageMin" type="number" min="0" max="120" inputmode="numeric" placeholder="أقل عمر">
+     <input id="ageMax" type="number" min="0" max="120" inputmode="numeric" placeholder="أكبر عمر">
+    </div>
+   </div>
+   <div class="field"><label for="targetCategory">الفئة المستهدفة</label><input id="targetCategory" type="text" maxlength="120" placeholder="كل الفئات — أو اكتب اسم الفئة"></div>
    <div class="field"><label for="title">عنوان الإشعار</label><input id="title" maxlength="120" placeholder="اكتب عنوانًا واضحًا للإشعار"></div>
    <div class="field"><label for="message">نص الإشعار</label><textarea id="message" maxlength="2000" placeholder="اكتب تفاصيل الإشعار هنا..."></textarea></div>
    <div class="actions"><button class="btn" type="button" id="previewBtn">معاينة الإشعار</button><button class="btn primary" type="button" disabled title="يتطلب ربط محرك الإشعارات">إرسال الإشعار</button></div>
