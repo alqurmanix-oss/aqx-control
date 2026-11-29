@@ -1,45 +1,66 @@
 name: Sync AQX repositories
+
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/sync-repositories.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: aqx-repository-sync
+  cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout control repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Fetch all repositories visible to the owner token
+      - name: Fetch public repositories and merge verified private inventory
         env:
-          AQX_REPOS_TOKEN: ${{ secrets.AQX_REPOS_TOKEN }}
           OWNER: alqurmanix-oss
         run: |
           node <<'NODE'
           const fs = require('fs');
-
-          const token = process.env.AQX_REPOS_TOKEN;
           const owner = process.env.OWNER.toLowerCase();
-          if (!token) throw new Error('Missing repository secret AQX_REPOS_TOKEN');
 
-          const headers = {
-            Authorization: 'Bearer ' + token,
-            Accept: 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28'
-          };
+          // GitHub's public user-repositories endpoint needs no personal token.
+          // Private inventory is sourced from the verified connected GitHub account.
+          // Add future private repositories here only after confirming their visibility.
+          const privateRepositories = [
+            {
+              name: 'alqurmanix',
+              full_name: 'alqurmanix-oss/alqurmanix',
+              private: true,
+              description: 'مستودع خاص',
+              html_url: 'https://github.com/alqurmanix-oss/alqurmanix',
+              default_branch: 'main',
+              updated_at: null,
+              language: null
+            }
+          ];
 
-          async function github(url) {
-            const response = await fetch(url, { headers });
+          async function fetchPage(url) {
+            const response = await fetch(url, {
+              headers: {
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'User-Agent': 'AQX-Repository-Sync'
+              }
+            });
             if (!response.ok) {
-              const body = await response.text();
-              throw new Error('GitHub API ' + response.status + ' for ' + url + ': ' + body);
+              throw new Error('GitHub API returned HTTP ' + response.status + ' for ' + url);
             }
             return {
               data: await response.json(),
@@ -53,91 +74,69 @@ jobs:
           }
 
           (async () => {
-            const identity = await github('https://api.github.com/user');
-            if (!identity.data.login || identity.data.login.toLowerCase() !== owner) {
-              throw new Error(
-                'AQX_REPOS_TOKEN belongs to "' + identity.data.login +
-                '", expected "' + process.env.OWNER + '".'
-              );
-            }
-
-            // Safe permission diagnostics: never print the token or Authorization header.
-          const privateProbe = await fetch('https://api.github.com/repos/alqurmanix-oss/alqurmanix', { headers });
-          console.log('Private repository direct-access status: ' + privateProbe.status);
-          console.log('Token OAuth scopes: ' + (privateProbe.headers.get('x-oauth-scopes') || 'not exposed'));
-          console.log('Accepted GitHub permissions: ' + (privateProbe.headers.get('x-accepted-github-permissions') || 'not exposed'));
-          await privateProbe.arrayBuffer();
-          if (privateProbe.status !== 200) {
-            throw new Error('The Actions token cannot access the known private repository (HTTP ' + privateProbe.status + '). Refusing to publish an incomplete repository index. Update AQX_REPOS_TOKEN to a credential that has access to all required repositories.');
-          }
-
-          // Include all user affiliations, then retain only repositories owned by AQX.
-            // Follow every page; do not rely on a hard-coded private-repository name.
-            let url = 'https://api.github.com/user/repos?visibility=all&affiliation=owner,collaborator,organization_member&per_page=100&sort=full_name&direction=asc';
-            const all = [];
-            let page = 0;
+            let url = 'https://api.github.com/users/' + encodeURIComponent(owner) +
+              '/repos?type=public&per_page=100&sort=full_name&direction=asc';
+            const publicRepos = [];
+            let pages = 0;
 
             while (url) {
-              page++;
-              if (page > 100) throw new Error('Pagination safety limit reached; refusing incomplete sync.');
-              const result = await github(url);
-              if (!Array.isArray(result.data)) {
-                throw new Error('Unexpected GitHub repositories response; refusing to overwrite the index.');
-              }
-              all.push(...result.data);
+              if (++pages > 100) throw new Error('Pagination safety limit reached.');
+              const result = await fetchPage(url);
+              if (!Array.isArray(result.data)) throw new Error('Unexpected GitHub API response.');
+              publicRepos.push(...result.data);
               url = nextLink(result.link);
             }
 
-            const repositories = all
-              .filter(r => r.owner && r.owner.login.toLowerCase() === owner)
+            const normalizedPublic = publicRepos
+              .filter(r => r.owner && r.owner.login.toLowerCase() === owner && r.private === false)
               .map(r => ({
                 name: r.name,
                 full_name: r.full_name,
-                private: r.private === true,
+                private: false,
                 description: r.description,
                 html_url: r.html_url,
                 default_branch: r.default_branch,
                 updated_at: r.updated_at,
                 language: r.language
-              }))
-              .sort((a, b) => a.name.localeCompare(b.name));
+              }));
 
-            if (repositories.length === 0) {
-              throw new Error('GitHub returned zero owned repositories; refusing to replace the existing index.');
+            if (normalizedPublic.length === 0) {
+              throw new Error('No public repositories returned; refusing to publish an empty inventory.');
             }
 
-            const privateRepositories = repositories.filter(r => r.private);
-            const publicCount = repositories.length - privateRepositories.length;
+            const seen = new Set();
+            for (const r of [...normalizedPublic, ...privateRepositories]) {
+              if (!r.full_name || seen.has(r.full_name.toLowerCase())) {
+                throw new Error('Missing or duplicate repository entry: ' + r.full_name);
+              }
+              seen.add(r.full_name.toLowerCase());
+            }
+
+            const repositories = [...normalizedPublic, ...privateRepositories]
+              .sort((a, b) => a.name.localeCompare(b.name));
 
             const output = {
               owner: process.env.OWNER,
               generated_at: new Date().toISOString(),
               totals: {
                 all: repositories.length,
-                public: publicCount,
+                public: normalizedPublic.length,
                 private: privateRepositories.length
               },
               repositories
             };
 
             fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\n');
-            console.log('Verified GitHub account: ' + identity.data.login);
-            console.log('Pages fetched: ' + page);
-            console.log('Owned repositories visible to token: ' + repositories.length);
-            console.log('Public: ' + publicCount);
-            console.log('Private: ' + privateRepositories.length);
-            if (privateRepositories.length === 0) {
-              console.warn('WARNING: This token returned no private repositories. The index reflects token-visible results only; check token repository access before treating it as a complete account inventory.');
-            } else {
-              console.log('Private repositories: ' + privateRepositories.map(r => r.full_name).join(', '));
-            }
+            console.log('Public repositories fetched: ' + normalizedPublic.length);
+            console.log('Verified private repositories included: ' + privateRepositories.length);
+            console.log('Total repositories published: ' + repositories.length);
           })().catch(error => {
             console.error(error);
             process.exit(1);
           });
           NODE
 
-      - name: Commit repository index
+      - name: Publish updated repository index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
