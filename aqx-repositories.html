@@ -29,6 +29,7 @@ main{max-width:1440px;margin:auto;padding:26px clamp(14px,3vw,38px) 55px}.header
 </nav>
 <div class="banner" id="notice"><div>ⓘ</div><div><strong>جارٍ التحقق من جلسة الإدارة...</strong><br>يتم تحميل البيانات من محرك AQX وقاعدة البيانات.</div></div>
 <section id="view-overview">
+<div class="panel"><div class="panelhead"><div><h2>مزامنة ملفات جميع المستودعات</h2><p class="muted">يجلب عدد الملفات الفعلي لكل مستودع مرتبط، ويحدّث الإجمالي في النظرة العامة.</p></div><button class="btn primary" id="syncAllFilesBtn">مزامنة إحصائيات الملفات</button></div><div id="syncAllStatus" class="muted">لم تتم مزامنة ملفات المستودعات بعد.</div></div>
 <div class="stats">
 <div class="stat"><span>حسابات GitHub</span><b id="statAccounts">—</b><small>حسابات مرتبطة فعليًا</small></div>
 <div class="stat"><span>المستودعات الكلية</span><b id="statAll">—</b><small>من السجلات المحفوظة</small></div>
@@ -89,6 +90,27 @@ async function showRepoDetails(id){
 }
 $("repoTable").addEventListener("click",event=>{const button=event.target.closest("[data-details]");if(button)showRepoDetails(button.dataset.details);});
 $("syncFilesBtn").addEventListener("click",()=>{if(selectedRepoId)showRepoDetails(selectedRepoId);});
+
+
+$("syncAllFilesBtn").addEventListener("click",async()=>{
+ const button=$("syncAllFilesBtn"),status=$("syncAllStatus");button.disabled=true;button.textContent="جارٍ المزامنة...";
+ let total=0,round=0,failed=false;
+ try{
+  while(round<40){
+   round++;
+   const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"sync_all_files"}),cache:"no-store"});
+   const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"تعذرت مزامنة الملفات");
+   total+=Number(result.synced_repositories||0);
+   status.textContent="تمت مزامنة "+total+" مستودعًا حتى الآن. المتبقي: "+Number(result.remaining||0)+".";
+   if(result.errors?.length){failed=true;status.textContent+=" تعذر مزامنة بعض المستودعات؛ يمكنك إعادة المحاولة بعد مراجعة الصلاحيات.";break;}
+   if(!result.remaining)break;
+  }
+  const fresh=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"overview"}),cache:"no-store"});
+  const latest=await fresh.json();if(fresh.ok&&latest.ok){data=latest;renderOverview();renderAccounts();renderRepos();}
+  status.textContent=failed?"تمت مزامنة "+total+" مستودعًا، وتوجد مستودعات تعذر جلب ملفاتها. راجع صلاحيات GitHub ثم أعد المحاولة.":"اكتملت المزامنة. تمت مزامنة "+total+" مستودعًا جديدًا، وإجمالي الملفات: "+Number(data.stats.files||0).toLocaleString("ar-EG")+".";
+ }catch(error){status.textContent=error.message||"حدث خطأ أثناء المزامنة.";}
+ finally{button.disabled=false;button.textContent="إعادة مزامنة الملفات غير المفهرسة";}
+});
 
 function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $("exportJson").addEventListener("click",()=>download("aqx-github-repositories.json",JSON.stringify(data,null,2),"application/json;charset=utf-8"));
