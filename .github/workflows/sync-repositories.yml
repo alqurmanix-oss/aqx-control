@@ -65,7 +65,7 @@ jobs:
           }
 
           function nextLink(linkHeader) {
-            const match = linkHeader.match(/<([^>]+)>;\\s*rel="next"/);
+            const match = linkHeader.match(/<([^>]+)>;[ ]*rel="next"/);
             return match ? match[1] : null;
           }
 
@@ -124,7 +124,7 @@ jobs:
               repositories
             };
 
-            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\\n');
+            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + String.fromCharCode(10));
             console.log('Public repositories fetched: ' + normalizedPublic.length);
             console.log('Verified private repositories included: ' + privateCount);
             console.log('Total repositories published: ' + repositories.length);
