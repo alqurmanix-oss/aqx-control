@@ -196,7 +196,7 @@ input{user-select:text;-webkit-user-select:text}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, signOut }
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, signOut, getIdToken }
   from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 /* ===== الإعدادات (نفس الربط بالمحرك والقواعد) ===== */
@@ -209,7 +209,9 @@ const firebaseConfig = {
   appId: "1:382292435821:web:a07be2da91cec07659b064",
   measurementId: "G-0RZLCBDD4F"
 };
-const ENGINE_URL = "https://script.google.com/macros/s/AKfycbzWkGGg6tgJpYbn_bd_wjcDJ956_X3XhLgE07mM_rF7-ysLCYFsSvmYzDgrkQcNo0xg_w/exec";
+const ENGINE_URL = "https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
+const ADMIN_SESSION_KEY = "aqx_admin_session_token";
+const ADMIN_SESSION_EXPIRY_KEY = "aqx_admin_session_expires_at";
 const ADMIN_EMAIL = "alqurmanix@gmail.com";
 const NEXT_PAGE   = "aqx-security-check.html"; // ملف الفحص الأمني
 const BREACH_URL  = "#";                        // ضع الرابط هنا لاحقاً
@@ -273,38 +275,122 @@ const WELCOME="Access granted. Welcome, General Mohamed Bassiouny, Commander and
 const MAX=5, LOCK_MS=5*60*1000;
 const lockLeft=()=>Math.max(0,(+localStorage.getItem("aqx_lock")||0)-Date.now());
 
-/* ---------- تسجيل الدخول ---------- */
+/* ---------- اتصال فعلي بمحرك AQX وقاعدة الجلسات ---------- */
+async function engineCall(action,payload={},token=localStorage.getItem(ADMIN_SESSION_KEY)||""){
+  const headers={"Content-Type":"application/json"};
+  if(token)headers.Authorization="Bearer "+token;
+  const response=await fetch(ENGINE_URL,{
+    method:"POST",headers,body:JSON.stringify({action,payload}),cache:"no-store",
+    credentials:"omit"
+  });
+  const result=await response.json().catch(()=>({ok:false,error:"INVALID_ENGINE_RESPONSE"}));
+  if(!response.ok||result?.ok!==true) {
+    const error=new Error(result?.message||result?.error||"تعذر التحقق من جلسة الإدارة.");
+    error.code=result?.error||"ENGINE_REQUEST_FAILED";
+    throw error;
+  }
+  return result;
+}
+function clearAdminSession(){
+  localStorage.removeItem(ADMIN_SESSION_KEY);
+  localStorage.removeItem(ADMIN_SESSION_EXPIRY_KEY);
+}
+async function issueAdminSession(firebaseUser){
+  const firebaseToken=await getIdToken(firebaseUser,true);
+  const response=await fetch(ENGINE_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+firebaseToken},
+    body:JSON.stringify({action:"auth.exchange",payload:{}}),
+    cache:"no-store",credentials:"omit"
+  });
+  const result=await response.json().catch(()=>({ok:false,error:"INVALID_ENGINE_RESPONSE"}));
+  if(!response.ok||result?.ok!==true||typeof result.token!=="string"||!/^[a-f0-9]{64}$/.test(result.token)){
+    const error=new Error(result?.message||result?.error||"لم يتمكن المحرك من إصدار جلسة الإدارة.");
+    error.code=result?.error||"SESSION_ISSUE_FAILED";
+    throw error;
+  }
+  localStorage.setItem(ADMIN_SESSION_KEY,result.token);
+  localStorage.setItem(ADMIN_SESSION_EXPIRY_KEY,result.expires_at||"");
+  return result;
+}
+async function validateAdminSession(){
+  const token=localStorage.getItem(ADMIN_SESSION_KEY)||"";
+  const expiry=Date.parse(localStorage.getItem(ADMIN_SESSION_EXPIRY_KEY)||"");
+  if(!token||!Number.isFinite(expiry)||expiry<=Date.now()){clearAdminSession();return false;}
+  try{await engineCall("overview",{},token);return true;}
+  catch(error){clearAdminSession();return false;}
+}
+async function revokeAdminSession(){
+  const token=localStorage.getItem(ADMIN_SESSION_KEY)||"";
+  if(token){try{await engineCall("auth.logout",{},token);}catch{}}
+  clearAdminSession();
+  try{await signOut(auth);}catch{}
+}
+window.AQXAdminSession={
+  get token(){return localStorage.getItem(ADMIN_SESSION_KEY)||"";},
+  get expiresAt(){return localStorage.getItem(ADMIN_SESSION_EXPIRY_KEY)||"";},
+  request:(action,payload={})=>engineCall(action,payload),
+  validate:validateAdminSession,
+  logout:revokeAdminSession
+};
+
+/* ---------- استعادة الجلسة عند إعادة فتح البوابة ---------- */
+(async()=>{
+  const token=localStorage.getItem(ADMIN_SESSION_KEY);
+  if(!token)return;
+  lampTxt.textContent="جاري التحقق من جلسة الإدارة…";
+  try{
+    if(await validateAdminSession()){
+      lamp.className="lamp on";lampTxt.textContent="جلسة الإدارة مفعلة";
+      location.replace(NEXT_PAGE);
+    }else{
+      lamp.className="lamp off";lampTxt.textContent="يلزم تسجيل الدخول من جديد";
+    }
+  }catch{
+    clearAdminSession();
+    lamp.className="lamp off";lampTxt.textContent="تعذر التحقق من الجلسة";
+  }
+})();
+
+/* ---------- تسجيل الدخول وإنشاء جلسة فعلية ---------- */
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
   if(lockLeft()){showModal({type:"err",tag:"LOCKED",title:"الحساب مقفل مؤقتاً",html:`<p class="small">حاول بعد ${Math.ceil(lockLeft()/60000)} دقيقة.</p>`,btn:"حسناً"});return}
   const email=$("email").value.trim().toLowerCase(), pass=$("password").value;
-  const btn=$("submitBtn"); btn.disabled=true;
-  $("laser").classList.add("show"); closeD();
-  const minWait=new Promise(r=>setTimeout(r,2600));
+  const btn=$("submitBtn");btn.disabled=true;
+  $("laser").classList.add("show");closeD();
+  const minWait=new Promise(r=>setTimeout(r,1800));
   try{
     const cred=await signInWithEmailAndPassword(auth,email,pass);
-    await minWait;
     if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){
-      await signOut(auth); throw {code:"unauthorized"};
+      await signOut(auth);throw Object.assign(new Error("هذا الحساب غير مصرح له"),{code:"unauthorized"});
     }
+    const issued=await issueAdminSession(cred.user);
+    await engineCall("overview",{},issued.token);
+    await minWait;
     localStorage.removeItem("aqx_fail");
     $("laser").classList.remove("show");
-    fetch(`${ENGINE_URL}?collection=admin_accounts&id=AQX-ADMIN-001`).catch(()=>{});
-    showModal({tag:"ACCESS GRANTED",title:"تم التحقق من الهوية بنجاح",
-      html:`<p class="small">Welcome back</p><div class="gen">General Mohamed Bassiouny</div>
-            <p class="role">Commander &amp; Founder<br>AQX Al-Qurmani X</p>
+    lamp.className="lamp on";lampTxt.textContent="تم تفعيل جلسة الإدارة وربطها بالقاعدة والمحرك";
+    showModal({tag:"SESSION ACTIVE",title:"تم التحقق وتفعيل جلسة الإدارة",
+      html:`<p class="small">تم اعتماد الهوية وإصدار جلسة محفوظة في قاعدة AQX.</p>
+            <div class="gen">AQX CONTROL</div>
+            <p class="role">جلسة الإدارة نشطة ومتحقق منها عبر المحرك<br>تنتهي: ${new Date(issued.expires_at).toLocaleString("ar-EG")}</p>
             <div class="bar run"><i></i></div><p class="small">جاري التحويل إلى الفحص الأمني…</p>`});
     mcard.insertAdjacentHTML("afterbegin",`<button class="voice" id="vBtn" aria-label="إعادة الترحيب الصوتي"><i class="fa-solid fa-volume-high"></i></button>`);
     $("vBtn").onclick=()=>speak(WELCOME);
     speak(WELCOME);
     setTimeout(()=>{location.href=NEXT_PAGE},5200);
   }catch(err){
-    await minWait; $("laser").classList.remove("show"); btn.disabled=false;
-    const n=(+localStorage.getItem("aqx_fail")||0)+1; localStorage.setItem("aqx_fail",n);
+    await minWait;
+    clearAdminSession();
+    $("laser").classList.remove("show");btn.disabled=false;
+    const n=(+localStorage.getItem("aqx_fail")||0)+1;
+    localStorage.setItem("aqx_fail",n);
     if(n>=MAX){localStorage.setItem("aqx_lock",Date.now()+LOCK_MS);localStorage.removeItem("aqx_fail")}
+    const engineFailure=["SESSION_ISSUE_FAILED","authentication_unavailable","session_issue_failed","internal_error","INVALID_ENGINE_RESPONSE"].includes(err.code);
     showModal({type:"err",tag:"ACCESS DENIED",
-      title: err.code==="unauthorized"?"هذا الحساب غير مصرح له":"بيانات الدخول غير صحيحة",
-      html:`<p class="small">المحاولات المتبقية: ${Math.max(0,MAX-n)}</p>`,btn:"إعادة المحاولة"});
+      title:err.code==="unauthorized"?"هذا الحساب غير مصرح له":engineFailure?"تعذر إنشاء جلسة الإدارة":"بيانات الدخول غير صحيحة أو تعذر التحقق",
+      html:`<p class="small">${engineFailure?"لم يتم اعتماد الدخول لأن المحرك لم يؤكد إنشاء الجلسة.":"المحاولات المتبقية: "+Math.max(0,MAX-n)}</p>`,btn:"إعادة المحاولة"});
     openD();
   }
 });
