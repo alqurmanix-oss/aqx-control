@@ -20,22 +20,21 @@
  <div class="brand"><div class="logo">AQX</div><div><b>مركز الإدارة</b><small>إدارة منظومة AQX</small></div></div>
  <div class="navtitle">القائمة الرئيسية</div>
  <nav class="nav">
-  <a href="https://control.alqurmanix.com/aqx-ecosystem-center.html"><span class="ico">⌂</span><span>نظرة عامة<small>مركز المنظومة</small></span></a>
-  <a class="active" href="https://control.alqurmanix.com/aqx-notifications-admin.html"><span class="ico">♧</span><span>إرسال إشعار الأيقونة<small>لوحة التحكم المركزية للمستخدمين</small></span></a>
+  <a href="https://control.alqurmanix.com/aqx-ecosystem-center.html"><span class="ico">⌂</span><span>الرئيسية<small>لوحة التحكم المركزية</small></span></a>
+  <a class="active" href="https://control.alqurmanix.com/aqx-notifications-admin.html#overview"><span class="ico">◈</span><span>نظرة عامة<small>لوحة تحكم الإشعارات</small></span></a>
+  <a href="https://control.alqurmanix.com/aqx-notifications-admin.html#send-icon"><span class="ico">🔔</span><span>إرسال إشعار الأيقونة<small>حساب AQX الموحد</small></span></a>
  </nav>
  <div class="sidefoot"><strong>وضع تجهيز الواجهة</strong>تم إنشاء واجهة إدارة الإشعارات فقط. لم يتم تغيير محرك الإشعارات أو قاعدة البيانات أو إعدادات الإرسال.</div>
 </aside>
 <main class="main">
  <header class="top"><div><div class="eyebrow">AQX CONTROL / NOTIFICATIONS</div><h1>إدارة الإشعارات</h1><p class="sub">إعداد ومراجعة إشعارات AQX من مساحة إدارية موحدة.</p></div><div class="stamp">● الربط التشغيلي غير مفعّل</div></header>
-  <section class="grid">
+  <section class="grid" id="overview">
   <div class="stat"><span>إشعارات الأيقونة</span><b>—</b><small>بانتظار ربط مصدر البيانات</small></div>
-  <div class="stat"><span>إشعارات البريد</span><b>—</b><small>بانتظار ربط مزود الإرسال</small></div>
   <div class="stat"><span>سجل الإرسال</span><b>—</b><small>غير متصل بسجل العمليات</small></div>
  </section>
  <div class="columns">
-  <section class="panel">
-   <h2>إنشاء إشعار جديد</h2><p class="hint">جهّز محتوى الإشعار وحدد قناة العرض والجمهور المستهدف. الإرسال الفعلي غير متاح قبل ربط الصفحة بالمحرك المعتمد.</p>
-   <div class="field"><label for="channel">قناة الإشعار</label><select id="channel"><option value="icon">إشعار الأيقونة 🔔</option><option value="email">البريد الإلكتروني ✉️</option></select></div>
+  <section class="panel" id="send-icon">
+   <h2>إرسال إشعار الأيقونة</h2><p class="hint">جهّز إشعار الأيقونة وحدد الجمهور المستهدف. هذه الصفحة مخصصة لإشعارات الأيقونة لحساب AQX الموحد.</p>
    <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option>جميع مستخدمي AQX</option><option>مستخدم محدد</option><option>مجموعة محددة</option></select></div>
    <div class="field"><label for="title">عنوان الإشعار</label><input id="title" maxlength="120" placeholder="اكتب عنوانًا واضحًا للإشعار"></div>
    <div class="field"><label for="message">نص الإشعار</label><textarea id="message" maxlength="2000" placeholder="اكتب تفاصيل الإشعار هنا..."></textarea></div>
@@ -55,7 +54,7 @@
 <script>
 const $=id=>document.getElementById(id);
 $("previewBtn").addEventListener("click",()=>{
- $("previewChannel").textContent=$("channel").value==="email"?"✉️ إشعار البريد الإلكتروني":"🔔 إشعار الأيقونة";
+ $("previewChannel").textContent="🔔 إشعار الأيقونة";
  $("previewTitle").textContent=$("title").value.trim()||"عنوان الإشعار سيظهر هنا";
  $("previewMessage").textContent=$("message").value.trim()||"لا يوجد نص للإشعار حتى الآن.";
 });
