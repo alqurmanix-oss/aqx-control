@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fetch and verify all owned repositories, including private
+      - name: Fetch all repositories visible to the owner token
         env:
           AQX_REPOS_TOKEN: ${{ secrets.AQX_REPOS_TOKEN }}
           OWNER: alqurmanix-oss
@@ -48,29 +48,21 @@ jobs:
           }
 
           function nextLink(linkHeader) {
-            const match = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
+            const match = linkHeader.match(/<([^>]+)>;\\s*rel="next"/);
             return match ? match[1] : null;
           }
 
           (async () => {
-            // Do not allow a token created for a different GitHub account.
             const identity = await github('https://api.github.com/user');
             if (!identity.data.login || identity.data.login.toLowerCase() !== owner) {
               throw new Error(
                 'AQX_REPOS_TOKEN belongs to "' + identity.data.login +
-                '", expected "' + process.env.OWNER + '". Recreate the token under the correct account.'
+                '", expected "' + process.env.OWNER + '".'
               );
             }
 
-            // A private sentinel prevents a successful-but-public-only sync.
-            const privateCheck = await github(
-              'https://api.github.com/repos/' + process.env.OWNER + '/alqurmanix'
-            );
-            if (privateCheck.data.private !== true) {
-              throw new Error('Private repository visibility check failed for alqurmanix.');
-            }
-
-            // Explicitly request every visibility and owner affiliation, following GitHub pagination.
+            // GitHub returns only repositories the token is authorized to see.
+            // Follow every page; do not rely on a hard-coded private-repository name.
             let url = 'https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100&sort=full_name&direction=asc';
             const all = [];
             let page = 0;
@@ -100,25 +92,35 @@ jobs:
               }))
               .sort((a, b) => a.name.localeCompare(b.name));
 
-            const privateRepositories = repositories.filter(r => r.private);
-            if (!repositories.some(r => r.full_name.toLowerCase() === (owner + '/alqurmanix') && r.private)) {
-              throw new Error('The private repository alqurmanix was not returned in the full owner listing. Check token access is set to All repositories.');
-            }
             if (repositories.length === 0) {
               throw new Error('GitHub returned zero owned repositories; refusing to replace the existing index.');
             }
 
+            const privateRepositories = repositories.filter(r => r.private);
+            const publicCount = repositories.length - privateRepositories.length;
+
             const output = {
               owner: process.env.OWNER,
               generated_at: new Date().toISOString(),
+              totals: {
+                all: repositories.length,
+                public: publicCount,
+                private: privateRepositories.length
+              },
               repositories
             };
 
-            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\n');
+            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\\n');
             console.log('Verified GitHub account: ' + identity.data.login);
-            console.log('Synchronized ' + repositories.length + ' owned repositories (' +
-              (repositories.length - privateRepositories.length) + ' public, ' +
-              privateRepositories.length + ' private).');
+            console.log('Pages fetched: ' + page);
+            console.log('Owned repositories visible to token: ' + repositories.length);
+            console.log('Public: ' + publicCount);
+            console.log('Private: ' + privateRepositories.length);
+            if (privateRepositories.length === 0) {
+              console.warn('WARNING: This token returned no private repositories. The index reflects token-visible results only; check token repository access before treating it as a complete account inventory.');
+            } else {
+              console.log('Private repositories: ' + privateRepositories.map(r => r.full_name).join(', '));
+            }
           })().catch(error => {
             console.error(error);
             process.exit(1);
