@@ -61,9 +61,16 @@ jobs:
               );
             }
 
-            // GitHub returns only repositories the token is authorized to see.
+            // Safe permission diagnostics: never print the token or Authorization header.
+          const privateProbe = await fetch('https://api.github.com/repos/alqurmanix-oss/alqurmanix', { headers });
+          console.log('Private repository direct-access status: ' + privateProbe.status);
+          console.log('Token OAuth scopes: ' + (privateProbe.headers.get('x-oauth-scopes') || 'not exposed'));
+          console.log('Accepted GitHub permissions: ' + (privateProbe.headers.get('x-accepted-github-permissions') || 'not exposed'));
+          await privateProbe.arrayBuffer();
+
+          // Include all user affiliations, then retain only repositories owned by AQX.
             // Follow every page; do not rely on a hard-coded private-repository name.
-            let url = 'https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100&sort=full_name&direction=asc';
+            let url = 'https://api.github.com/user/repos?visibility=all&affiliation=owner,collaborator,organization_member&per_page=100&sort=full_name&direction=asc';
             const all = [];
             let page = 0;
 
