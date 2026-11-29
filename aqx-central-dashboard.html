@@ -47,13 +47,41 @@ footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
  const API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
  const TOKEN_KEY="aqx_admin_session_token", EXP_KEY="aqx_admin_session_expires_at";
  const $=id=>document.getElementById(id);
- let busy=false;
+ let busy=false, ending=false;
+ const IDLE_LIMIT=15*60*1000;
+ let lastActivity=Date.now(), idleTimer;
  function clearSession(){localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY);}
+ async function closeForIdle(){
+  if(ending)return;ending=true;
+  try{await call("auth.logout");}catch{}
+  clearSession();location.replace("aqx-admin-login.html");
+ }
+ function resetIdleTimer(){
+  clearTimeout(idleTimer);
+  const remaining=IDLE_LIMIT-(Date.now()-lastActivity);
+  if(remaining<=0){closeForIdle();return;}
+  idleTimer=setTimeout(closeForIdle,remaining);
+ }
+ function registerActivity(){
+  if(ending)return;
+  if(Date.now()-lastActivity>=IDLE_LIMIT){closeForIdle();return;}
+  lastActivity=Date.now();resetIdleTimer();
+ }
+ let lastPointerMove=0;
+ ["pointerdown","keydown","touchstart","scroll","wheel"].forEach(type=>addEventListener(type,registerActivity,{passive:true}));
+ addEventListener("pointermove",()=>{const now=Date.now();if(now-lastPointerMove>=5000){lastPointerMove=now;registerActivity();}},{passive:true});
+ addEventListener("pageshow",()=>{if(Date.now()-lastActivity>=IDLE_LIMIT)closeForIdle();else resetIdleTimer();});
+ addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(Date.now()-lastActivity>=IDLE_LIMIT)closeForIdle();else resetIdleTimer();}});
+ resetIdleTimer();
+ setInterval(async()=>{
+  if(ending||document.visibilityState!=="visible")return;
+  if(Date.now()-lastActivity>=IDLE_LIMIT){closeForIdle();return;}
+  try{await call("overview");}catch(e){if(e.unauthorized)deny();}
+ },15000);
  function deny(){clearSession();location.replace("aqx-admin-login.html");}
  async function call(action,payload={}){
   const token=localStorage.getItem(TOKEN_KEY)||"";
-  const exp=Date.parse(localStorage.getItem(EXP_KEY)||"");
-  if(!/^[a-f0-9]{64}$/.test(token)||!Number.isFinite(exp)||exp<=Date.now())throw new Error("انتهت جلسة الإدارة أو أنها غير صالحة.");
+  if(!/^[a-f0-9]{64}$/.test(token))throw new Error("جلسة الإدارة غير صالحة.");
   const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
   const body=await res.json().catch(()=>null);
   if(!res.ok||body?.ok!==true){if(res.status===401)throw Object.assign(new Error("تم رفض جلسة الإدارة."),{unauthorized:true});throw new Error(body?.error||"تعذر الاتصال بمحرك الإدارة.");}
@@ -86,7 +114,7 @@ footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
   }finally{busy=false;$("refresh").disabled=false;}
  }
  $("refresh").addEventListener("click",refresh);
- $("logout").addEventListener("click",async()=>{try{await call("auth.logout");}catch{}clearSession();location.replace("aqx-admin-login.html");});
+ $("logout").addEventListener("click",async()=>{if(ending)return;ending=true;try{await call("auth.logout");}catch{}clearSession();location.replace("aqx-admin-login.html");});
  addEventListener("pageshow",()=>{if(!busy)refresh();});
  addEventListener("focus",()=>{if(!busy)refresh();});
  refresh();
