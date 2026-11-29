@@ -58,7 +58,7 @@ jobs:
           }
 
           function nextLink(linkHeader) {
-            const match = linkHeader.match(/<([^>]+)>;\\s*rel="next"/);
+            const match = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
             return match ? match[1] : null;
           }
 
@@ -111,7 +111,7 @@ jobs:
               totals: { all: inventory.length, public: publicCount, private: privateCount },
               repositories: inventory
             };
-            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\\n');
+            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\n');
             console.log('Owner repositories fetched: ' + inventory.length);
             console.log('Public: ' + publicCount + ' | Private: ' + privateCount);
           })().catch(error => {
