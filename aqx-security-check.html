@@ -17,8 +17,8 @@
  const state=document.getElementById("state"),spin=document.getElementById("spin");
  const deny=()=>{localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY);state.className="err";state.textContent="تعذر إثبات صلاحية جلسة الإدارة. سيتم إعادتك إلى تسجيل الدخول.";spin.style.display="none";setTimeout(()=>location.replace("aqx-admin-login.html"),1200);};
  try{
-  const token=localStorage.getItem(TOKEN_KEY)||"",expires=Date.parse(localStorage.getItem(EXP_KEY)||"");
-  if(!/^[a-f0-9]{64}$/.test(token)||!Number.isFinite(expires)||expires<=Date.now())throw new Error("invalid local session");
+  const token=localStorage.getItem(TOKEN_KEY)||"";
+  if(!/^[a-f0-9]{64}$/.test(token))throw new Error("invalid local session");
   const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"overview",payload:{}}),cache:"no-store",credentials:"omit"});
   const result=await response.json().catch(()=>null);
   if(!response.ok||result?.ok!==true)throw new Error("engine rejected session");
