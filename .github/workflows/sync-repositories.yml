@@ -19,7 +19,7 @@ jobs:
 
       - name: Fetch all repositories visible to the owner token
         env:
-          AQX_REPOS_TOKEN: ${{ secrets.AQX_REPOS_TOKEN }}
+          AQX_REPOS_TOKEN: \${{ secrets.AQX_REPOS_TOKEN }}
           OWNER: alqurmanix-oss
         run: |
           node <<'NODE'
@@ -48,7 +48,7 @@ jobs:
           }
 
           function nextLink(linkHeader) {
-            const match = linkHeader.match(/<([^>]+)>;\\s*rel="next"/);
+            const match = linkHeader.match(/<([^>]+)>;\s*rel="next"/);
             return match ? match[1] : null;
           }
 
@@ -110,7 +110,7 @@ jobs:
               repositories
             };
 
-            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\\n');
+            fs.writeFileSync('repositories.json', JSON.stringify(output, null, 2) + '\n');
             console.log('Verified GitHub account: ' + identity.data.login);
             console.log('Pages fetched: ' + page);
             console.log('Owned repositories visible to token: ' + repositories.length);
