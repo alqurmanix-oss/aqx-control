@@ -1,0 +1,55 @@
+name: Sync AQX repositories
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fetch all owned repositories, including private
+        env:
+          AQX_REPOS_TOKEN: ${{ secrets.AQX_REPOS_TOKEN }}
+          OWNER: alqurmanix-oss
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          (async () => {
+            if (!process.env.AQX_REPOS_TOKEN) throw new Error('Missing repository secret AQX_REPOS_TOKEN');
+            const all = [];
+            for (let page = 1; ; page++) {
+              const url = 'https://api.github.com/user/repos?per_page=100&page=' + page + '&affiliation=owner&sort=full_name';
+              const response = await fetch(url, {headers: {
+                Authorization: 'Bearer ' + process.env.AQX_REPOS_TOKEN,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+              }});
+              if (!response.ok) throw new Error('GitHub API failed: ' + response.status + ' ' + await response.text());
+              const batch = await response.json();
+              all.push(...batch.filter(r => r.owner && r.owner.login.toLowerCase() === process.env.OWNER.toLowerCase()));
+              if (batch.length < 100) break;
+            }
+            const repositories = all.map(r => ({
+              name: r.name, full_name: r.full_name, private: r.private,
+              description: r.description, html_url: r.html_url,
+              default_branch: r.default_branch, updated_at: r.updated_at,
+              language: r.language
+            })).sort((a,b) => a.name.localeCompare(b.name));
+            fs.writeFileSync('repositories.json', JSON.stringify({
+              owner: process.env.OWNER, generated_at: new Date().toISOString(), repositories
+            }, null, 2) + '\n');
+            console.log('Synchronized ' + repositories.length + ' repositories.');
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+      - name: Commit repository index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repositories.json
+          git diff --cached --quiet || (git commit -m "chore: sync AQX repository directory" && git push)
