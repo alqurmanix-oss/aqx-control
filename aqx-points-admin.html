@@ -21,7 +21,7 @@ a{color:#a9d4f5;text-decoration:none}.shell{max-width:1200px;margin:auto;padding
  <div class="stat"><span>التجار النشطون</span><b id="merchantCount">—</b><small>صفحات معتمدة لاستقبال النقاط</small></div>
  <div class="stat"><span>طلبات التجار المعلقة</span><b id="pendingCount">—</b><small>بانتظار التسجيل أو الاعتماد</small></div>
 </section>
-<section class="panel" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center">
+<section class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:center">
  <div><div class="eyebrow">ALQURMANI COIN / REFERENCE</div><h2 style="margin:6px 0">1 قرماني كوين</h2><p class="hint" style="margin:0">20,000,000 وحدة من دفتر النقاط</p></div>
  <div><span class="sub">القيمة المرجعية بالجنيه</span><h2 id="coinEgp" style="font-size:24px;margin:6px 0">20,000 EGP</h2></div>
  <div><span class="sub">المقابل بالدولار حسب السوق</span><h2 id="coinUsd" style="font-size:24px;margin:6px 0">جارٍ التحقق…</h2><small id="fxMeta" class="sub">محرك أسعار الصرف المركزي</small></div>
@@ -30,16 +30,16 @@ a{color:#a9d4f5;text-decoration:none}.shell{max-width:1200px;margin:auto;padding
  <section class="panel">
   <h2>مفاتيح تشغيل وإيقاف الوظائف</h2><p class="hint">كل وظيفة لها مفتاح مستقل. يتم حفظ التغيير فورًا بعد التأكيد من المحرك.</p>
   <div class="features" id="features">
-   <div class="feature"><div><b>شراء النقاط</b><small>شراء النقاط بعد ربط الدفع والتحقق منه.</small></div><label class="switch"><input type="checkbox" data-feature="purchase"><span class="track"></span></label></div>
-   <div class="feature"><div><b>كسب النقاط</b><small>إضافة مكافآت الكسب بعد اعتماد استحقاق المستخدم؛ قواعد الكسب التلقائي تُربط لاحقًا.</small></div><label class="switch"><input type="checkbox" data-feature="earning"><span class="track"></span></label></div>
-   <div class="feature"><div><b>تحويل النقاط بين المستخدمين</b><small>إرسال نقاط من مستخدم إلى مستخدم آخر.</small></div><label class="switch"><input type="checkbox" data-feature="transfer"><span class="track"></span></label></div>
-   <div class="feature"><div><b>إهداء النقاط</b><small>إرسال نقاط كهدية دون مقابل.</small></div><label class="switch"><input type="checkbox" data-feature="gift"><span class="track"></span></label></div>
-   <div class="feature"><div><b>الدفع بالنقاط داخل AQX</b><small>استخدام النقاط لتفعيل الخدمات والشراء.</small></div><label class="switch"><input type="checkbox" data-feature="spending"><span class="track"></span></label></div>
+   <div class="feature"><div><b>شراء القرماني كوين</b><small>شراء الكوين بعد ربط الدفع والتحقق منه.</small></div><label class="switch"><input type="checkbox" data-feature="purchase"><span class="track"></span></label></div>
+   <div class="feature"><div><b>كسب القرماني كوين</b><small>إضافة مكافآت الكسب بعد اعتماد استحقاق المستخدم؛ قواعد الكسب التلقائي تُربط لاحقًا.</small></div><label class="switch"><input type="checkbox" data-feature="earning"><span class="track"></span></label></div>
+   <div class="feature"><div><b>تحويل القرماني كوين بين المستخدمين</b><small>إرسال وحدات من مستخدم إلى مستخدم آخر.</small></div><label class="switch"><input type="checkbox" data-feature="transfer"><span class="track"></span></label></div>
+   <div class="feature"><div><b>إهداء القرماني كوين</b><small>إرسال وحدات كهدية دون مقابل.</small></div><label class="switch"><input type="checkbox" data-feature="gift"><span class="track"></span></label></div>
+   <div class="feature"><div><b>الدفع بالقرماني كوين داخل AQX</b><small>استخدام الرصيد لتفعيل الخدمات والشراء.</small></div><label class="switch"><input type="checkbox" data-feature="spending"><span class="track"></span></label></div>
    <div class="feature"><div><b>استقبال التجار للنقاط</b><small>الدفع لصفحات التجار ومقدمي الخدمات المعتمدين.</small></div><label class="switch"><input type="checkbox" data-feature="merchant_payments"><span class="track"></span></label></div>
    <div class="feature"><div><b>تحويل النقاط إلى أموال</b><small>ميزة مستقلة؛ مغلقة افتراضيًا.</small></div><label class="switch"><input type="checkbox" data-feature="cash_conversion"><span class="track"></span></label></div>
    <div class="feature"><div><b>استبدال الهدايا والكروت</b><small>هدايا وكروت شحن وهدايا نقدية/قسائم؛ مغلقة افتراضيًا.</small></div><label class="switch"><input type="checkbox" data-feature="rewards_redemption"><span class="track"></span></label></div>
   </div>
-  <div class="field"><label for="referenceRate">عدد النقاط مقابل جنيه مصري واحد</label><input id="referenceRate" type="number" min="1" step="1" value="1000"></div>
+  <div class="field"><label for="referenceRate">عدد وحدات دفتر النقاط مقابل جنيه مصري واحد</label><input id="referenceRate" type="number" min="1" step="1" value="1000"></div>
   <div class="field"><label for="rateStatus">اعتماد السعر</label><select id="rateStatus"><option value="provisional">مؤقت — غير معتمد</option><option value="approved">معتمد</option></select></div>
   <div class="actions"><button class="btn primary" id="saveRate">حفظ مرجع الجنيه المصري</button><button class="btn" id="reload">تحديث البيانات</button></div>
   <div class="status" id="featureStatus" role="status"></div>
