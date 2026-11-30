@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>AQX | إدارة النقاط</title>
+<title>AQX | إدارة القرماني كوين</title>
 <style>
 :root{color-scheme:dark;--bg:#08111e;--panel:#101e30;--line:#263b54;--muted:#92a8bf;--text:#eef5ff;--mint:#65e0b2;--gold:#f0c779;--red:#ff8f9c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#173b5b 0,transparent 45%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -14,12 +14,17 @@ a{color:#a9d4f5;text-decoration:none}.shell{max-width:1200px;margin:auto;padding
 </style>
 </head>
 <body><main class="shell">
-<header class="top"><div><div class="eyebrow">AQX CONTROL / POINTS ENGINE</div><h1>إدارة نظام نقاط AQX</h1><p class="sub">إعداد الوظائف، متابعة التجار، وإدارة قيود النقاط من لوحة الإدارة المركزية.</p></div><div class="stamp" id="connectionState">● جاري التحقق من جلسة الإدارة</div></header>
-<div class="notice"><strong>ملاحظة تشغيلية:</strong> نقاط AQX رصيد مستقل عن محفظة الدولار. القيمة المرجعية المقترحة: 1,000 نقطة = 1 جنيه مصري. القيمة مؤقتة وغير معتمدة، ولا تفعّل تحويلًا نقديًا، ولا يفعّل تحويلًا نقديًا. الشراء الفعلي يحتاج ربط مسار تحصيل وتحقق دفع؛ لا تُضاف نقاط الشراء إلا بعد إثبات الدفع.</div>
+<header class="top"><div><div class="eyebrow">AQX CONTROL / POINTS ENGINE</div><h1>إدارة القرماني كوين</h1><p class="sub">إعداد الوظائف، متابعة التجار، وإدارة أرصدة القرماني كوين من لوحة الإدارة المركزية.</p></div><div class="stamp" id="connectionState">● جاري التحقق من جلسة الإدارة</div></header>
+<div class="notice"><strong>ملاحظة تشغيلية:</strong> القرماني كوين نقاط داخل منظومة AQX ومستقلة عن محفظة الدولار. القيمة المرجعية للكوين الواحد 20,000 جنيه مصري، ويعادل 20,000,000 وحدة من دفتر النقاط الحالي. المقابل بالدولار يتحدث تلقائيًا من محرك أسعار الصرف المركزي. القيمة مرجعية مؤقتة وليست وعدًا باسترداد نقدي؛ تحويل النقاط إلى أموال يظل مغلقًا.</div>
 <section class="stats">
  <div class="stat"><span>إجمالي قيود دفتر النقاط</span><b id="ledgerCount">—</b><small>دفتر حركات غير قابل للتعديل أو الحذف</small></div>
  <div class="stat"><span>التجار النشطون</span><b id="merchantCount">—</b><small>صفحات معتمدة لاستقبال النقاط</small></div>
  <div class="stat"><span>طلبات التجار المعلقة</span><b id="pendingCount">—</b><small>بانتظار التسجيل أو الاعتماد</small></div>
+</section>
+<section class="panel" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center">
+ <div><div class="eyebrow">ALQURMANI COIN / REFERENCE</div><h2 style="margin:6px 0">1 قرماني كوين</h2><p class="hint" style="margin:0">20,000,000 وحدة من دفتر النقاط</p></div>
+ <div><span class="sub">القيمة المرجعية بالجنيه</span><h2 id="coinEgp" style="font-size:24px;margin:6px 0">20,000 EGP</h2></div>
+ <div><span class="sub">المقابل بالدولار حسب السوق</span><h2 id="coinUsd" style="font-size:24px;margin:6px 0">جارٍ التحقق…</h2><small id="fxMeta" class="sub">محرك أسعار الصرف المركزي</small></div>
 </section>
 <div class="columns">
  <section class="panel">
@@ -87,6 +92,11 @@ function draw(data){
  $("pendingCount").textContent=Number(data.pending_merchants||0).toLocaleString("en-US");
  $("referenceRate").value=data.points_per_egp_reference||1000;
  $("rateStatus").value=data.points_rate_status||"provisional";
+ const coinEgp=Number(data.coin_reference_value_egp||20000);
+ $("coinEgp").textContent=coinEgp.toLocaleString("en-US",{maximumFractionDigits:2})+" EGP";
+ const fx=data.fx||{};
+ $("coinUsd").textContent=fx.status==="available"&&Number.isFinite(Number(fx.coin_reference_value_usd))?"$"+Number(fx.coin_reference_value_usd).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"غير متاح حاليًا";
+ $("fxMeta").textContent=fx.status==="available"?"1 USD = "+Number(fx.rate).toLocaleString("en-US",{maximumFractionDigits:4})+" EGP · "+Number(fx.provider_count||0)+" مصادر · تحديث "+(fx.source_updated_at||"—"):"لا يوجد سعر صرف حديث صالح للاستخدام";
  const rows=Array.isArray(data.merchants)?data.merchants:[];
  $("merchantRows").innerHTML=rows.map(m=>"<tr><td>"+esc(m.display_name)+"<br><small>"+esc(m.service_type)+"</small></td><td>"+esc(m.owner_user_id)+"</td><td>"+esc(m.page_reference)+"</td><td><span class='pill "+(m.status==="active"?"active":"pending")+"'>"+esc(m.status)+"</span></td></tr>").join("")||"<tr><td colspan='4'>لا توجد صفحات مسجلة بعد.</td></tr>";
  $("connectionState").textContent="● متصل بمحرك النقاط";
