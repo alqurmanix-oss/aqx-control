@@ -37,7 +37,7 @@
    <h2>إرسال إشعار الأيقونة</h2><p class="hint">جهّز إشعار الأيقونة وحدد الجمهور المستهدف. هذه الصفحة مخصصة لإشعارات الأيقونة لحساب AQX الموحد.</p>
    <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option value="all">جميع مستخدمي AQX المؤهلين</option><option value="selected">مستخدمون محددون بواسطة UUID</option></select></div>
    <div class="field" id="recipientIdsWrap" hidden><label for="recipientIds">معرّفات المستخدمين (UUID) — افصل بينها بفاصلة أو سطر جديد</label><textarea id="recipientIds" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></textarea></div>
-   <div class="field"><label>قنوات الإرسال المتاحة حاليًا</label><div class="actions"><label><input id="channelInApp" type="checkbox" checked> داخل AQX (إشعار الحساب)</label><label><input id="channelEmail" type="checkbox" checked> البريد الإلكتروني</label></div><p class="hint">Push غير متاح حاليًا في المحرك، لذلك لم أفعّله كخيار.</p></div>
+   <div class="notice" style="margin:0 0 15px"><span>🔔</span><div><strong>قناة الإرسال:</strong> إشعار الأيقونة داخل حساب AQX فقط. يُحفظ مباشرة في قاعدة هوية AQX ويظهر في صندوق إشعارات المستخدم.</div></div>
    <div class="field"><label for="targetPath">مسار الصفحة التي يفتحها الإشعار</label><input id="targetPath" value="/notifications" maxlength="1500" placeholder="/notifications"></div>
    <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> القوائم تعرض لقطة فعلية من بيانات قاعدة AQX وقت آخر فحص، مع عدد الحسابات لكل قيمة. القيم التي لا يوجد لها مستخدمون تظهر بصفر. هذه القوائم ما زالت لقطة عرض؛ لا تُطبّق على الجمهور عند الإرسال بعد. الإرسال الفعلي يدعم حاليًا جميع المستخدمين المؤهلين أو UUID لمستخدمين محددين. إذا اخترت أي فلتر غير فارغ فسيُمنع الإرسال حتى لا تصل الحملة إلى جمهور خاطئ.</div></div>
    <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
@@ -113,7 +113,7 @@ document.getElementById("notificationTabs").addEventListener("click",e=>{
 const initialTab=location.hash==="#send-icon"?"send-icon":"overview";
 document.querySelectorAll("#notificationTabs a").forEach(a=>a.classList.toggle("active",a.dataset.tab===initialTab));
 document.querySelectorAll(".tab-panel").forEach(panel=>panel.classList.toggle("active",panel.id===initialTab));
-const NOTIFICATIONS_API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-notifications?action=admin-send";
+const NOTIFICATIONS_API="https://fkiokwwztbyztleeuwks.supabase.co/functions/v1/aqx-notification-campaign-admin";
 const COMMAND_CENTER_API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
 const ADMIN_TOKEN_KEY="aqx_admin_session_token";
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -133,8 +133,6 @@ $("sendBtn").addEventListener("click",async()=>{
  if(!targetPath.startsWith("/")||targetPath.startsWith("//")||/^[a-z][a-z0-9+.-]*:/i.test(targetPath)){sendStatus("مسار الوجهة يجب أن يكون داخليًا ويبدأ بشرطة واحدة /.",true);return;}
  const selectedFilters=filterIds.filter(id=>$(id)&&$(id).value!=="").concat(["createdFrom","createdTo"].filter(id=>$(id)&&$(id).value!==""));
  if(selectedFilters.length){sendStatus("لم يتم الإرسال: فلاتر الجمهور ("+selectedFilters.join("، ")+") لم تُربط بعد بمصدر الهوية. لن أرسل للجميع بدلًا منها. اختر «بدون تصفية» في كل الفلاتر أو استخدم قائمة مستخدمين محددين.",true);return;}
- const channels=[];if($("channelInApp").checked)channels.push("in_app");if($("channelEmail").checked)channels.push("email");
- if(!channels.length){sendStatus("اختر قناة إرسال واحدة على الأقل.",true);return;}
  let recipientIds=null;
  if($("audience").value==="selected"){
   recipientIds=$("recipientIds").value.split(/[\s,;]+/).map(v=>v.trim()).filter(Boolean);
@@ -146,11 +144,11 @@ $("sendBtn").addEventListener("click",async()=>{
  const btn=$("sendBtn");btn.disabled=true;sendStatus("جارٍ التحقق من جلسة الإدارة وإنشاء الحملة...");
  try{
   await keepAdminSession(token);
-  const response=await fetch(NOTIFICATIONS_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({title,body,target_path:targetPath,scope:"global",platform:"aqx",audience_type:recipientIds?"selected":"all",recipient_user_ids:recipientIds,channels}),cache:"no-store",credentials:"omit"});
+  const response=await fetch(NOTIFICATIONS_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({title,body,action_url:targetPath,audience_type:recipientIds?"selected":"all",recipient_user_ids:recipientIds}),cache:"no-store",credentials:"omit"});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result?.ok!==true)throw new Error(result?.detail||result?.error||"تعذر إنشاء حملة الإرسال.");
   const data=result.data||{};
-  sendStatus("تم إنشاء الحملة في قاعدة الإشعارات. رقم الحملة: "+(data.campaign_id||"غير متاح")+" — المستلمون المدرجون: "+(data.recipient_count??0)+" — القنوات: "+(data.channels_queued||channels).join("، ")+". عامل الإرسال يعالج الطابور كل دقيقة.");
+  sendStatus("تم إرسال إشعارات الأيقونة وحفظ الحملة في قاعدة هوية AQX. رقم الحملة: "+(data.campaign_id||"غير متاح")+" — عدد الحسابات المستلمة: "+(data.recipient_count??0)+" — القناة: داخل AQX.");
  }catch(error){sendStatus("فشل الإرسال: "+(error?.message||"خطأ غير معروف"),true);}
  finally{btn.disabled=false;}
 });
