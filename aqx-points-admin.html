@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>AQX | إدارة النقاط</title>
+<style>
+:root{color-scheme:dark;--bg:#08111e;--panel:#101e30;--line:#263b54;--muted:#92a8bf;--text:#eef5ff;--mint:#65e0b2;--gold:#f0c779;--red:#ff8f9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#173b5b 0,transparent 45%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:#a9d4f5;text-decoration:none}.shell{max-width:1200px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.2px}.top h1{font-size:clamp(24px,4vw,34px);margin:7px 0}.sub{color:var(--muted);font-size:13px}.stamp{border:1px solid #34536e;border-radius:999px;padding:9px 13px;color:#b7d6ed;font-size:11px;background:#10253a;white-space:nowrap}
+.notice{background:#10283a;border:1px solid #2b5262;border-radius:14px;padding:13px 15px;margin:0 0 18px;color:#bdd5e5;font-size:12px;line-height:1.9}.notice strong{color:var(--mint)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.panel{background:linear-gradient(150deg,#13253a,#0f1c2d);border:1px solid var(--line);border-radius:16px}.stat{padding:16px}.stat span{color:var(--muted);font-size:11px}.stat b{display:block;font-size:24px;margin:8px 0 2px}.stat small{color:#718ba5;font-size:10px}.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{padding:18px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 7px}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 15px}.features{display:grid;gap:9px}.feature{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;border:1px solid #263b54;border-radius:12px;background:#0c1a2a}.feature b{font-size:13px}.feature small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.6}.switch{position:relative;flex:0 0 48px;width:48px;height:27px}.switch input{opacity:0;width:0;height:0}.track{position:absolute;inset:0;border-radius:99px;background:#43556a;cursor:pointer;transition:.2s}.track:before{content:"";position:absolute;width:19px;height:19px;right:4px;top:4px;border-radius:50%;background:#fff;transition:.2s}.switch input:checked+.track{background:#268c70}.switch input:checked+.track:before{transform:translateX(-21px)}.switch input:disabled+.track{opacity:.45;cursor:wait}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#c7d7e7}.field input,.field select{width:100%;background:#0b1929;border:1px solid #30465f;border-radius:10px;padding:11px;color:#eef5ff;font:inherit;font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:#5a9dc4}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid #34536e;border-radius:10px;padding:10px 14px;background:#142b42;color:#c9e2f6;font:inherit;font-size:12px;cursor:pointer}.btn.primary{background:#173b3a;border-color:#2d7867;color:#a4f0d2}.btn:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:11px;line-height:1.8;color:var(--muted);margin-top:10px;min-height:20px}.status.error{color:var(--red)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #22364d;font-size:11px}th{background:#14263a;color:#8fa9c2}td{color:#d4e0eb}tr:last-child td{border:0}.pill{display:inline-block;border:1px solid #35516a;border-radius:99px;padding:4px 8px;font-size:10px}.pill.active{color:#7be2b9;border-color:#28624f}.pill.pending{color:#f0cf8a;border-color:#705d37}.foot{font-size:10px;color:#7188a0;line-height:1.8;margin-top:18px}
+@media(max-width:850px){.columns{grid-template-columns:1fr}}@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><div><div class="eyebrow">AQX CONTROL / POINTS ENGINE</div><h1>إدارة نظام نقاط AQX</h1><p class="sub">إعداد الوظائف، متابعة التجار، وإدارة قيود النقاط من لوحة الإدارة المركزية.</p></div><div class="stamp" id="connectionState">● جاري التحقق من جلسة الإدارة</div></header>
+<div class="notice"><strong>ملاحظة تشغيلية:</strong> نقاط AQX رصيد مستقل عن محفظة الدولار. سعر 1,000 نقطة = 1 دولار محفوظ كمرجع مؤقت غير معتمد، ولا يفعّل تحويلًا نقديًا. الشراء الفعلي يحتاج ربط مسار تحصيل وتحقق دفع؛ لا تُضاف نقاط الشراء إلا بعد إثبات الدفع.</div>
+<section class="stats">
+ <div class="stat"><span>إجمالي قيود دفتر النقاط</span><b id="ledgerCount">—</b><small>دفتر حركات غير قابل للتعديل أو الحذف</small></div>
+ <div class="stat"><span>التجار النشطون</span><b id="merchantCount">—</b><small>صفحات معتمدة لاستقبال النقاط</small></div>
+ <div class="stat"><span>طلبات التجار المعلقة</span><b id="pendingCount">—</b><small>بانتظار التسجيل أو الاعتماد</small></div>
+</section>
+<div class="columns">
+ <section class="panel">
+  <h2>مفاتيح تشغيل وإيقاف الوظائف</h2><p class="hint">كل وظيفة لها مفتاح مستقل. يتم حفظ التغيير فورًا بعد التأكيد من المحرك.</p>
+  <div class="features" id="features">
+   <div class="feature"><div><b>شراء النقاط</b><small>شراء النقاط بعد ربط الدفع والتحقق منه.</small></div><label class="switch"><input type="checkbox" data-feature="purchase"><span class="track"></span></label></div>
+   <div class="feature"><div><b>كسب النقاط</b><small>مكافآت الأنشطة والمهام والعمليات المؤهلة.</small></div><label class="switch"><input type="checkbox" data-feature="earning"><span class="track"></span></label></div>
+   <div class="feature"><div><b>تحويل النقاط بين المستخدمين</b><small>إرسال نقاط من مستخدم إلى مستخدم آخر.</small></div><label class="switch"><input type="checkbox" data-feature="transfer"><span class="track"></span></label></div>
+   <div class="feature"><div><b>إهداء النقاط</b><small>إرسال نقاط كهدية دون مقابل.</small></div><label class="switch"><input type="checkbox" data-feature="gift"><span class="track"></span></label></div>
+   <div class="feature"><div><b>الدفع بالنقاط داخل AQX</b><small>استخدام النقاط لتفعيل الخدمات والشراء.</small></div><label class="switch"><input type="checkbox" data-feature="spending"><span class="track"></span></label></div>
+   <div class="feature"><div><b>استقبال التجار للنقاط</b><small>الدفع لصفحات التجار ومقدمي الخدمات المعتمدين.</small></div><label class="switch"><input type="checkbox" data-feature="merchant_payments"><span class="track"></span></label></div>
+   <div class="feature"><div><b>تحويل النقاط إلى أموال</b><small>ميزة مستقلة؛ مغلقة افتراضيًا.</small></div><label class="switch"><input type="checkbox" data-feature="cash_conversion"><span class="track"></span></label></div>
+   <div class="feature"><div><b>استبدال الهدايا والكروت</b><small>هدايا وكروت شحن وهدايا نقدية/قسائم؛ مغلقة افتراضيًا.</small></div><label class="switch"><input type="checkbox" data-feature="rewards_redemption"><span class="track"></span></label></div>
+  </div>
+  <div class="field"><label for="referenceRate">النقاط المرجعية مقابل دولار واحد</label><input id="referenceRate" type="number" min="1" step="1" value="1000"></div>
+  <div class="field"><label for="rateStatus">اعتماد السعر</label><select id="rateStatus"><option value="provisional">مؤقت — غير معتمد</option><option value="approved">معتمد</option></select></div>
+  <div class="actions"><button class="btn primary" id="saveRate">حفظ مرجع السعر</button><button class="btn" id="reload">تحديث البيانات</button></div>
+  <div class="status" id="featureStatus" role="status"></div>
+ </section>
+ <section>
+  <div class="panel">
+   <h2>إضافة تاجر / مقدم خدمة</h2><p class="hint">تسجيل صفحة مالكها سيستقبل النقاط. لا تُقبل المدفوعات إلا بعد اعتماد الصفحة.</p>
+   <div class="field"><label for="merchantOwner">معرّف حساب المالك UUID</label><input id="merchantOwner" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div>
+   <div class="field"><label for="merchantType">نوع الخدمة</label><select id="merchantType"><option value="">اختر النوع</option><option>merchant</option><option>doctor</option><option>engineer</option><option>craftsman</option><option>service_provider</option><option>other</option></select></div>
+   <div class="field"><label for="merchantPage">مرجع الصفحة داخل AQX</label><input id="merchantPage" placeholder="رابط الصفحة أو معرّفها الداخلي"></div>
+   <div class="field"><label for="merchantName">اسم الصفحة / النشاط</label><input id="merchantName" placeholder="اسم التاجر أو مقدم الخدمة"></div>
+   <div class="actions"><button class="btn primary" id="registerMerchant">اعتماد الصفحة لاستقبال النقاط</button></div>
+   <div class="status" id="merchantStatus" role="status"></div>
+  </div>
+  <div class="panel">
+   <h2>إضافة نقاط / مكافأة</h2><p class="hint">للمكافآت والكسب اليدوي أو إضافة شراء بعد التحقق من الدفع. لا يمكن تسجيل شراء دون مرجع إثبات.</p>
+   <div class="field"><label for="creditUser">معرّف المستخدم UUID</label><input id="creditUser" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div>
+   <div class="row">
+    <div class="field"><label for="creditPoints">عدد النقاط</label><input id="creditPoints" type="number" min="0.000001" step="0.000001" placeholder="100"></div>
+    <div class="field"><label for="creditType">نوع الإضافة</label><select id="creditType"><option value="earning">كسب</option><option value="reward">مكافأة</option><option value="purchase">شراء موثق</option><option value="adjustment">تسوية إدارية</option></select></div>
+   </div>
+   <div class="field"><label for="creditReason">سبب الإضافة</label><input id="creditReason" maxlength="500" placeholder="سبب واضح للعملية"></div>
+   <div class="field"><label for="verifiedSource">مرجع إثبات الدفع (للشراء فقط)</label><input id="verifiedSource" maxlength="200" placeholder="رقم عملية أو مرجع تحقق"></div>
+   <div class="actions"><button class="btn primary" id="creditBtn">إضافة القيد</button></div>
+   <div class="status" id="creditStatus" role="status"></div>
+  </div>
+ </section>
+</div>
+<section class="panel"><h2>التجار المسجلون</h2><p class="hint">قائمة الصفحات المعتمدة والمعلقة لاستقبال النقاط.</p><div class="tablewrap"><table><thead><tr><th>النشاط</th><th>المالك UUID</th><th>مرجع الصفحة</th><th>الحالة</th></tr></thead><tbody id="merchantRows"><tr><td colspan="4">جارٍ التحميل…</td></tr></tbody></table></div></section>
+<p class="foot"><a href="https://control.alqurmanix.com/aqx-ecosystem-center.html">العودة إلى مركز المنظومة</a> · هذه الصفحة لا تنشئ جلسات جديدة؛ تستخدم جلسة الإدارة المركزية الحالية.</p>
+</main>
+<script>
+const API="https://fkiokwwztbyztleeuwks.supabase.co/functions/v1/aqx-points-admin";
+const token=()=>localStorage.getItem("aqx_admin_session_token")||"";
+const $=id=>document.getElementById(id);
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+async function call(action,payload={}) {
+ const t=token();if(!/^[a-f0-9]{64}$/i.test(t))throw new Error("لا توجد جلسة إدارة صالحة. سجّل الدخول من بوابة الإدارة أولًا.");
+ const r=await fetch(API,{method:"POST",headers:{"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||d.ok!==true)throw new Error(d.error||"تعذر تنفيذ العملية.");
+ return d.data;
+}
+function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error);}
+function draw(data){
+ const f=data.features||{};
+ document.querySelectorAll("[data-feature]").forEach(el=>{el.checked=!!f[el.dataset.feature];});
+ $("ledgerCount").textContent=Number(data.ledger_entries||0).toLocaleString("en-US");
+ $("merchantCount").textContent=Number(data.active_merchants||0).toLocaleString("en-US");
+ $("pendingCount").textContent=Number(data.pending_merchants||0).toLocaleString("en-US");
+ $("referenceRate").value=data.points_per_usd_reference||1000;
+ $("rateStatus").value=data.points_rate_status||"provisional";
+ const rows=Array.isArray(data.merchants)?data.merchants:[];
+ $("merchantRows").innerHTML=rows.map(m=>"<tr><td>"+esc(m.display_name)+"<br><small>"+esc(m.service_type)+"</small></td><td>"+esc(m.owner_user_id)+"</td><td>"+esc(m.page_reference)+"</td><td><span class='pill "+(m.status==="active"?"active":"pending")+"'>"+esc(m.status)+"</span></td></tr>").join("")||"<tr><td colspan='4'>لا توجد صفحات مسجلة بعد.</td></tr>";
+ $("connectionState").textContent="● متصل بمحرك النقاط";
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){ $("connectionState").textContent="● جارٍ تحميل البيانات";try{draw(await call("snapshot"));status("featureStatus","تم تحميل إعدادات النظام.");}catch(e){$("connectionState").textContent="● غير متصل";status("featureStatus",e.message,true);}}
+document.querySelectorAll("[data-feature]").forEach(el=>el.addEventListener("change",async()=>{
+ const key=el.dataset.feature,value=el.checked;el.disabled=true;
+ try{await call("set_features",{features:{[key]:value}});status("featureStatus","تم "+(value?"تفعيل ":"إيقاف ")+key+" بنجاح.");await load();}
+ catch(e){el.checked=!value;status("featureStatus",e.message,true);}finally{el.disabled=false;}
+}));
+$("saveRate").addEventListener("click",async()=>{
+ const rate=Number($("referenceRate").value),rateStatus=$("rateStatus").value;
+ if(!Number.isFinite(rate)||rate<=0){status("featureStatus","أدخل سعرًا مرجعيًا صحيحًا.",true);return;}
+ try{await call("set_features",{features:{},points_per_usd_reference:rate,points_rate_status:rateStatus});status("featureStatus","تم حفظ مرجع السعر.");await load();}
+ catch(e){status("featureStatus",e.message,true);}
+});
+$("registerMerchant").addEventListener("click",async()=>{
+ const owner=$("merchantOwner").value.trim(),service=$("merchantType").value,page=$("merchantPage").value.trim(),name=$("merchantName").value.trim();
+ if(!uuid.test(owner)||!service||page.length<2||name.length<2){status("merchantStatus","راجع UUID ونوع الخدمة ومرجع الصفحة والاسم.",true);return;}
+ const b=$("registerMerchant");b.disabled=true;
+ try{const result=await call("register_merchant",{owner_user_id:owner,service_type:service,page_reference:page,display_name:name});status("merchantStatus","تم تسجيل الصفحة واعتمادها لاستقبال النقاط. المعرف: "+result.merchant_id);$("merchantPage").value="";$("merchantName").value="";await load();}
+ catch(e){status("merchantStatus",e.message,true);}finally{b.disabled=false;}
+});
+$("creditBtn").addEventListener("click",async()=>{
+ const user=$("creditUser").value.trim(),points=Number($("creditPoints").value),type=$("creditType").value,reason=$("creditReason").value.trim(),source=$("verifiedSource").value.trim();
+ if(!uuid.test(user)||!Number.isFinite(points)||points<=0||reason.length<2||(type==="purchase"&&source.length<3)){status("creditStatus","راجع بيانات المستخدم والنقاط والسبب ومرجع إثبات الدفع للشراء.",true);return;}
+ if(!confirm("تأكيد إضافة "+points+" نقطة إلى الحساب؟"))return;
+ const b=$("creditBtn");b.disabled=true;
+ try{const result=await call("credit",{user_id:user,points,credit_type:type,reason,verified_source:source||null,idempotency_key:"admin-credit-"+crypto.randomUUID()});status("creditStatus","تم تسجيل القيد. الرصيد بعد الإضافة: "+(result.points_balance??"—"));}
+ catch(e){status("creditStatus",e.message,true);}finally{b.disabled=false;}
+});
+$("reload").addEventListener("click",load);load();
+</script>
+</body></html>
