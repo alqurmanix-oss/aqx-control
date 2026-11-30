@@ -36,16 +36,44 @@
   <section class="panel">
    <h2>إرسال إشعار الأيقونة</h2><p class="hint">جهّز إشعار الأيقونة وحدد الجمهور المستهدف. هذه الصفحة مخصصة لإشعارات الأيقونة لحساب AQX الموحد.</p>
    <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option>جميع مستخدمي AQX</option><option>مستخدم محدد</option><option>مجموعة محددة</option></select></div>
-   <div class="field"><label for="targetCountry">الدولة</label><input id="targetCountry" type="text" maxlength="100" placeholder="كل الدول — أو اكتب اسم الدولة / رمزها"></div>
-   <div class="field"><label for="targetGender">الجنس</label><select id="targetGender"><option value="all">كل الأجناس</option><option value="male">ذكر</option><option value="female">أنثى</option><option value="unspecified">غير محدد</option></select></div>
-   <div class="field">
-    <label>العمر (من — إلى)</label>
-    <div class="row">
-     <input id="ageMin" type="number" min="0" max="120" inputmode="numeric" placeholder="أقل عمر">
-     <input id="ageMax" type="number" min="0" max="120" inputmode="numeric" placeholder="أكبر عمر">
+   <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> الحقول المعروضة مبنية على الأعمدة الموجودة حاليًا في ملفات AQX. عناصر الاستهداف هنا إعدادات واجهة فقط؛ لم يتم ربطها باستعلام جمهور أو محرك الإرسال، ولم يتم تعديل قاعدة البيانات.</div></div>
+   <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
+    <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">الموقع الجغرافي</summary>
+    <p class="hint" style="margin:9px 0 12px">يعتمد على الدولة المسجلة في بيانات الحساب أو الدولة/المدينة التي أضافها المستخدم لملفه العام. الدولة المكتشفة تعني بلد الاتصال التقريبي وليست إثبات إقامة.</p>
+    <div class="field"><label for="targetCountry">الدولة</label><input id="targetCountry" type="text" maxlength="100" placeholder="اسم الدولة أو رمزها"></div>
+    <div class="field"><label for="targetCity">المدينة</label><input id="targetCity" type="text" maxlength="100" placeholder="مدينة الملف العام"></div>
+   </details>
+   <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
+    <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">بيانات الملف الشخصي</summary>
+    <p class="hint" style="margin:9px 0 12px">النوع وتاريخ الميلاد من بيانات الملف الشخصي الاختيارية؛ لا تُحتسب الحسابات التي لم يضف أصحابها هذه البيانات ضمن اختيار محدد.</p>
+    <div class="field"><label for="targetGender">النوع المسجل اختياريًا</label><select id="targetGender"><option value="all">الكل</option><option value="male">ذكر</option><option value="female">أنثى</option><option value="unspecified">لم يحدد</option></select></div>
+    <div class="field">
+     <label>العمر (من — إلى)</label>
+     <div class="row">
+      <input id="ageMin" type="number" min="0" max="120" inputmode="numeric" placeholder="أقل عمر">
+      <input id="ageMax" type="number" min="0" max="120" inputmode="numeric" placeholder="أكبر عمر">
+     </div>
     </div>
-   </div>
-   <div class="field"><label for="targetCategory">الفئة المستهدفة</label><input id="targetCategory" type="text" maxlength="120" placeholder="كل الفئات — أو اكتب اسم الفئة"></div>
+    <div class="field"><label for="targetLocale">لغة الملف (Locale)</label><input id="targetLocale" type="text" maxlength="35" placeholder="مثال: ar أو en"></div>
+    <div class="field"><label for="targetTimezone">المنطقة الزمنية</label><input id="targetTimezone" type="text" maxlength="80" placeholder="مثال: Africa/Cairo"></div>
+   </details>
+   <details style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
+    <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">التخصصات والاهتمامات</summary>
+    <p class="hint" style="margin:9px 0 12px">تُستخدم فقط القيم التي أضافها المستخدم في ملفه العام أو شخصياته المهنية ومهاراته.</p>
+    <div class="field"><label for="targetCategory">فئة الشخصية</label><input id="targetCategory" type="text" maxlength="120" placeholder="مفتاح أو اسم فئة الشخصية"></div>
+    <div class="field"><label for="targetProfessionalTitle">المسمى المهني</label><input id="targetProfessionalTitle" type="text" maxlength="120" placeholder="المسمى المهني المسجل"></div>
+    <div class="field"><label for="targetInterest">الاهتمام</label><input id="targetInterest" type="text" maxlength="120" placeholder="اهتمام اختاره المستخدم"></div>
+    <div class="field"><label for="targetSkill">المهارة</label><input id="targetSkill" type="text" maxlength="120" placeholder="اسم المهارة المسجلة"></div>
+   </details>
+   <details style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
+    <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">بيانات إنشاء الحساب</summary>
+    <p class="hint" style="margin:9px 0 12px">مصدر التسجيل وتاريخ إنشاء الحساب موجودان في سجل الحساب المركزي.</p>
+    <div class="field"><label for="targetRegistrationSource">مصدر التسجيل</label><input id="targetRegistrationSource" type="text" maxlength="120" placeholder="رمز أو اسم مصدر التسجيل"></div>
+    <div class="row">
+     <div class="field"><label for="createdFrom">تاريخ إنشاء الحساب من</label><input id="createdFrom" type="date"></div>
+     <div class="field"><label for="createdTo">تاريخ إنشاء الحساب إلى</label><input id="createdTo" type="date"></div>
+    </div>
+   </details>
    <div class="field"><label for="title">عنوان الإشعار</label><input id="title" maxlength="120" placeholder="اكتب عنوانًا واضحًا للإشعار"></div>
    <div class="field"><label for="message">نص الإشعار</label><textarea id="message" maxlength="2000" placeholder="اكتب تفاصيل الإشعار هنا..."></textarea></div>
    <div class="actions"><button class="btn" type="button" id="previewBtn">معاينة الإشعار</button><button class="btn primary" type="button" disabled title="يتطلب ربط محرك الإشعارات">إرسال الإشعار</button></div>
