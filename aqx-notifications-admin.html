@@ -35,7 +35,10 @@
  <div class="columns">
   <section class="panel">
    <h2>إرسال إشعار الأيقونة</h2><p class="hint">جهّز إشعار الأيقونة وحدد الجمهور المستهدف. هذه الصفحة مخصصة لإشعارات الأيقونة لحساب AQX الموحد.</p>
-   <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option>جميع مستخدمي AQX</option><option>مستخدم محدد</option><option>مجموعة محددة</option></select></div>
+   <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option value="all">جميع مستخدمي AQX المؤهلين</option><option value="selected">مستخدمون محددون بواسطة UUID</option></select></div>
+   <div class="field" id="recipientIdsWrap" hidden><label for="recipientIds">معرّفات المستخدمين (UUID) — افصل بينها بفاصلة أو سطر جديد</label><textarea id="recipientIds" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></textarea></div>
+   <div class="field"><label>قنوات الإرسال المتاحة حاليًا</label><div class="actions"><label><input id="channelInApp" type="checkbox" checked> داخل AQX (إشعار الحساب)</label><label><input id="channelEmail" type="checkbox" checked> البريد الإلكتروني</label></div><p class="hint">Push غير متاح حاليًا في المحرك، لذلك لم أفعّله كخيار.</p></div>
+   <div class="field"><label for="targetPath">مسار الصفحة التي يفتحها الإشعار</label><input id="targetPath" value="/notifications" maxlength="1500" placeholder="/notifications"></div>
    <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> القوائم تعرض لقطة فعلية من بيانات قاعدة AQX وقت آخر فحص، مع عدد الحسابات لكل قيمة. القيم التي لا يوجد لها مستخدمون تظهر بصفر. هذه قوائم عرض واختيار فقط وليست ربطًا تشغيليًا أو إرسالًا فعليًا.</div></div>
    <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">الموقع الجغرافي</summary>
@@ -55,13 +58,13 @@
    <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">بيانات الملف الشخصي</summary>
     <p class="hint" style="margin:9px 0 12px">الأعداد تحصي البيانات المسجلة فقط. الحالة الاجتماعية موجودة في الملف الشخصي لكن لا توجد قيمة مسجلة حاليًا. عدد الأطفال وحالة الإعالة غير محفوظين حاليًا في قاعدة البيانات، لذلك تظهر خياراتهما بصفر و«غير مسجل» للحساب الحالي؛ إضافتهما هنا واجهة اختيار فقط وليست تخزينًا أو ربطًا حيًا.</p>
-    <div class="field"><label for="targetGender">النوع المسجل اختياريًا — عدد الحسابات</label><select id="targetGender"><option value="male">ذكر — 0</option><option value="female">أنثى — 0</option><option value="missing">لم يضف المستخدم النوع — 1</option></select></div>
-    <div class="field"><label for="ageBand">الفئة العمرية — عدد الحسابات</label><select id="ageBand"><option value="0-17">أقل من 18 سنة — 0</option><option value="18-24">18–24 سنة — 0</option><option value="25-34">25–34 سنة — 0</option><option value="35-44">35–44 سنة — 0</option><option value="45-54">45–54 سنة — 0</option><option value="55+">55 سنة فأكثر — 0</option><option value="missing">تاريخ الميلاد غير مسجل — 1</option></select></div>
-    <div class="field"><label for="targetMaritalStatus">الحالة الاجتماعية — عدد الحسابات</label><select id="targetMaritalStatus"><option value="single">أعزب / عزباء — 0</option><option value="married">متزوج / متزوجة — 0</option><option value="divorced">مطلق / مطلقة — 0</option><option value="widowed">أرمل / أرملة — 0</option><option value="separated">منفصل / منفصلة — 0</option><option value="missing">غير مسجل — 1</option></select></div>
-    <div class="field"><label for="targetChildrenCount">عدد الأطفال — عدد الحسابات</label><select id="targetChildrenCount"><option value="0">لا يوجد أطفال — 0</option><option value="1">طفل واحد — 0</option><option value="2">طفلان — 0</option><option value="3">3 أطفال — 0</option><option value="4+">4 أطفال فأكثر — 0</option><option value="missing">غير مسجل — 1</option></select></div>
-    <div class="field"><label for="targetDependents">يعول أفرادًا — عدد الحسابات</label><select id="targetDependents"><option value="yes">نعم — 0</option><option value="no">لا — 0</option><option value="missing">غير مسجل — 1</option></select></div>
-    <div class="field"><label for="targetLocale">لغة الملف — عدد الحسابات</label><select id="targetLocale"><option value="ar">ar — 1</option></select></div>
-    <div class="field"><label for="targetTimezone">المنطقة الزمنية — عدد الحسابات</label><select id="targetTimezone"><option value="Africa/Cairo">Africa/Cairo — 1</option></select></div>
+    <div class="field"><label for="targetGender">النوع المسجل اختياريًا — عدد الحسابات</label><select id="targetGender"><option value="">الكل — بدون تصفية</option><option value="male">ذكر — 0</option><option value="female">أنثى — 0</option><option value="missing">لم يضف المستخدم النوع — 1</option></select></div>
+    <div class="field"><label for="ageBand">الفئة العمرية — عدد الحسابات</label><select id="ageBand"><option value="">الكل — بدون تصفية</option><option value="0-17">أقل من 18 سنة — 0</option><option value="18-24">18–24 سنة — 0</option><option value="25-34">25–34 سنة — 0</option><option value="35-44">35–44 سنة — 0</option><option value="45-54">45–54 سنة — 0</option><option value="55+">55 سنة فأكثر — 0</option><option value="missing">تاريخ الميلاد غير مسجل — 1</option></select></div>
+    <div class="field"><label for="targetMaritalStatus">الحالة الاجتماعية — عدد الحسابات</label><select id="targetMaritalStatus"><option value="">كل الحالات الاجتماعية — بدون تصفية</option><option value="single">أعزب / عزباء — 0</option><option value="married">متزوج / متزوجة — 0</option><option value="divorced">مطلق / مطلقة — 0</option><option value="widowed">أرمل / أرملة — 0</option><option value="separated">منفصل / منفصلة — 0</option><option value="missing">غير مسجل — 1</option></select></div>
+    <div class="field"><label for="targetChildrenCount">عدد الأطفال — عدد الحسابات</label><select id="targetChildrenCount"><option value="">كل أعداد الأطفال — بدون تصفية</option><option value="0">لا يوجد أطفال — 0</option><option value="1">طفل واحد — 0</option><option value="2">طفلان — 0</option><option value="3">3 أطفال — 0</option><option value="4+">4 أطفال فأكثر — 0</option><option value="missing">غير مسجل — 1</option></select></div>
+    <div class="field"><label for="targetDependents">يعول أفرادًا — عدد الحسابات</label><select id="targetDependents"><option value="">الكل — بدون تصفية</option><option value="yes">نعم — 0</option><option value="no">لا — 0</option><option value="missing">غير مسجل — 1</option></select></div>
+    <div class="field"><label for="targetLocale">لغة الملف — عدد الحسابات</label><select id="targetLocale"><option value="">كل اللغات — بدون تصفية</option><option value="ar">ar — 1</option></select></div>
+    <div class="field"><label for="targetTimezone">المنطقة الزمنية — عدد الحسابات</label><select id="targetTimezone"><option value="">كل المناطق الزمنية — بدون تصفية</option><option value="Africa/Cairo">Africa/Cairo — 1</option></select></div>
    </details>
    <details style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">التخصصات والاهتمامات</summary>
@@ -74,7 +77,7 @@
    <details style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">بيانات إنشاء الحساب</summary>
     <p class="hint" style="margin:9px 0 12px">مصدر التسجيل وتاريخ إنشاء الحساب موجودان في سجل الحساب المركزي.</p>
-    <div class="field"><label for="targetRegistrationSource">مصدر التسجيل — عدد الحسابات</label><select id="targetRegistrationSource"><option value="AQX Wallet">AQX Wallet — 1</option></select></div>
+    <div class="field"><label for="targetRegistrationSource">مصدر التسجيل — عدد الحسابات</label><select id="targetRegistrationSource"><option value="">كل مصادر التسجيل — بدون تصفية</option><option value="AQX Wallet">AQX Wallet — 1</option></select></div>
     <div class="row">
      <div class="field"><label for="createdFrom">تاريخ إنشاء الحساب من</label><input id="createdFrom" type="date"></div>
      <div class="field"><label for="createdTo">تاريخ إنشاء الحساب إلى</label><input id="createdTo" type="date"></div>
@@ -82,7 +85,7 @@
    </details>
    <div class="field"><label for="title">عنوان الإشعار</label><input id="title" maxlength="120" placeholder="اكتب عنوانًا واضحًا للإشعار"></div>
    <div class="field"><label for="message">نص الإشعار</label><textarea id="message" maxlength="2000" placeholder="اكتب تفاصيل الإشعار هنا..."></textarea></div>
-   <div class="actions"><button class="btn" type="button" id="previewBtn">معاينة الإشعار</button><button class="btn primary" type="button" disabled title="يتطلب ربط محرك الإشعارات">إرسال الإشعار</button></div>
+   <div class="actions"><button class="btn" type="button" id="previewBtn">معاينة الإشعار</button><button class="btn primary" type="button" id="sendBtn">إرسال فعلي عبر المحرك</button></div><div id="sendStatus" class="notice" role="status" aria-live="polite">الإرسال الفعلي لا يبدأ إلا بعد الضغط على زر الإرسال وتأكيد العملية.</div>
   </section>
   <section class="panel">
    <h2>معاينة الإشعار</h2><p class="hint">المعاينة محلية داخل الصفحة ولا ترسل أو تحفظ أي بيانات.</p>
@@ -110,6 +113,48 @@ document.getElementById("notificationTabs").addEventListener("click",e=>{
 const initialTab=location.hash==="#send-icon"?"send-icon":"overview";
 document.querySelectorAll("#notificationTabs a").forEach(a=>a.classList.toggle("active",a.dataset.tab===initialTab));
 document.querySelectorAll(".tab-panel").forEach(panel=>panel.classList.toggle("active",panel.id===initialTab));
+const NOTIFICATIONS_API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-notifications?action=admin-send";
+const COMMAND_CENTER_API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
+const ADMIN_TOKEN_KEY="aqx_admin_session_token";
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const filterIds=["targetCountry","targetRegion","targetAdminRegion","targetCity","targetGender","ageBand","targetLocale","targetTimezone","targetCategory","targetProfessionalTitle","targetInterest","targetSkill","targetRegistrationSource","targetMaritalStatus","targetChildrenCount","targetDependents"];
+$("audience").addEventListener("change",()=>{$("recipientIdsWrap").hidden=$("audience").value!=="selected";});
+function sendStatus(message,isError=false){$("sendStatus").textContent=message;$("sendStatus").classList.toggle("error",isError);}
+async function keepAdminSession(token){
+ const response=await fetch(COMMAND_CENTER_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"overview",payload:{}}),cache:"no-store",credentials:"omit"});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result?.ok!==true)throw new Error("انتهت جلسة الإدارة أو لم تعد صالحة. سجّل الدخول من جديد.");
+}
+$("sendBtn").addEventListener("click",async()=>{
+ const token=localStorage.getItem(ADMIN_TOKEN_KEY)||"";
+ if(!/^[a-f0-9]{64}$/i.test(token)){sendStatus("لا توجد جلسة إدارة صالحة. ادخل من بوابة الإدارة ثم افتح الصفحة مجددًا.",true);return;}
+ const title=$("title").value.trim(),body=$("message").value.trim(),targetPath=$("targetPath").value.trim()||"/notifications";
+ if(!title||!body){sendStatus("اكتب عنوان الإشعار ونصه أولًا.",true);return;}
+ if(!targetPath.startsWith("/")||targetPath.startsWith("//")||/^[a-z][a-z0-9+.-]*:/i.test(targetPath)){sendStatus("مسار الوجهة يجب أن يكون داخليًا ويبدأ بشرطة واحدة /.",true);return;}
+ const selectedFilters=filterIds.filter(id=>$(id)&&$(id).value!=="").concat(["createdFrom","createdTo"].filter(id=>$(id)&&$(id).value!==""));
+ if(selectedFilters.length){sendStatus("لم يتم الإرسال: فلاتر الجمهور ("+selectedFilters.join("، ")+") لم تُربط بعد بمصدر الهوية. لن أرسل للجميع بدلًا منها. اختر «بدون تصفية» في كل الفلاتر أو استخدم قائمة مستخدمين محددين.",true);return;}
+ const channels=[];if($("channelInApp").checked)channels.push("in_app");if($("channelEmail").checked)channels.push("email");
+ if(!channels.length){sendStatus("اختر قناة إرسال واحدة على الأقل.",true);return;}
+ let recipientIds=null;
+ if($("audience").value==="selected"){
+  recipientIds=$("recipientIds").value.split(/[\s,;]+/).map(v=>v.trim()).filter(Boolean);
+  if(!recipientIds.length||recipientIds.length>5000||!recipientIds.every(v=>uuidPattern.test(v))){sendStatus("أدخل UUID صحيحًا لكل مستخدم (حتى 5000 مستخدم).",true);return;}
+ }
+ const audienceLabel=recipientIds?recipientIds.length+" مستخدم محدد":"جميع مستخدمي AQX المؤهلين حسب تفضيلات الإشعارات";
+ const channelLabel=channels.map(x=>x==="in_app"?"داخل AQX":"البريد الإلكتروني").join(" + ");
+ if(!confirm("تأكيد إرسال حملة فعلية؟\nالجمهور: "+audienceLabel+"\nالقنوات: "+channelLabel+"\nلا يمكن سحب الإشعارات بعد إدراجها في طابور الإرسال."))return;
+ const btn=$("sendBtn");btn.disabled=true;sendStatus("جارٍ التحقق من جلسة الإدارة وإنشاء الحملة...");
+ try{
+  await keepAdminSession(token);
+  const response=await fetch(NOTIFICATIONS_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({title,body,target_path:targetPath,scope:"global",platform:"aqx",audience_type:recipientIds?"selected":"all",recipient_user_ids:recipientIds,channels}),cache:"no-store",credentials:"omit"});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result?.ok!==true)throw new Error(result?.detail||result?.error||"تعذر إنشاء حملة الإرسال.");
+  const data=result.data||{};
+  sendStatus("تم إنشاء الحملة في قاعدة الإشعارات. رقم الحملة: "+(data.campaign_id||"غير متاح")+" — المستلمون المدرجون: "+(data.recipient_count??0)+" — القنوات: "+(data.channels_queued||channels).join("، ")+". عامل الإرسال يعالج الطابور كل دقيقة.");
+ }catch(error){sendStatus("فشل الإرسال: "+(error?.message||"خطأ غير معروف"),true);}
+ finally{btn.disabled=false;}
+});
+setInterval(()=>{const token=localStorage.getItem(ADMIN_TOKEN_KEY)||"";if(/^[a-f0-9]{64}$/i.test(token))keepAdminSession(token).catch(()=>sendStatus("تعذر تجديد جلسة الإدارة. قد تحتاج إلى تسجيل الدخول مجددًا.",true));},60000);
 $("previewBtn").addEventListener("click",()=>{
  $("previewChannel").textContent="🔔 إشعار الأيقونة";
  $("previewTitle").textContent=$("title").value.trim()||"عنوان الإشعار سيظهر هنا";
