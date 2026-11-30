@@ -23,10 +23,10 @@
   <a class="active" href="#overview" data-tab="overview"><span class="ico">◈</span><span>نظرة عامة<small>لوحة تحكم الإشعارات</small></span></a>
   <a href="#send-icon" data-tab="send-icon"><span class="ico">🔔</span><span>إرسال إشعار الأيقونة<small>لوحة التحكم المركزية لحساب AQX الموحد</small></span></a>
  </nav>
- <div class="sidefoot"><strong>وضع تجهيز الواجهة</strong>تم إنشاء واجهة إدارة الإشعارات فقط. لم يتم تغيير محرك الإشعارات أو قاعدة البيانات أو إعدادات الإرسال.</div>
+ <div class="sidefoot"><strong>اتصال محرك الإشعارات</strong>الإرسال الفعلي متصل بمحرك AQX وقاعدة الحملات وطابور التسليم. Push ما زال معطلًا في المحرك.</div>
 </aside>
 <main class="main">
- <header class="top"><div><div class="eyebrow">AQX CONTROL / NOTIFICATIONS</div><h1>إدارة الإشعارات</h1><p class="sub">إعداد ومراجعة إشعارات AQX من مساحة إدارية موحدة.</p></div><div class="stamp">● الربط التشغيلي غير مفعّل</div></header>
+ <header class="top"><div><div class="eyebrow">AQX CONTROL / NOTIFICATIONS</div><h1>إدارة الإشعارات</h1><p class="sub">إعداد ومراجعة إشعارات AQX من مساحة إدارية موحدة.</p></div><div class="stamp">● الإرسال الفعلي متاح بجلسة الإدارة</div></header>
   <section class="grid tab-panel active" id="overview">
   <div class="stat"><span>إشعارات الأيقونة</span><b>—</b><small>بانتظار ربط مصدر البيانات</small></div>
   <div class="stat"><span>سجل الإرسال</span><b>—</b><small>غير متصل بسجل العمليات</small></div>
@@ -39,7 +39,7 @@
    <div class="field" id="recipientIdsWrap" hidden><label for="recipientIds">معرّفات المستخدمين (UUID) — افصل بينها بفاصلة أو سطر جديد</label><textarea id="recipientIds" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></textarea></div>
    <div class="field"><label>قنوات الإرسال المتاحة حاليًا</label><div class="actions"><label><input id="channelInApp" type="checkbox" checked> داخل AQX (إشعار الحساب)</label><label><input id="channelEmail" type="checkbox" checked> البريد الإلكتروني</label></div><p class="hint">Push غير متاح حاليًا في المحرك، لذلك لم أفعّله كخيار.</p></div>
    <div class="field"><label for="targetPath">مسار الصفحة التي يفتحها الإشعار</label><input id="targetPath" value="/notifications" maxlength="1500" placeholder="/notifications"></div>
-   <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> القوائم تعرض لقطة فعلية من بيانات قاعدة AQX وقت آخر فحص، مع عدد الحسابات لكل قيمة. القيم التي لا يوجد لها مستخدمون تظهر بصفر. هذه قوائم عرض واختيار فقط وليست ربطًا تشغيليًا أو إرسالًا فعليًا.</div></div>
+   <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> القوائم تعرض لقطة فعلية من بيانات قاعدة AQX وقت آخر فحص، مع عدد الحسابات لكل قيمة. القيم التي لا يوجد لها مستخدمون تظهر بصفر. هذه القوائم ما زالت لقطة عرض؛ لا تُطبّق على الجمهور عند الإرسال بعد. الإرسال الفعلي يدعم حاليًا جميع المستخدمين المؤهلين أو UUID لمستخدمين محددين. إذا اخترت أي فلتر غير فارغ فسيُمنع الإرسال حتى لا تصل الحملة إلى جمهور خاطئ.</div></div>
    <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">الموقع الجغرافي</summary>
     <p class="hint" style="margin:9px 0 12px">قائمة القيم والأعداد حسب البيانات الموجودة في قاعدة AQX عند آخر فحص. الدولة المكتشفة تعني بلد الاتصال التقريبي وليست إثبات إقامة. القيم غير الموجودة تظهر بصفر.</p>
