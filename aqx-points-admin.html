@@ -15,7 +15,7 @@ a{color:#a9d4f5;text-decoration:none}.shell{max-width:1200px;margin:auto;padding
 </head>
 <body><main class="shell">
 <header class="top"><div><div class="eyebrow">AQX CONTROL / POINTS ENGINE</div><h1>إدارة نظام نقاط AQX</h1><p class="sub">إعداد الوظائف، متابعة التجار، وإدارة قيود النقاط من لوحة الإدارة المركزية.</p></div><div class="stamp" id="connectionState">● جاري التحقق من جلسة الإدارة</div></header>
-<div class="notice"><strong>ملاحظة تشغيلية:</strong> نقاط AQX رصيد مستقل عن محفظة الدولار. سعر 1,000 نقطة = 1 دولار محفوظ كمرجع مؤقت غير معتمد، ولا يفعّل تحويلًا نقديًا. الشراء الفعلي يحتاج ربط مسار تحصيل وتحقق دفع؛ لا تُضاف نقاط الشراء إلا بعد إثبات الدفع.</div>
+<div class="notice"><strong>ملاحظة تشغيلية:</strong> نقاط AQX رصيد مستقل عن محفظة الدولار. القيمة المرجعية المقترحة: 1,000 نقطة = 1 جنيه مصري. القيمة مؤقتة وغير معتمدة، ولا تفعّل تحويلًا نقديًا، ولا يفعّل تحويلًا نقديًا. الشراء الفعلي يحتاج ربط مسار تحصيل وتحقق دفع؛ لا تُضاف نقاط الشراء إلا بعد إثبات الدفع.</div>
 <section class="stats">
  <div class="stat"><span>إجمالي قيود دفتر النقاط</span><b id="ledgerCount">—</b><small>دفتر حركات غير قابل للتعديل أو الحذف</small></div>
  <div class="stat"><span>التجار النشطون</span><b id="merchantCount">—</b><small>صفحات معتمدة لاستقبال النقاط</small></div>
@@ -34,9 +34,9 @@ a{color:#a9d4f5;text-decoration:none}.shell{max-width:1200px;margin:auto;padding
    <div class="feature"><div><b>تحويل النقاط إلى أموال</b><small>ميزة مستقلة؛ مغلقة افتراضيًا.</small></div><label class="switch"><input type="checkbox" data-feature="cash_conversion"><span class="track"></span></label></div>
    <div class="feature"><div><b>استبدال الهدايا والكروت</b><small>هدايا وكروت شحن وهدايا نقدية/قسائم؛ مغلقة افتراضيًا.</small></div><label class="switch"><input type="checkbox" data-feature="rewards_redemption"><span class="track"></span></label></div>
   </div>
-  <div class="field"><label for="referenceRate">النقاط المرجعية مقابل دولار واحد</label><input id="referenceRate" type="number" min="1" step="1" value="1000"></div>
+  <div class="field"><label for="referenceRate">عدد النقاط مقابل جنيه مصري واحد</label><input id="referenceRate" type="number" min="1" step="1" value="1000"></div>
   <div class="field"><label for="rateStatus">اعتماد السعر</label><select id="rateStatus"><option value="provisional">مؤقت — غير معتمد</option><option value="approved">معتمد</option></select></div>
-  <div class="actions"><button class="btn primary" id="saveRate">حفظ مرجع السعر</button><button class="btn" id="reload">تحديث البيانات</button></div>
+  <div class="actions"><button class="btn primary" id="saveRate">حفظ مرجع الجنيه المصري</button><button class="btn" id="reload">تحديث البيانات</button></div>
   <div class="status" id="featureStatus" role="status"></div>
  </section>
  <section>
@@ -85,7 +85,7 @@ function draw(data){
  $("ledgerCount").textContent=Number(data.ledger_entries||0).toLocaleString("en-US");
  $("merchantCount").textContent=Number(data.active_merchants||0).toLocaleString("en-US");
  $("pendingCount").textContent=Number(data.pending_merchants||0).toLocaleString("en-US");
- $("referenceRate").value=data.points_per_usd_reference||1000;
+ $("referenceRate").value=data.points_per_egp_reference||1000;
  $("rateStatus").value=data.points_rate_status||"provisional";
  const rows=Array.isArray(data.merchants)?data.merchants:[];
  $("merchantRows").innerHTML=rows.map(m=>"<tr><td>"+esc(m.display_name)+"<br><small>"+esc(m.service_type)+"</small></td><td>"+esc(m.owner_user_id)+"</td><td>"+esc(m.page_reference)+"</td><td><span class='pill "+(m.status==="active"?"active":"pending")+"'>"+esc(m.status)+"</span></td></tr>").join("")||"<tr><td colspan='4'>لا توجد صفحات مسجلة بعد.</td></tr>";
@@ -101,7 +101,7 @@ document.querySelectorAll("[data-feature]").forEach(el=>el.addEventListener("cha
 $("saveRate").addEventListener("click",async()=>{
  const rate=Number($("referenceRate").value),rateStatus=$("rateStatus").value;
  if(!Number.isFinite(rate)||rate<=0){status("featureStatus","أدخل سعرًا مرجعيًا صحيحًا.",true);return;}
- try{await call("set_features",{features:{},points_per_usd_reference:rate,points_rate_status:rateStatus});status("featureStatus","تم حفظ مرجع السعر.");await load();}
+ try{await call("set_features",{features:{},points_per_egp_reference:rate,points_rate_status:rateStatus});status("featureStatus","تم حفظ مرجع السعر بالجنيه المصري.");await load();}
  catch(e){status("featureStatus",e.message,true);}
 });
 $("registerMerchant").addEventListener("click",async()=>{
