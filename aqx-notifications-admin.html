@@ -36,39 +36,33 @@
   <section class="panel">
    <h2>إرسال إشعار الأيقونة</h2><p class="hint">جهّز إشعار الأيقونة وحدد الجمهور المستهدف. هذه الصفحة مخصصة لإشعارات الأيقونة لحساب AQX الموحد.</p>
    <div class="field"><label for="audience">الجمهور المستهدف</label><select id="audience"><option>جميع مستخدمي AQX</option><option>مستخدم محدد</option><option>مجموعة محددة</option></select></div>
-   <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> الحقول المعروضة مبنية على الأعمدة الموجودة حاليًا في ملفات AQX. عناصر الاستهداف هنا إعدادات واجهة فقط؛ لم يتم ربطها باستعلام جمهور أو محرك الإرسال، ولم يتم تعديل قاعدة البيانات.</div></div>
+   <div class="notice" style="margin:0 0 15px"><span>ℹ️</span><div><strong>مصادر المعايير:</strong> القوائم تعرض لقطة فعلية من بيانات قاعدة AQX وقت آخر فحص، مع عدد الحسابات لكل قيمة. القيم التي لا يوجد لها مستخدمون تظهر بصفر. هذه قوائم عرض واختيار فقط وليست ربطًا تشغيليًا أو إرسالًا فعليًا.</div></div>
    <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">الموقع الجغرافي</summary>
-    <p class="hint" style="margin:9px 0 12px">يعتمد على الدولة المسجلة في بيانات الحساب أو الدولة/المدينة التي أضافها المستخدم لملفه العام. الدولة المكتشفة تعني بلد الاتصال التقريبي وليست إثبات إقامة.</p>
-    <div class="field"><label for="targetCountry">الدولة</label><input id="targetCountry" type="text" maxlength="100" placeholder="اسم الدولة أو رمزها"></div>
-    <div class="field"><label for="targetCity">المدينة</label><input id="targetCity" type="text" maxlength="100" placeholder="مدينة الملف العام"></div>
+    <p class="hint" style="margin:9px 0 12px">قائمة القيم والأعداد حسب البيانات الموجودة في قاعدة AQX عند آخر فحص. الدولة المكتشفة تعني بلد الاتصال التقريبي وليست إثبات إقامة. القيم غير الموجودة تظهر بصفر.</p>
+    <div class="field"><label for="targetCountry">الدولة — عدد الحسابات</label><select id="targetCountry"><option value="">لا توجد دولة مسجلة حاليًا — 0</option></select></div>
+    <div class="field"><label for="targetCity">المدينة — عدد الحسابات</label><select id="targetCity"><option value="">لا توجد مدينة مسجلة حاليًا — 0</option></select></div>
    </details>
    <details open style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">بيانات الملف الشخصي</summary>
-    <p class="hint" style="margin:9px 0 12px">النوع وتاريخ الميلاد من بيانات الملف الشخصي الاختيارية؛ لا تُحتسب الحسابات التي لم يضف أصحابها هذه البيانات ضمن اختيار محدد.</p>
-    <div class="field"><label for="targetGender">النوع المسجل اختياريًا</label><select id="targetGender"><option value="all">الكل</option><option value="male">ذكر</option><option value="female">أنثى</option><option value="unspecified">لم يحدد</option></select></div>
-    <div class="field">
-     <label>العمر (من — إلى)</label>
-     <div class="row">
-      <input id="ageMin" type="number" min="0" max="120" inputmode="numeric" placeholder="أقل عمر">
-      <input id="ageMax" type="number" min="0" max="120" inputmode="numeric" placeholder="أكبر عمر">
-     </div>
-    </div>
-    <div class="field"><label for="targetLocale">لغة الملف (Locale)</label><input id="targetLocale" type="text" maxlength="35" placeholder="مثال: ar أو en"></div>
-    <div class="field"><label for="targetTimezone">المنطقة الزمنية</label><input id="targetTimezone" type="text" maxlength="80" placeholder="مثال: Africa/Cairo"></div>
+    <p class="hint" style="margin:9px 0 12px">الأعداد تحصي الحسابات التي أدخلت البيانات فعليًا؛ الحساب الذي لم يضف تاريخ ميلاد أو نوعًا يظهر ضمن «غير مسجل».</p>
+    <div class="field"><label for="targetGender">النوع المسجل اختياريًا — عدد الحسابات</label><select id="targetGender"><option value="">ذكر — 0</option><option value="">أنثى — 0</option><option value="missing">لم يضف المستخدم النوع — 1</option></select></div>
+    <div class="field"><label for="ageBand">الفئة العمرية — عدد الحسابات</label><select id="ageBand"><option value="">أقل من 18 سنة — 0</option><option value="">18–24 سنة — 0</option><option value="">25–34 سنة — 0</option><option value="">35–44 سنة — 0</option><option value="">45–54 سنة — 0</option><option value="">55 سنة فأكثر — 0</option><option value="missing">تاريخ الميلاد غير مسجل — 1</option></select></div>
+    <div class="field"><label for="targetLocale">لغة الملف — عدد الحسابات</label><select id="targetLocale"><option value="ar">ar — 1</option></select></div>
+    <div class="field"><label for="targetTimezone">المنطقة الزمنية — عدد الحسابات</label><select id="targetTimezone"><option value="Africa/Cairo">Africa/Cairo — 1</option></select></div>
    </details>
    <details style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">التخصصات والاهتمامات</summary>
-    <p class="hint" style="margin:9px 0 12px">تُستخدم فقط القيم التي أضافها المستخدم في ملفه العام أو شخصياته المهنية ومهاراته.</p>
-    <div class="field"><label for="targetCategory">فئة الشخصية</label><input id="targetCategory" type="text" maxlength="120" placeholder="مفتاح أو اسم فئة الشخصية"></div>
-    <div class="field"><label for="targetProfessionalTitle">المسمى المهني</label><input id="targetProfessionalTitle" type="text" maxlength="120" placeholder="المسمى المهني المسجل"></div>
-    <div class="field"><label for="targetInterest">الاهتمام</label><input id="targetInterest" type="text" maxlength="120" placeholder="اهتمام اختاره المستخدم"></div>
-    <div class="field"><label for="targetSkill">المهارة</label><input id="targetSkill" type="text" maxlength="120" placeholder="اسم المهارة المسجلة"></div>
+    <p class="hint" style="margin:9px 0 12px">الفئات من جدول تصنيفات الشخصيات الفعلي، ويظهر بجانب كل فئة عدد الحسابات التي تستخدمها. المسميات والاهتمامات والمهارات تعرض القيم المسجلة فقط.</p>
+    <div class="field"><label for="targetCategory">فئة الشخصية — عدد الحسابات</label><select id="targetCategory"><option value="">اختر فئة الشخصية</option><option value="chef">الطاهي — 0</option><option value="merchant">التاجر — 0</option><option value="programmer">المبرمج — 0</option><option value="designer">المصمم — 0</option><option value="teacher">المعلم — 0</option><option value="photographer">المصور — 0</option><option value="doctor">الطبيب — 0</option><option value="lawyer">المحامي — 0</option><option value="engineer">المهندس — 0</option><option value="writer">الكاتب — 0</option><option value="content_creator">صانع المحتوى — 0</option><option value="marketer">المسوق — 0</option><option value="technician">الفني والحرفي — 0</option><option value="student">الطالب — 0</option><option value="company_owner">صاحب شركة — 0</option><option value="freelancer">مستقل — 0</option><option value="farmer">المزارع — 0</option><option value="artist">الفنان — 0</option><option value="buyer">المشتري — 0</option><option value="public_figure">شخصية عامة — 0</option><option value="publisher">ناشر — 0</option><option value="advertiser">معلن — 0</option><option value="custom">شخصية مخصصة — 0</option></select></div>
+    <div class="field"><label for="targetProfessionalTitle">المسمى المهني — عدد الحسابات</label><select id="targetProfessionalTitle"><option value="">لا توجد مسميات مهنية مسجلة — 0</option></select></div>
+    <div class="field"><label for="targetInterest">الاهتمام — عدد الحسابات</label><select id="targetInterest"><option value="">لا توجد اهتمامات مسجلة — 0</option></select></div>
+    <div class="field"><label for="targetSkill">المهارة — عدد الحسابات</label><select id="targetSkill"><option value="">لا توجد مهارات مسجلة — 0</option></select></div>
    </details>
    <details style="border:1px solid #29445d;border-radius:13px;padding:13px;margin:0 0 13px;background:#0d1b2b">
     <summary style="cursor:pointer;color:#a9d7f0;font-size:13px;font-weight:800">بيانات إنشاء الحساب</summary>
     <p class="hint" style="margin:9px 0 12px">مصدر التسجيل وتاريخ إنشاء الحساب موجودان في سجل الحساب المركزي.</p>
-    <div class="field"><label for="targetRegistrationSource">مصدر التسجيل</label><input id="targetRegistrationSource" type="text" maxlength="120" placeholder="رمز أو اسم مصدر التسجيل"></div>
+    <div class="field"><label for="targetRegistrationSource">مصدر التسجيل — عدد الحسابات</label><select id="targetRegistrationSource"><option value="AQX Wallet">AQX Wallet — 1</option></select></div>
     <div class="row">
      <div class="field"><label for="createdFrom">تاريخ إنشاء الحساب من</label><input id="createdFrom" type="date"></div>
      <div class="field"><label for="createdTo">تاريخ إنشاء الحساب إلى</label><input id="createdTo" type="date"></div>
