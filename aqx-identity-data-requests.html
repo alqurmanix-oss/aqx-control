@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>AQX | طلبات تعديل بيانات الهوية</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fc;--panel:#fff;--ink:#20283b;--muted:#718096;--line:#e1e7f0;--purple:#7554ba;--blue:#5aa9dc;--green:#16866b;--red:#c24e64;--gold:#a77a29}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0,#e7e2fa 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#dff1fb 0,transparent 36%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(12px,3vw,30px);background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{font-weight:950;font-size:20px;letter-spacing:2px;color:var(--purple)}.brand small{display:block;font-size:10px;letter-spacing:1.2px;color:var(--muted)}
+button,a.btn{font:inherit;font-weight:750;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,a.btn:hover{border-color:var(--purple)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1450px;margin:auto;padding:24px clamp(12px,3vw,30px) 50px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--purple)}h1{font-size:clamp(24px,4vw,35px);margin:5px 0}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.state{border:1px solid #d8c9f1;background:#f5f0ff;color:#6345a1;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:800}
+.notice{border:1px solid #d5e6f0;background:#f0f8fc;color:#36566b;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.8;margin-bottom:14px}.notice.error{border-color:#f0c9d0;background:#fff2f4;color:#8b3547}
+.layout{display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.5fr);gap:15px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 28px #23365a0b;min-width:0}.panel h2{font-size:17px;margin:0 0 12px}
+.queue{display:grid;gap:9px;max-height:calc(100vh - 250px);overflow:auto}.request{width:100%;text-align:right;background:#fbfcff;border:1px solid var(--line);border-radius:13px;padding:13px}.request.active{border-color:var(--purple);background:#f7f3ff}.request strong{display:block;font-size:13px}.request small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.pill{display:inline-block;border-radius:99px;padding:4px 9px;margin-top:8px;background:#eef1f7;color:#526177;font-size:10px}.pill.approved{background:#e8f7f1;color:#14745c}.pill.review{background:#fff5e4;color:#94671d}
+.empty{border:1px dashed #cbd5e1;border-radius:13px;padding:24px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
+.detail{display:grid;gap:13px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.data b{display:block;font-size:11px;color:#69788d;margin-bottom:6px}.data span{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.compare .old{border-right:3px solid #d3a7b1}.compare .new{border-right:3px solid #83c9b0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:linear-gradient(120deg,#7253b8,#579fd2);border-color:transparent;color:white}.success{background:#e9f7f1;border-color:#b8e4d4;color:#126e55}.danger{background:#fff1f3;border-color:#f0c5cd;color:#a13d50}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:12px;resize:vertical;background:#fcfdff;color:var(--ink)}
+.smallnote{font-size:11px;color:var(--muted);line-height:1.8}
+footer{text-align:center;color:#8995a7;font-size:10px;padding:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.queue{max-height:300px}.hero{align-items:start;flex-direction:column}}
+@media(max-width:520px){.columns,.compare{grid-template-columns:1fr}.panel{padding:12px}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">AQX<small>IDENTITY DATA GOVERNANCE</small></div>
+ <div class="actions"><button id="refresh">تحديث</button><a class="btn" href="aqx-identity-verifications.html">مراجعة التوثيق</a><button id="logout">خروج آمن</button></div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="eyebrow">PRIVATE / OWNER SESSION ONLY</div><h1>طلبات تعديل بيانات الهوية</h1><p class="muted">فك التشفير يتم داخل الخادم. تعرض هذه الصفحة القيم القديمة والمقترحة، وتسجل القرار والتطبيق في سجل تدقيق ثابت.</p></div>
+  <span class="state" id="sessionState">جارٍ التحقق من جلسة المالك</span>
+ </section>
+ <div id="message" class="notice">جارٍ تحميل الطلبات الآمنة...</div>
+ <div class="layout">
+  <section class="panel">
+   <h2>قائمة الطلبات <span id="count" class="muted"></span></h2>
+   <div id="queue" class="queue"><div class="empty">جارٍ التحميل...</div></div>
+  </section>
+  <section class="panel">
+   <div id="detail" class="detail"><div class="empty">اختر طلبًا لعرض تفاصيله بعد فك التشفير الآمن.</div></div>
+  </section>
+ </div>
+</main>
+<footer>AQX · بيانات خاصة · لا يتم عرض مفاتيح التشفير أو الحمولة المشفرة في المتصفح</footer>
+<script>
+(()=>{"use strict";
+const API="https://fkiokwwztbyztleeuwks.supabase.co/functions/v1/aqx-identity-data-change-admin";
+const TOKEN_KEY="aqx_admin_session_token";
+const $=id=>document.getElementById(id);
+let selected=null,busy=false,ending=false,lastActivity=Date.now(),idleTimer;
+const IDLE=15*60*1000;
+function token(){return localStorage.getItem(TOKEN_KEY)||""}
+function clearSession(){localStorage.removeItem(TOKEN_KEY);localStorage.removeItem("aqx_admin_session_expires_at")}
+function deny(){clearSession();location.replace("aqx-admin-login.html")}
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(Date.now()-lastActivity>=IDLE)logout();else resetIdle()},Math.max(1000,IDLE-(Date.now()-lastActivity)))}
+function activity(){if(ending)return;if(Date.now()-lastActivity>=IDLE){logout();return}lastActivity=Date.now();resetIdle()}
+["pointerdown","keydown","touchstart","scroll","wheel"].forEach(x=>addEventListener(x,activity,{passive:true}));resetIdle();
+async function call(action,payload={}){const t=token();if(!/^[a-f0-9]{64}$/i.test(t)){deny();throw new Error("جلسة المالك غير موجودة.")}const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});const d=await r.json().catch(()=>null);if(r.status===401){deny();throw new Error("انتهت جلسة الإدارة.")}if(!r.ok||d?.success!==true)throw new Error(d?.error||"تعذر تنفيذ العملية.");return d}
+function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
+function date(v){return v?new Date(v).toLocaleString("ar-EG"):"—"}
+function val(v){return v===null||v===undefined||v===""?"غير مسجل":String(v)}
+function field(label,v,cls=""){const d=node("div","data "+cls);d.append(node("b","",label),node("span","",val(v)));return d}
+function statusText(s){return ({security_pending:"بانتظار التحقق الأمني",queued_ai_review:"جاهز للمراجعة",ai_reviewing:"قيد المراجعة",approved:"موافَق عليه — بانتظار التطبيق",rejected:"مرفوض",applied:"تم التطبيق",failed_safe:"متوقف للحماية",cancelled:"ملغى"})[s]||s||"—"}
+function renderQueue(items){const q=$("queue");q.replaceChildren();$("count").textContent="("+items.length+")";if(!items.length){q.append(node("div","empty","لا توجد طلبات تعديل تنتظر المراجعة أو التطبيق."));$("detail").replaceChildren(node("div","empty","ستظهر تفاصيل الطلب هنا عند وصول طلب جديد."));return}
+ items.forEach(item=>{const b=node("button","request"+(selected===item.id?" active":""));b.type="button";b.append(node("strong","", "طلب تعديل · "+String(item.id).slice(0,8).toUpperCase()),node("small","","معرّف الحساب: "+item.user_id),node("small","","تاريخ الطلب: "+date(item.submitted_at)),node("small","","الحقول: "+((item.changed_fields||[]).join("، ")||"—")),node("span","pill "+(item.status==="approved"?"approved":"review"),statusText(item.status)));b.addEventListener("click",()=>loadDetail(item.id));q.append(b)})}
+function renderDetail(item){const d=$("detail");d.replaceChildren();
+ const top=node("div","topline");const h=node("div");h.append(node("div","eyebrow","REQUEST "+String(item.id).slice(0,8).toUpperCase()),node("h2","","طلب تعديل بيانات"));top.append(h,node("span","state",statusText(item.status)));d.append(top);
+ const meta=node("div","columns");meta.append(field("معرّف المستخدم",item.user_id),field("تاريخ التقديم",date(item.submitted_at)),field("المهلة المحددة للمراجعة",date(item.review_deadline)),field("سبب الطلب",item.reason));d.append(node("h3","","بيانات الطلب"),meta);
+ const security=node("div","columns");security.append(field("تأكيد البريد",date(item.email_challenge_verified_at)),field("المصادقة القوية",date(item.strong_auth_verified_at)),field("اجتياز بوابة الأمان",item.security_checks?.security_gate_passed_at?date(item.security_checks.security_gate_passed_at):"غير مثبت"),field("الجلسة متطابقة",item.security_checks?.same_active_session===true?"نعم":"لا"));d.append(node("h3","","التحقق الأمني"),security);
+ d.append(node("h3","","مقارنة البيانات — القديمة والجديدة"));const compare=node("div","compare");
+ const old=node("div","data old");old.append(node("b","","القيم الحالية"));const oldList=node("div","detail");const fresh=node("div","data new");fresh.append(node("b","","القيم المقترحة"));const newList=node("div","detail");
+ const labels={first_name:"الاسم الأول",father_name:"اسم الأب",last_name:"اسم العائلة",date_of_birth:"تاريخ الميلاد",gender:"النوع",marital_status:"الحالة الاجتماعية",country_name:"الدولة",document_type:"نوع الهوية",document_expiry_date:"انتهاء الهوية",occupation:"المهنة",education_level:"المؤهل",education_specialization:"التخصص",experience_years:"سنوات الخبرة",experience_summary:"ملخص الخبرة",governorate:"المحافظة",district:"المنطقة",detailed_address:"العنوان التفصيلي",phone_number:"رقم الهاتف"};
+ (item.changed_fields||[]).forEach(k=>{oldList.append(field(labels[k]||k,item.old_values?.[k]));newList.append(field(labels[k]||k,item.new_values?.[k]))});old.append(oldList);fresh.append(newList);compare.append(old,fresh);d.append(compare);
+ const note=node("textarea");note.id="decisionReason";note.placeholder="سبب القرار أو ملاحظات المراجعة (سبب الرفض إلزامي)...";d.append(node("h3","","قرار المراجعة والتطبيق"),note);
+ const actions=node("div","actions");
+ if(item.status==="queued_ai_review"||item.status==="ai_reviewing"){
+  const yes=node("button","primary","اعتماد التعديل");yes.type="button";yes.addEventListener("click",()=>decide(item.id,"approved",note.value));
+  const no=node("button","danger","رفض الطلب");no.type="button";no.addEventListener("click",()=>decide(item.id,"rejected",note.value));actions.append(yes,no);
+ }else if(item.status==="approved"){
+  const apply=node("button","success","تطبيق التعديل على الملف");apply.type="button";apply.addEventListener("click",()=>applyChange(item.id));actions.append(apply);
+ }else actions.append(node("span","smallnote","لا توجد عملية متاحة لهذه الحالة."));
+ d.append(actions,node("p","smallnote","الموافقة لا تعدّل الملف مباشرة. يلزم تنفيذ خطوة التطبيق المنفصلة. التطبيق يتحقق مجددًا من القيم الأصلية ويوقف نفسه إذا تغيرت."));
+}
+async function loadDetail(id){selected=id;try{const d=await call("detail",{request_id:id});renderDetail(d.item);document.querySelectorAll(".request").forEach(x=>x.classList.remove("active"))}catch(e){showError(e.message)}}
+function showError(s){$("message").className="notice error";$("message").textContent=s}
+async function refresh(){if(busy||ending)return;busy=true;$("refresh").disabled=true;try{const d=await call("list",{limit:100});renderQueue(d.requests||[]);$("sessionState").textContent="جلسة المالك مؤكدة";$("message").className="notice";$("message").textContent="تم تحميل "+(d.count||0)+" طلب. فك التشفير لا يحدث إلا عند فتح طلب محدد.";if(selected&&(d.requests||[]).some(x=>x.id===selected))await loadDetail(selected);else if(d.requests?.length){selected=d.requests[0].id;await loadDetail(selected)}else selected=null}catch(e){showError(e.message);$("sessionState").textContent="تعذر التحقق"}finally{busy=false;$("refresh").disabled=false}}
+async function decide(id,decision,reason){if(decision==="rejected"&&reason.trim().length<3){showError("اكتب سبب الرفض بوضوح قبل تسجيل القرار.");return}const label=decision==="approved"?"اعتماد التعديل":"رفض الطلب";if(!confirm("تأكيد "+label+"؟"))return;try{const d=await call("decide",{request_id:id,decision,reason:reason.trim()||null});$("message").className="notice";$("message").textContent="تم تسجيل القرار: "+statusText(d.status)+".";await refresh()}catch(e){showError(e.message)}}
+async function applyChange(id){if(!confirm("سيتم تحديث حقول الملف الشخصي الآن. هل تؤكد التطبيق النهائي؟"))return;try{const d=await call("apply",{request_id:id});$("message").className="notice";$("message").textContent="تم تطبيق التعديل بنجاح وتسجيله في سجل التدقيق.";selected=null;await refresh()}catch(e){showError(e.message)}}
+async function logout(){if(ending)return;ending=true;try{await fetch("https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center",{method:"POST",headers:{"Authorization":"Bearer "+token(),"Content-Type":"application/json"},body:JSON.stringify({action:"auth.logout",payload:{}}),cache:"no-store"})}catch{}clearSession();location.replace("aqx-admin-login.html")}
+$("refresh").addEventListener("click",refresh);$("logout").addEventListener("click",logout);addEventListener("pageshow",refresh);refresh();
+})();
+</script>
+</body>
+</html>
