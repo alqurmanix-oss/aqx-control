@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>AQX | التوثيقات الإدارية</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101e31;--panel2:#14263b;--line:#29405a;--text:#edf5ff;--muted:#9cafc6;--mint:#69dfb4;--blue:#79b4ff;--gold:#e9c77f;--red:#ff8996}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0,#183b5d 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(14px,3vw,34px);background:#08111fe8;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{font-weight:900;font-size:20px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+button,a.btn{border:1px solid var(--line);border-radius:11px;background:#152941;color:var(--text);padding:10px 14px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}button:hover,a.btn:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,34px) 50px}.intro{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}.eyebrow{color:var(--mint);font-size:11px;font-weight:900;letter-spacing:1.3px}h1{font-size:clamp(24px,4vw,36px);margin:6px 0}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.8}
+.layout{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.6fr);gap:15px;align-items:start}.panel{background:linear-gradient(150deg,#14263b,#0e1a2b);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.panel h2{font-size:17px;margin:0 0 12px}.queue{display:grid;gap:9px;max-height:calc(100vh - 230px);overflow:auto;padding-inline-end:3px}.request{display:block;width:100%;text-align:right;background:#0c1929;border:1px solid #2a415b;border-radius:13px;padding:13px}.request.active{border-color:var(--mint);background:#102a35}.request strong{display:block;font-size:13px}.request small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.pill{display:inline-block;border:1px solid #4b6680;border-radius:99px;padding:3px 8px;color:#bfd5e9;font-size:10px;margin-top:8px}
+.empty{border:1px dashed #3b5670;border-radius:13px;padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}.detail{display:grid;gap:13px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.badge{border:1px solid #705d37;background:#30291c;color:var(--gold);border-radius:99px;padding:7px 11px;font-size:11px}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.data{background:#0b1929;border:1px solid #263c54;border-radius:12px;padding:12px;min-width:0}.data b{display:block;color:#a9c4de;font-size:11px;margin-bottom:5px}.data span{font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.doc{background:#0b1929;border:1px solid #263c54;border-radius:12px;padding:10px;min-width:0}.doc img{width:100%;height:170px;object-fit:contain;background:#07111d;border-radius:8px}.doc iframe{width:100%;height:170px;border:0;background:#07111d;border-radius:8px}.doc a{color:#9fc8ff;font-size:11px;display:inline-block;margin-top:8px}.doc p{font-size:11px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.profile-photo{width:112px;height:112px;object-fit:cover;border-radius:50%;border:2px solid #4b6680;background:#0b1929}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:#173b38;border-color:#327a69;color:#a9f1d5}.danger{background:#3a1c2a;border-color:#794054;color:#ffc2ca}.gold{background:#332b1d;border-color:#77623a;color:#f0d79c}
+textarea{width:100%;min-height:90px;background:#091726;color:var(--text);border:1px solid #38516b;border-radius:11px;padding:12px;font:inherit;font-size:12px;resize:vertical}
+.notice{border:1px solid #31536b;background:#10283a;color:#c6ddeb;border-radius:12px;padding:12px;font-size:12px;line-height:1.8}.error{border-color:#793d4b;background:#351923;color:#ffd1d7}
+footer{text-align:center;color:#71849c;font-size:10px;padding:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.queue{max-height:300px}.intro{align-items:start;flex-direction:column}}
+@media(max-width:520px){.columns{grid-template-columns:1fr}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AQX<small>IDENTITY REVIEW CONSOLE</small></div><div class="actions"><button id="refresh">تحديث الطلبات</button><a class="btn" href="aqx-central-dashboard.html">لوحة الإدارة</a><button id="logout">خروج آمن</button></div></header>
+<main>
+ <div class="intro"><div><div class="eyebrow">PRIVATE / OWNER ONLY</div><h1>مراجعة طلبات توثيق الهوية</h1><p class="muted">كل طلب يعرض الملف الشخصي الخاص والمستندات المسجلة وصورة الملف للمقارنة.</p></div><span class="badge" id="sessionState">جارٍ التحقق من جلسة المالك</span></div>
+ <div id="message" class="notice">جارٍ تحميل قائمة الطلبات...</div>
+ <div class="layout" style="margin-top:14px">
+  <section class="panel"><h2>طلبات قيد المراجعة <span id="count" class="muted"></span></h2><div id="queue" class="queue"><div class="empty">جارٍ التحميل...</div></div></section>
+  <section class="panel"><div id="detail" class="detail"><div class="empty">اختر طلبًا من القائمة لعرض الملف والمستندات.</div></div></section>
+ </div>
+</main>
+<footer>AQX · بيانات الهوية لا تُرسل كمرفقات خارج لوحة الإدارة</footer>
+<script>
+(()=>{"use strict";
+const API="https://fkiokwwztbyztleeuwks.supabase.co/functions/v1/aqx-identity-review-admin";
+const TOKEN_KEY="aqx_admin_session_token",EXP_KEY="aqx_admin_session_expires_at";
+const $=id=>document.getElementById(id);let selected=null,busy=false,ending=false,lastActivity=Date.now(),idleTimer;
+const IDLE=15*60*1000;
+function token(){return localStorage.getItem(TOKEN_KEY)||""}
+function clearSession(){localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY)}
+function deny(){clearSession();location.replace("aqx-admin-login.html")}
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(Date.now()-lastActivity>=IDLE)logout();else resetIdle()},Math.max(1000,IDLE-(Date.now()-lastActivity)))}
+function activity(){if(ending)return;if(Date.now()-lastActivity>=IDLE){logout();return}lastActivity=Date.now();resetIdle()}
+["pointerdown","keydown","touchstart","scroll","wheel"].forEach(x=>addEventListener(x,activity,{passive:true}));resetIdle();
+async function call(action,payload={}){const t=token();if(!/^[a-f0-9]{64}$/.test(t))deny();const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});const d=await r.json().catch(()=>null);if(r.status===401){deny();throw new Error("انتهت جلسة الإدارة.")}if(!r.ok||d?.success!==true)throw new Error(d?.error||"تعذر تنفيذ الطلب.");return d}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
+function date(v){return v?new Date(v).toLocaleString("ar-EG"):"—"}
+function value(v){return v===null||v===undefined||v===""?"غير مسجل":String(v)}
+function field(label,v){const d=el("div","data");d.append(el("b","",label),el("span","",value(v)));return d}
+function statusLabel(s){return ({pending:"قيد المراجعة",review_required:"مطلوب استكمال",verified:"تم التوثيق",failed:"مرفوض",expired:"منتهي"})[s]||s||"—"}
+function renderQueue(items){const q=$("queue");q.replaceChildren();$("count").textContent="("+items.length+")";if(!items.length){q.append(el("div","empty","لا توجد طلبات توثيق معلّقة حاليًا."));$("detail").replaceChildren(el("div","empty","ستظهر تفاصيل الطلب هنا عند وصول طلب جديد."));return}
+ items.forEach(item=>{const r=item.request||{},a=item.account||{},p=item.profile||{};const b=el("button","request"+(selected===r.id?" active":""));b.type="button";b.append(el("strong","",p.display_name||[p.first_name,p.father_name,p.last_name].filter(Boolean).join(" ")||a.aqx_id||"مستخدم AQX"),el("small","", "AQX ID: "+value(a.aqx_id)),el("small","",date(r.created_at)),el("span","pill",statusLabel(r.status)));b.addEventListener("click",()=>loadDetail(r.id));q.append(b)});
+}
+function renderDetail(item){const d=$("detail");d.replaceChildren();const r=item.request||{},a=item.account||{},p=item.profile||{},v=item.verification||{},docs=Array.isArray(item.documents)?item.documents:[];
+ const top=el("div","topline");const title=el("div");title.append(el("div","eyebrow","REQUEST "+String(r.id||"").slice(0,8).toUpperCase()),el("h2","",p.display_name||[p.first_name,p.father_name,p.last_name].filter(Boolean).join(" ")||"طلب توثيق جديد"));top.append(title,el("span","badge",statusLabel(r.status)));d.append(top);
+ const account=el("div","columns");account.append(field("معرّف AQX",a.aqx_id),field("البريد الإلكتروني",a.email),field("تاريخ إنشاء الحساب",date(a.registered_at)),field("تاريخ تقديم الطلب",date(r.created_at)));d.append(el("h3","","بيانات الحساب والطلب"),account);
+ const photo=el("div","topline");photo.append(el("h3","","صورة الملف الشخصي"));if(p.photo_url){const img=el("img","profile-photo");img.src=p.photo_url;img.alt="صورة الملف الشخصي";photo.append(img)}else photo.append(el("span","muted","لا توجد صورة شخصية مسجلة"));d.append(photo);
+ const prof=el("div","columns");[
+ ["الاسم الأول",p.first_name],["اسم الأب",p.father_name],["اسم العائلة",p.last_name],["تاريخ الميلاد",p.date_of_birth],
+ ["النوع",p.gender],["الحالة الاجتماعية",p.marital_status],["الدولة",p.country_name],["المحافظة",p.governorate],
+ ["المنطقة",p.district],["العنوان التفصيلي",p.detailed_address],["الهاتف",p.phone_number],["هاتف الطوارئ",p.emergency_phone],
+ ["واتساب",p.whatsapp_number],["المهنة",p.occupation],["المؤهل",p.education_level],["التخصص",p.education_specialization],
+ ["سنوات الخبرة",p.experience_years],["انتهاء مستند الهوية المسجل",p.document_expiry_date]
+ ].forEach(x=>prof.append(field(x[0],x[1])));d.append(el("h3","","الملف الشخصي الخاص"),prof);
+ const vs=el("div","columns");vs.append(field("حالة الهوية",v.identity_status),field("حالة مستند الهوية",v.identity_document_status),field("فحص الحيوية",v.liveness_status),field("مطابقة الوجه",v.face_match_status),field("موافقة القياسات الحيوية",date(v.biometric_consent_at)));d.append(el("h3","","نتائج الفحوصات"),vs);
+ d.append(el("h3","","المستندات الرسمية ("+docs.length+")"));const wrap=el("div","docs");if(!docs.length)wrap.append(el("div","empty","لا توجد مستندات مسجلة لهذا الحساب."));
+ docs.forEach(doc=>{const card=el("article","doc");card.append(el("strong","",doc.document_type||"مستند"),el("p","", "الحالة: "+statusLabel(doc.verification_status)+" · الصلاحية: "+value(doc.expires_at)));if(doc.preview_url&&String(doc.mime_type).startsWith("image/")){const img=el("img");img.src=doc.preview_url;img.alt=doc.document_type||"مستند";card.append(img)}else if(doc.preview_url&&doc.mime_type==="application/pdf"){const frame=el("iframe");frame.src=doc.preview_url;frame.title=doc.document_type||"PDF";card.append(frame)}else card.append(el("p","","تعذر إنشاء معاينة آمنة لهذا الملف."));if(doc.preview_url){const a=el("a","","فتح المستند في نافذة منفصلة");a.href=doc.preview_url;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}wrap.append(card)});d.append(wrap);
+ const actions=el("section","detail");actions.append(el("h3","","قرار المراجعة"));const note=el("textarea");note.id="decisionReason";note.placeholder="اكتب سبب الرفض أو المستندات والبيانات الناقصة عند الحاجة...";actions.append(note);const buttons=el("div","actions");const approve=el("button","primary","تم التوثيق");approve.type="button";approve.disabled=!(v.biometric_consent_at&&v.liveness_status==="passed"&&v.face_match_status==="matched"&&docs.some(x=>["identity","civil_status"].includes(x.document_category)&&["pending","accepted"].includes(x.verification_status)));approve.title=approve.disabled?"لا يمكن اعتماد الهوية قبل اكتمال الموافقة والتقاط الوجه الحي ومطابقة الوجه":"اعتماد التوثيق";
+ const more=el("button","gold","طلب استكمال");more.type="button";const reject=el("button","danger","رفض الطلب");reject.type="button";
+ approve.addEventListener("click",()=>decide(r.id,"verified",note.value));more.addEventListener("click",()=>decide(r.id,"review_required",note.value));reject.addEventListener("click",()=>decide(r.id,"failed",note.value));buttons.append(approve,more,reject);actions.append(buttons);d.append(actions);
+}
+async function loadDetail(id){selected=id;try{const data=await call("detail",{request_id:id});renderDetail(data.item);document.querySelectorAll(".request").forEach(x=>x.classList.remove("active"));}catch(e){$("message").className="notice error";$("message").textContent=e.message}}
+async function refresh(){if(busy||ending)return;busy=true;$("refresh").disabled=true;try{const data=await call("list");renderQueue(data.requests||[]);$("sessionState").textContent="جلسة المالك مؤكدة";$("message").className="notice";$("message").textContent="تم تحميل الطلبات. المستندات تظهر بروابط مؤقتة داخل جلسة الإدارة.";if(selected){const found=(data.requests||[]).some(x=>x.request?.id===selected);if(found)await loadDetail(selected);else{selected=null;if(data.requests?.[0])await loadDetail(data.requests[0].request.id)}}else{const wanted=new URLSearchParams(location.search).get("request_id");const found=(data.requests||[]).find(x=>x.request?.id===wanted);if(found)await loadDetail(wanted);else if(data.requests?.[0])await loadDetail(data.requests[0].request.id)}}catch(e){$("message").className="notice error";$("message").textContent=e.message;$("sessionState").textContent="تعذر التحقق"}finally{busy=false;$("refresh").disabled=false}}
+async function decide(id,decision,reason){if((decision==="failed"||decision==="review_required")&&reason.trim().length<3){$("message").className="notice error";$("message").textContent="اكتب سبب الرفض أو النواقص قبل تسجيل القرار.";return}if(!confirm(decision==="verified"?"تأكيد اعتماد توثيق الهوية؟":decision==="failed"?"تأكيد رفض طلب التوثيق؟":"إرسال طلب استكمال المستندات؟"))return;try{const data=await call("decide",{request_id:id,decision,reason:reason.trim()||null});$("message").className="notice";$("message").textContent="تم تسجيل القرار: "+statusLabel(data.status);selected=null;await refresh()}catch(e){$("message").className="notice error";$("message").textContent=e.message}}
+async function logout(){if(ending)return;ending=true;try{const t=token();await fetch("https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center",{method:"POST",headers:{"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({action:"auth.logout",payload:{}}),cache:"no-store"})}catch{}clearSession();location.replace("aqx-admin-login.html")}
+$("refresh").addEventListener("click",refresh);$("logout").addEventListener("click",logout);addEventListener("pageshow",refresh);refresh();
+})();
+</script>
+</body></html>
