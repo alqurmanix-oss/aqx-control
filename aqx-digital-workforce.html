@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>AQX | مركز متابعة الموظفين الرقميين</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#263b57;--text:#edf4ff;--muted:#9fb0c8;--accent:#54d6a0;--blue:#6da9ff;--warn:#f4c66b;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#183455 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(14px,4vw,44px);border-bottom:1px solid var(--line);background:#08111fdc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
+.brand{font-weight:900;letter-spacing:2px;font-size:21px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button,.link{border:1px solid var(--line);background:#15263c;color:var(--text);padding:10px 13px;border-radius:11px;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}button:hover,.link:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:wait}
+main{max-width:1420px;margin:auto;padding:26px clamp(13px,3vw,36px) 60px}.welcome{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:20px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px}h1{margin:7px 0;font-size:clamp(24px,4vw,36px)}.sub{color:var(--muted);margin:0;line-height:1.8;font-size:13px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px currentColor}
+.notice{margin:14px 0;padding:13px 15px;border-radius:12px;background:#10283a;border:1px solid #28506a;color:#c9e7f8;line-height:1.7;font-size:13px}.error{background:#351824;border-color:#713348;color:#ffd9df}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.metric-label{color:var(--muted);font-size:12px}.metric{font-size:28px;font-weight:900;margin-top:9px;overflow-wrap:anywhere}.metric-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}h2{font-size:17px;margin:0}.tag{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:1px}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.kind-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-weight:900}.kind-title small{color:var(--muted);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat{background:#091423;border:1px solid #20344d;padding:11px;border-radius:10px;min-width:0}.stat b{display:block;font-size:20px;overflow-wrap:anywhere}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:570px;font-size:12px}th,td{padding:11px 12px;border-bottom:1px solid #20344d;text-align:right}th{color:#9fb0c8;background:#0b1727;font-weight:800}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#1c3046;color:#bcd0e7;font-size:10px;font-weight:800}.pill.good{background:#12372d;color:#8ce4bf}.pill.warn{background:#3c321a;color:#f6d58a}.pill.bad{background:#421f2b;color:#ff9aaa}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}.footnote{color:#7f93ad;font-size:11px;line-height:1.8;margin-top:18px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}.status{white-space:normal}}
+@media(max-width:430px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">AQX<small>DIGITAL WORKFORCE</small></div>
+ <div class="actions"><a class="link" href="aqx-central-dashboard.html">العودة للوحة المركزية</a><button id="refresh">تحديث</button><button id="logout">تسجيل الخروج</button></div>
+</header>
+<main>
+ <div class="welcome">
+  <div><div class="eyebrow">مراقبة مستقلة · قراءة فقط</div><h1>مركز متابعة الموظفين الرقميين</h1><p class="sub">متابعة الروبوتات والبوتات وصحة التشغيل والطوابير وسجل الأعطال، دون صلاحيات لإدارة الأشخاص أو تغيير الموظفين.</p></div>
+  <div class="status"><span class="dot" id="statusDot"></span><span id="sessionState">التحقق من جلسة الإدارة...</span></div>
+ </div>
+ <div class="notice" id="message" role="status">جارٍ الاتصال بمحرك المراقبة...</div>
+ <section class="grid" aria-label="ملخص التشغيل">
+  <article class="card"><div class="metric-label">الحالة العامة</div><div class="metric" id="overallStatus">—</div><div class="metric-sub" id="observedAt">لم تصل لقطة بعد</div></article>
+  <article class="card"><div class="metric-label">إجمالي الموظفين</div><div class="metric" id="employeesTotal">—</div><div class="metric-sub">Robot + Bot</div></article>
+  <article class="card"><div class="metric-label">عمليات Runtime</div><div class="metric" id="runtimeTotal">—</div><div class="metric-sub">الموجودة في المحرك</div></article>
+  <article class="card"><div class="metric-label">إجمالي المهام</div><div class="metric" id="jobsTotal">—</div><div class="metric-sub">كل حالات الطوابير</div></article>
+  <article class="card"><div class="metric-label">القدرات المفعّلة</div><div class="metric" id="capabilitiesTotal">—</div><div class="metric-sub">من قائمة السماح</div></article>
+  <article class="card"><div class="metric-label">أحداث الأعطال</div><div class="metric" id="incidentsTotal">—</div><div class="metric-sub">الأحداث المسجلة مؤخرًا</div></article>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>حالة مساري الموظفين</h2><span class="tag">ROBOT / BOT</span></div>
+  <div class="twocol">
+   <article class="card"><div class="kind-title">🤖 الروبوتات <small>ROBOT TRACK</small></div><div class="stats" id="robotStats"></div></article>
+   <article class="card"><div class="kind-title">🧩 البوتات <small>BOT TRACK</small></div><div class="stats" id="botStats"></div></article>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>الأعطال والتنبيهات</h2><span class="tag">INCIDENT LOG</span></div>
+  <div class="table-wrap"><table><thead><tr><th>وقت الرصد</th><th>المسار</th><th>الرمز</th><th>الخطورة</th><th>التفاصيل</th></tr></thead><tbody id="incidentsBody"><tr><td colspan="5" class="empty">لا توجد بيانات بعد.</td></tr></tbody></table></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>اتجاه الحالة خلال 24 ساعة</h2><span class="tag">24H HEALTH TREND</span></div>
+  <div class="table-wrap"><table><thead><tr><th>الساعة</th><th>سليم</th><th>متدهور</th><th>حرج</th><th>خامل</th></tr></thead><tbody id="trendBody"><tr><td colspan="5" class="empty">بانتظار اللقطات.</td></tr></tbody></table></div>
+ </section>
+ <p class="footnote">هذه الصفحة للعرض والمراقبة فقط. لا تحتوي على أوامر تعيين أو فصل أو مكافآت أو خصومات أو تغيير صلاحيات أو تشغيل قدرات. تعتمد على جلسة AQX الإدارية القائمة، ولا تنشئ جلسة موازية.</p>
+</main>
+<script>
+(() => {
+ "use strict";
+ const API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-digital-workforce-control-center";
+ const ADMIN_API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
+ const TOKEN_KEY="aqx_admin_session_token";
+ const $=id=>document.getElementById(id);
+ let busy=false,ending=false,lastActivity=Date.now(),idleTimer;
+ const IDLE_LIMIT=15*60*1000;
+ function clearSession(){localStorage.removeItem(TOKEN_KEY);localStorage.removeItem("aqx_admin_session_expires_at");}
+ function deny(){clearSession();location.replace("aqx-admin-login.html");}
+ async function logout(){if(ending)return;ending=true;try{await fetch(ADMIN_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem(TOKEN_KEY)||"")},body:JSON.stringify({action:"auth.logout",payload:{}}),cache:"no-store",credentials:"omit"});}catch{}clearSession();location.replace("aqx-admin-login.html");}
+ function resetIdle(){clearTimeout(idleTimer);const left=IDLE_LIMIT-(Date.now()-lastActivity);if(left<=0){logout();return;}idleTimer=setTimeout(logout,left);}
+ function activity(){if(ending)return;if(Date.now()-lastActivity>=IDLE_LIMIT){logout();return;}lastActivity=Date.now();resetIdle();}
+ let lastMove=0;
+ ["pointerdown","keydown","touchstart","scroll","wheel"].forEach(t=>addEventListener(t,activity,{passive:true}));
+ addEventListener("pointermove",()=>{const n=Date.now();if(n-lastMove>5000){lastMove=n;activity();}},{passive:true});
+ addEventListener("pageshow",()=>{if(Date.now()-lastActivity>=IDLE_LIMIT)logout();else resetIdle();});
+ addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(Date.now()-lastActivity>=IDLE_LIMIT)logout();else resetIdle();}});
+ resetIdle();
+ const fmtDate=v=>{if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"});};
+ const fmt=v=>Number.isFinite(Number(v))?Number(v).toLocaleString("en-US"):"0";
+ function setMetric(id,value){$(id).textContent=value??"—";}
+ function pillStatus(s){if(s==="healthy")return ["سليم","good"];if(s==="degraded")return ["متدهور","warn"];if(s==="critical")return ["حرج","bad"];return ["خامل",""];}
+ async function call(){const token=localStorage.getItem(TOKEN_KEY)||"";if(!/^[a-f0-9]{64}$/.test(token))throw Object.assign(new Error("جلسة الإدارة غير صالحة"),{unauthorized:true});const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"overview",payload:{incident_limit:50}}),cache:"no-store",credentials:"omit"});const b=await r.json().catch(()=>null);if(r.status===401)throw Object.assign(new Error("انتهت صلاحية جلسة الإدارة"),{unauthorized:true});if(!r.ok||b?.ok!==true)throw new Error(b?.error||"تعذر تحميل بيانات المراقبة");return b.data;}
+ function renderKind(id,kind){const r=kind?.runtime||{},q=kind?.queue||{},status=q.status_counts||{};const items=[["عدد الموظفين",kind?.employee_count],["النشطون",kind?.active_employees],["Runtime",r.runtime_total],["يعمل الآن",r.running],["نبضات متأخرة",r.stale_heartbeat],["أعطال Runtime",r.unhealthy],["حالات متدهورة",r.degraded],["أخطاء حديثة",r.recent_errors],["مهام بالطابور",status.queued||0],["مهام قيد التنفيذ",status.running||0],["مهام فاشلة",q.failed_jobs],["Leases منتهية",q.expired_leases],["Runtime بلا موظف",r.orphan_runtime],["مهام بلا موظف",q.orphan_jobs],["نشط بلا Runtime",r.employees_missing_runtime]];const root=$(id);root.replaceChildren();for(const [label,value] of items){const box=document.createElement("div");box.className="stat";const b=document.createElement("b");b.textContent=fmt(value);const span=document.createElement("span");span.textContent=label;box.append(b,span);root.append(box);}}
+ function renderIncidents(rows){const root=$("incidentsBody");root.replaceChildren();if(!rows?.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent="لا توجد أعطال مسجلة حاليًا.";tr.append(td);root.append(tr);return;}for(const item of rows){const tr=document.createElement("tr");const values=[fmtDate(item.observed_at),item.employee_kind==="robot"?"Robot":"Bot",item.incident_code||"—",item.severity==="critical"?"حرج":"تحذير",JSON.stringify(item.details||{})];values.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===3){const span=document.createElement("span");span.className="pill "+(item.severity==="critical"?"bad":"warn");span.textContent=v;td.replaceChildren(span);}tr.append(td);});root.append(tr);}}
+ function renderTrend(rows){const root=$("trendBody");root.replaceChildren();if(!rows?.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent="ستظهر الاتجاهات بعد تراكم اللقطات المجدولة.";tr.append(td);root.append(tr);return;}for(const item of rows){const tr=document.createElement("tr");[fmtDate(item.bucket_start),fmt(item.healthy),fmt(item.degraded),fmt(item.critical),fmt(item.idle)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});root.append(tr);}}
+ async function refresh(){if(busy||ending)return;busy=true;$("refresh").disabled=true;$("message").classList.remove("error");$("message").textContent="جارٍ التحقق من الجلسة وتحديث بيانات الروبوتات والبوتات...";try{const data=await call();const s=data.latest_snapshot;if(!s){$("message").textContent="الجلسة صحيحة، لكن لم تُسجل لقطة مراقبة حتى الآن.";return;}const summary=s.summary||{};const status=pillStatus(s.overall_status);setMetric("overallStatus",status[0]);$("overallStatus").style.color=s.overall_status==="critical"?"var(--danger)":s.overall_status==="degraded"?"var(--warn)":"var(--accent)";setMetric("observedAt","آخر فحص: "+fmtDate(s.observed_at));setMetric("employeesTotal",fmt(summary.employees_total));setMetric("runtimeTotal",fmt(summary.runtime_total));setMetric("jobsTotal",fmt(summary.queued_and_processed_jobs_total));setMetric("capabilitiesTotal",fmt(summary.enabled_capabilities));setMetric("incidentsTotal",fmt(data.recent_incidents?.length||0));renderKind("robotStats",s.robot);renderKind("botStats",s.bot);renderIncidents(data.recent_incidents);renderTrend(data.last_24h_trend);$("sessionState").textContent="جلسة الإدارة مؤكدة · قراءة فقط";$("statusDot").style.color=s.overall_status==="critical"?"var(--danger)":s.overall_status==="degraded"?"var(--warn)":"var(--accent)";$("message").textContent="تم تحديث بيانات المراقبة بنجاح. حالة المحرك: "+status[0]+". لا توجد أدوات تحكم بشرية في هذه الصفحة.";}catch(e){if(e.unauthorized){deny();return;}$("message").classList.add("error");$("message").textContent="تعذر تحميل مركز المتابعة: "+e.message;$("sessionState").textContent="تعذر التحقق من البيانات";}finally{busy=false;$("refresh").disabled=false;}}
+ $("refresh").addEventListener("click",refresh);$("logout").addEventListener("click",logout);addEventListener("pageshow",()=>{if(!busy)refresh();});addEventListener("focus",()=>{if(!busy)refresh();});refresh();setInterval(()=>{if(!ending&&document.visibilityState==="visible")refresh();},120000);
+})();
+</script>
+</body>
+</html>
