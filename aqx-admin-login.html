@@ -364,10 +364,6 @@ $("loginForm").addEventListener("submit",async e=>{
     if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){
       await signOut(auth);throw Object.assign(new Error("هذا الحساب غير مصرح له"),{code:"UNAUTHORIZED_ADMIN"});
     }
-    if(!cred.user.emailVerified){
-      await signOut(auth);
-      throw Object.assign(new Error("يجب تفعيل البريد الإلكتروني أولاً. استخدم خيار «تفعيل البريد» ثم افتح رسالة Firebase واضغط رابط التفعيل."),{code:"EMAIL_NOT_VERIFIED"});
-    }
     const issued=await issueAdminSession(cred.user);
     await engineCall("overview",{},issued.token);
     await minWait;
@@ -401,7 +397,6 @@ $("loginForm").addEventListener("submit",async e=>{
     }
 
     const messages={
-      "EMAIL_NOT_VERIFIED":"البريد الإلكتروني غير مُفعّل. اضغط «تفعيل البريد» ثم افتح رسالة Firebase واضغط رابط التفعيل.",
       "UNAUTHORIZED_ADMIN":"تم قبول بيانات Firebase، لكن هذا البريد ليس البريد الإداري المصرّح به.",
       "ADMIN_TEMPORARILY_LOCKED":"حساب الإدارة مقفول مؤقتاً من المحرك الأمني. انتظر انتهاء القفل قبل المحاولة.",
       "ADMIN_AUTH_NOT_CONFIGURED":"إعدادات صلاحية الإدارة غير مكتملة في قاعدة AQX؛ لم يتم تغيير أي صلاحية.",
