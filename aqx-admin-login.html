@@ -212,7 +212,6 @@ const firebaseConfig = {
 const ENGINE_URL = "https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
 const ADMIN_SESSION_KEY = "aqx_admin_session_token";
 const ADMIN_SESSION_EXPIRY_KEY = "aqx_admin_session_expires_at";
-const ADMIN_EMAIL = "alqurmanix@gmail.com";
 const NEXT_PAGE   = "aqx-central-dashboard.html"; // الانتقال المباشر للوحة بعد اعتماد تسجيل الدخول
 const BREACH_URL  = "#";                        // ضع الرابط هنا لاحقاً
 /* ================================================= */
@@ -357,9 +356,6 @@ $("loginForm").addEventListener("submit",async e=>{
   const minWait=new Promise(r=>setTimeout(r,1800));
   try{
     const cred=await signInWithEmailAndPassword(auth,email,pass);
-    if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){
-      await signOut(auth);throw Object.assign(new Error("هذا الحساب غير مصرح له"),{code:"UNAUTHORIZED_ADMIN"});
-    }
     const issued=await issueAdminSession(cred.user);
     await engineCall("overview",{},issued.token);
     await minWait;
@@ -390,6 +386,7 @@ $("loginForm").addEventListener("submit",async e=>{
     const messages={
       "UNAUTHORIZED_ADMIN":"تم قبول بيانات Firebase، لكن هذا البريد ليس البريد الإداري المصرّح به.",
       "ADMIN_TEMPORARILY_LOCKED":"حساب الإدارة مقفول مؤقتاً من المحرك الأمني. انتظر انتهاء القفل قبل المحاولة.",
+      "EMAIL_NOT_VERIFIED":"يجب تفعيل البريد الإلكتروني قبل السماح بالدخول إلى بوابة الإدارة.",
       "ADMIN_AUTH_NOT_CONFIGURED":"إعدادات صلاحية الإدارة غير مكتملة في قاعدة AQX؛ لم يتم تغيير أي صلاحية.",
       "SERVER_CONFIGURATION_MISSING":"إعداد خادم محرك AQX ناقص. يلزم إصلاح إعدادات الخادم، وليس تغيير كلمة المرور.",
       "INVALID_ADMIN_SESSION":"رفض المحرك الجلسة الجديدة. تحقق من إعدادات جلسات الإدارة.",
