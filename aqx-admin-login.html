@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
    const {data,error}=await auth.client.auth.signInWithPassword({email:address,password:pass});
    if(error||!data.session)throw new Error("بيانات الدخول غير صحيحة أو الحساب غير مفعّل.");
    await startAndGo();
-  }catch(err){message(err.message||"تعذر تسجيل الدخول. حاول مرة أخرى.","error");}
+  }catch(err){await auth.gateway("login.failed",{email:address},false).catch(()=>{});message(err.message||"تعذر تسجيل الدخول. حاول مرة أخرى.","error");}
   finally{busy(btn,false);}
  });
  $("setupBtn").addEventListener("click",async()=>{
