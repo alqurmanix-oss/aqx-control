@@ -362,7 +362,11 @@ $("loginForm").addEventListener("submit",async e=>{
   try{
     const cred=await signInWithEmailAndPassword(auth,email,pass);
     if((cred.user.email||"").toLowerCase()!==ADMIN_EMAIL){
-      await signOut(auth);throw Object.assign(new Error("هذا الحساب غير مصرح له"),{code:"unauthorized"});
+      await signOut(auth);throw Object.assign(new Error("هذا الحساب غير مصرح له"),{code:"UNAUTHORIZED_ADMIN"});
+    }
+    if(!cred.user.emailVerified){
+      await signOut(auth);
+      throw Object.assign(new Error("يجب تفعيل البريد الإلكتروني أولاً. استخدم خيار «تفعيل البريد» ثم افتح رسالة Firebase واضغط رابط التفعيل."),{code:"EMAIL_NOT_VERIFIED"});
     }
     const issued=await issueAdminSession(cred.user);
     await engineCall("overview",{},issued.token);
@@ -382,14 +386,41 @@ $("loginForm").addEventListener("submit",async e=>{
   }catch(err){
     await minWait;
     clearAdminSession();
+    try{await signOut(auth);}catch{}
     $("laser").classList.remove("show");btn.disabled=false;
-    const n=(+localStorage.getItem("aqx_fail")||0)+1;
-    localStorage.setItem("aqx_fail",n);
-    if(n>=MAX){localStorage.setItem("aqx_lock",Date.now()+LOCK_MS);localStorage.removeItem("aqx_fail")}
-    const engineFailure=["SESSION_ISSUE_FAILED","authentication_unavailable","session_issue_failed","internal_error","INVALID_ENGINE_RESPONSE"].includes(err.code);
+
+    const code=String(err?.code||"");
+    const credentialFailure=[
+      "auth/invalid-credential","auth/wrong-password","auth/user-not-found",
+      "auth/invalid-email","auth/user-disabled","UNAUTHORIZED_ADMIN","unauthorized"
+    ].includes(code);
+    let n=+(localStorage.getItem("aqx_fail")||0);
+    if(credentialFailure){
+      n+=1;localStorage.setItem("aqx_fail",String(n));
+      if(n>=MAX){localStorage.setItem("aqx_lock",String(Date.now()+LOCK_MS));localStorage.removeItem("aqx_fail");}
+    }
+
+    const messages={
+      "EMAIL_NOT_VERIFIED":"البريد الإلكتروني غير مُفعّل. اضغط «تفعيل البريد» ثم افتح رسالة Firebase واضغط رابط التفعيل.",
+      "UNAUTHORIZED_ADMIN":"تم قبول بيانات Firebase، لكن هذا البريد ليس البريد الإداري المصرّح به.",
+      "ADMIN_TEMPORARILY_LOCKED":"حساب الإدارة مقفول مؤقتاً من المحرك الأمني. انتظر انتهاء القفل قبل المحاولة.",
+      "ADMIN_AUTH_NOT_CONFIGURED":"إعدادات صلاحية الإدارة غير مكتملة في قاعدة AQX؛ لم يتم تغيير أي صلاحية.",
+      "SERVER_CONFIGURATION_MISSING":"إعداد خادم محرك AQX ناقص. يلزم إصلاح إعدادات الخادم، وليس تغيير كلمة المرور.",
+      "INVALID_ADMIN_SESSION":"رفض المحرك الجلسة الجديدة. تحقق من إعدادات جلسات الإدارة.",
+      "ADMIN_SESSION_EXPIRED":"انتهت صلاحية الجلسة؛ أعد تسجيل الدخول.",
+      "auth/network-request-failed":"تعذر الاتصال بخدمة تسجيل الدخول. تحقق من الإنترنت وحاول مجدداً.",
+      "auth/too-many-requests":"Firebase أوقف المحاولات مؤقتاً بسبب كثرتها. انتظر ثم أعد المحاولة.",
+      "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.",
+      "auth/wrong-password":"كلمة المرور غير صحيحة.",
+      "auth/user-not-found":"لا يوجد حساب بهذا البريد في مشروع Firebase الخاص بالإدارة.",
+      "auth/user-disabled":"حساب Firebase الإداري معطّل."
+    };
+    const known=messages[code];
+    const serverFailure=!credentialFailure&&!known?.startsWith("البريد أو")&&!known?.startsWith("كلمة المرور");
+    const detail=known||("فشل التحقق ("+code+"). لم نحتسب هذا كخطأ كلمة مرور.");
     showModal({type:"err",tag:"ACCESS DENIED",
-      title:err.code==="unauthorized"?"هذا الحساب غير مصرح له":engineFailure?"تعذر إنشاء جلسة الإدارة":"بيانات الدخول غير صحيحة أو تعذر التحقق",
-      html:`<p class="small">${engineFailure?"لم يتم اعتماد الدخول لأن المحرك لم يؤكد إنشاء الجلسة.":"المحاولات المتبقية: "+Math.max(0,MAX-n)}</p>`,btn:"إعادة المحاولة"});
+      title:code==="EMAIL_NOT_VERIFIED"?"يلزم تفعيل البريد":credentialFailure?"تعذر اعتماد بيانات الدخول":serverFailure?"تعذر إكمال التحقق الأمني":"تعذر تسجيل الدخول",
+      html:`<p class="small">${detail}</p>${credentialFailure?'<p class="small">المحاولات المتبقية: '+Math.max(0,MAX-n)+'</p>':''}`,btn:"إعادة المحاولة"});
     openD();
   }
 });
