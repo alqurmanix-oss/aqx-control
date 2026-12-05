@@ -1,30 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>AQX | الفحص الأمني</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#18395b,#08111f 65%);color:#eef5ff;font-family:system-ui,sans-serif;padding:20px}.box{width:min(480px,100%);padding:32px;border:1px solid #294666;border-radius:22px;background:#101e31;text-align:center;box-shadow:0 24px 80px #0007}.mark{font-size:28px;font-weight:900;letter-spacing:3px;color:#62e0ae}.spin{width:38px;height:38px;border:3px solid #29435c;border-top-color:#62e0ae;border-radius:50%;margin:24px auto;animation:s .8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}p{color:#aebed2;line-height:1.8}.err{color:#ff9eaa}
-</style>
- <script src="aqx-admin-session.js"></script>
-</head>
-<body><main class="box"><div class="mark">AQX</div><h1>بوابة التحقق الأمني</h1><div class="spin" id="spin"></div><p id="state" aria-live="polite">نتحقق من هوية الإدارة وصلاحية الجلسة لدى المحرك وقاعدة البيانات...</p></main>
-<script>
-(async()=>{
- "use strict";
- const API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
- const TOKEN_KEY="aqx_admin_session_token",EXP_KEY="aqx_admin_session_expires_at";
- const state=document.getElementById("state"),spin=document.getElementById("spin");
- const deny=()=>{localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY);state.className="err";state.textContent="تعذر إثبات صلاحية جلسة الإدارة. سيتم إعادتك إلى تسجيل الدخول.";spin.style.display="none";setTimeout(()=>location.replace("aqx-admin-login.html"),1200);};
- try{
-  const token=localStorage.getItem(TOKEN_KEY)||"";
-  if(!/^[a-f0-9]{64}$/.test(token))throw new Error("invalid local session");
-  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"overview",payload:{}}),cache:"no-store",credentials:"omit"});
-  const result=await response.json().catch(()=>null);
-  if(!response.ok||result?.ok!==true)throw new Error("engine rejected session");
-  state.textContent="تم التأكد من جلسة الإدارة من المحرك والقاعدة. جارٍ فتح لوحة التحكم المركزية...";
-  location.replace("aqx-central-dashboard.html");
- }catch{deny();}
-})();
-</script></body></html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>AQX | التحقق الأمني</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#f7faff,#eaf4f8);font-family:system-ui,Tahoma,sans-serif;color:#1b3154;padding:20px}.box{width:min(460px,100%);text-align:center;background:#fff;border:1px solid #e3ebf5;border-radius:24px;padding:32px;box-shadow:0 20px 60px #203b6418}.mark{font-size:42px;font-weight:900;letter-spacing:5px;color:#3c79c8}.spin{width:38px;height:38px;border:4px solid #e4edf8;border-top-color:#43b8b4;border-radius:50%;margin:24px auto;animation:s .8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}p{color:#71809a;line-height:1.9}.err{color:#b93851}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script><script src="aqx-admin-session.js"></script></head>
+<body><main class="box"><div class="mark">AQX</div><h1>بوابة التحقق الأمني</h1><div class="spin" id="spin"></div><p id="state" aria-live="polite">نتحقق من حساب الإدارة والجلسة من AQX-Engine...</p></main>
+<script>(async()=>{const state=document.getElementById("state"),spin=document.getElementById("spin");try{const ok=await window.AQXAdmin.requireSession();if(!ok)return;state.textContent="تم اعتماد الجلسة. جارٍ فتح لوحة الإدارة...";location.replace("aqx-central-dashboard.html");}catch(e){state.className="err";state.textContent="تعذر إثبات صلاحية الجلسة. سيتم إعادتك إلى تسجيل الدخول.";spin.style.display="none";setTimeout(()=>location.replace("aqx-admin-login.html"),1200);}})();</script></body></html>
