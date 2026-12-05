@@ -386,9 +386,6 @@ $("loginForm").addEventListener("submit",async e=>{
       "auth/invalid-credential","auth/wrong-password","auth/user-not-found",
       "auth/invalid-email","auth/user-disabled","UNAUTHORIZED_ADMIN","unauthorized"
     ].includes(code);
-    let n=+(localStorage.getItem("aqx_fail")||0);
-    if(credentialFailure){
-    }
 
     const messages={
       "UNAUTHORIZED_ADMIN":"تم قبول بيانات Firebase، لكن هذا البريد ليس البريد الإداري المصرّح به.",
@@ -409,7 +406,7 @@ $("loginForm").addEventListener("submit",async e=>{
     const detail=known||("فشل التحقق ("+code+"). لم نحتسب هذا كخطأ كلمة مرور.");
     showModal({type:"err",tag:"ACCESS DENIED",
       title:code==="EMAIL_NOT_VERIFIED"?"يلزم تفعيل البريد":credentialFailure?"تعذر اعتماد بيانات الدخول":serverFailure?"تعذر إكمال التحقق الأمني":"تعذر تسجيل الدخول",
-      html:`<p class="small">${detail}</p>${credentialFailure?'<p class="small">المحاولات المتبقية: '+Math.max(0,MAX-n)+'</p>':''}`,btn:"إعادة المحاولة"});
+      html:`<p class="small">${detail}</p>`,btn:"إعادة المحاولة"});
     openD();
   }
 });
