@@ -146,7 +146,7 @@
 
   async function loadGoals(){try{const client=window.AQXAdmin?.client;if(!client)return;const {data,error}=await client.from("aqx_control_goals").select("*");if(error)throw error;for(const g of data||[]){const financial=g.goal_key==="financial",prefix=financial?"financial":"links",target=Number(g.target_value||0),current=Number(g.current_value||0),configured=target>0;const percent=configured?Math.min(100,current/target*100):0;document.getElementById(prefix+"Done").textContent=configured?Math.round(percent)+"%":"لم يحدد";document.getElementById(prefix+"Current").textContent=financial?current.toLocaleString("en-US")+" USD":current.toLocaleString("en-US");document.getElementById(prefix+"Remaining").textContent=configured?Math.max(0,target-current).toLocaleString("en-US")+(financial?" USD":""):"بانتظار تحديد الهدف";document.getElementById(prefix+"Percent").textContent=configured?percent.toFixed(1)+"%":"—";document.getElementById(prefix+"Fill").style.width=percent+"%";}}catch(e){console.warn("AQX goals unavailable",e)}}
   loadGoals();
-\n  $("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout();}catch{await window.AQXAdmin.clear();}location.replace("aqx-admin-login.html");});
+  $("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout();}catch{await window.AQXAdmin.clear();}location.replace("aqx-admin-login.html");});
 })();
 </script>
 </body></html>
