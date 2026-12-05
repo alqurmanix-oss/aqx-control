@@ -24,7 +24,10 @@ footer{text-align:center;color:#71849c;font-size:10px;padding:22px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.queue{max-height:300px}.intro{align-items:start;flex-direction:column}}
 @media(max-width:520px){.columns{grid-template-columns:1fr}.panel{padding:12px}}
 </style>
- <script src="aqx-admin-session.js"></script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="aqx-admin-session.js"></script>
+<script src="aqx-admin-page-guard.js"></script>
 </head>
 <body>
 <header><div class="brand">AQX<small>IDENTITY REVIEW CONSOLE</small></div><div class="actions"><button id="refresh">تحديث الطلبات</button><a class="btn" href="aqx-central-dashboard.html">لوحة الإدارة</a><button id="logout">خروج آمن</button></div></header>
