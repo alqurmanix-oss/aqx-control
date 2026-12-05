@@ -178,7 +178,7 @@ input{user-select:text;-webkit-user-select:text}
     <div class="field"><label for="password">كلمة السر</label>
       <div class="iw"><i class="fa-solid fa-lock ic"></i><input type="password" id="password" required placeholder="••••••••" dir="ltr">
         <button type="button" class="eye" id="eyeBtn" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye"></i></button></div></div>
-    <div class="row"><a id="verifyBtn"><i class="fa-solid fa-envelope-circle-check"></i> تفعيل البريد</a><a id="forgotBtn">نسيت كلمة السر؟</a></div>
+    <div class="row"><a id="verifyBtn"><i class="fa-solid fa-key"></i> تفعيل الدخول لأول مرة</a><a id="forgotBtn">نسيت كلمة السر؟</a></div>
     <button class="go" id="submitBtn" type="submit"><i class="fa-solid fa-fingerprint"></i> دخول آمن</button>
     <p class="lock"><i class="fa-solid fa-lock"></i> اتصال مشفّر · محاولات الدخول مراقبة ومسجّلة</p>
   </form>
@@ -195,20 +195,7 @@ input{user-select:text;-webkit-user-select:text}
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, signOut, getIdToken }
-  from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-/* ===== الإعدادات (نفس الربط بالمحرك والقواعد) ===== */
-const firebaseConfig = {
-  apiKey: "AIzaSyDDnd0vqF_YzIhSL8bRPa4WF921HLVtNPM",
-  authDomain: "aqx-general-admin-core.firebaseapp.com",
-  projectId: "aqx-general-admin-core",
-  storageBucket: "aqx-general-admin-core.firebasestorage.app",
-  messagingSenderId: "382292435821",
-  appId: "1:382292435821:web:a07be2da91cec07659b064",
-  measurementId: "G-0RZLCBDD4F"
-};
+/* AQX native admin authentication */
 const ENGINE_URL = "https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
 const ADMIN_SESSION_KEY = "aqx_admin_session_token";
 const ADMIN_SESSION_EXPIRY_KEY = "aqx_admin_session_expires_at";
@@ -216,7 +203,6 @@ const NEXT_PAGE   = "aqx-central-dashboard.html"; // الانتقال المبا
 const BREACH_URL  = "#";                        // ضع الرابط هنا لاحقاً
 /* ================================================= */
 
-const auth = getAuth(initializeApp(firebaseConfig));
 const $ = id => document.getElementById(id);
 
 /* ---------- لمبة النيون ---------- */
@@ -291,19 +277,11 @@ function clearAdminSession(){
   localStorage.removeItem(ADMIN_SESSION_KEY);
   localStorage.removeItem(ADMIN_SESSION_EXPIRY_KEY);
 }
-async function issueAdminSession(firebaseUser){
-  const firebaseToken=await getIdToken(firebaseUser,true);
-  const response=await fetch(ENGINE_URL,{
-    method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+firebaseToken},
-    body:JSON.stringify({action:"auth.exchange",payload:{}}),
-    cache:"no-store",credentials:"omit"
-  });
-  const result=await response.json().catch(()=>({ok:false,error:"INVALID_ENGINE_RESPONSE"}));
-  if(!response.ok||result?.ok!==true||typeof result.token!=="string"||!/^[a-f0-9]{64}$/.test(result.token)){
-    const error=new Error(result?.message||result?.error||"لم يتمكن المحرك من إصدار جلسة الإدارة.");
-    error.code=result?.error||"SESSION_ISSUE_FAILED";
-    throw error;
+async function issueAdminSession(email,password){
+  const result=await engineCall("auth.login",{email,password},"");
+  if(typeof result.token!=="string"||!/^[a-f0-9]{64}$/.test(result.token)){
+    const error=new Error("لم يتمكن محرك AQX من إصدار جلسة الإدارة.");
+    error.code="SESSION_ISSUE_FAILED";throw error;
   }
   localStorage.setItem(ADMIN_SESSION_KEY,result.token);
   localStorage.setItem(ADMIN_SESSION_EXPIRY_KEY,String(Date.parse(result.expires_at)||0));
@@ -319,7 +297,6 @@ async function revokeAdminSession(){
   const token=localStorage.getItem(ADMIN_SESSION_KEY)||"";
   if(token){try{await engineCall("auth.logout",{},token);}catch{}}
   clearAdminSession();
-  try{await signOut(auth);}catch{}
 }
 window.AQXAdminSession={
   get token(){return localStorage.getItem(ADMIN_SESSION_KEY)||"";},
@@ -355,8 +332,7 @@ $("loginForm").addEventListener("submit",async e=>{
   $("laser").classList.add("show");closeD();
   const minWait=new Promise(r=>setTimeout(r,1800));
   try{
-    const cred=await signInWithEmailAndPassword(auth,email,pass);
-    const issued=await issueAdminSession(cred.user);
+    const issued=await issueAdminSession(email,pass);
     await engineCall("overview",{},issued.token);
     await minWait;
     localStorage.removeItem("aqx_fail");
@@ -374,29 +350,23 @@ $("loginForm").addEventListener("submit",async e=>{
   }catch(err){
     await minWait;
     clearAdminSession();
-    try{await signOut(auth);}catch{}
-    $("laser").classList.remove("show");btn.disabled=false;
+      $("laser").classList.remove("show");btn.disabled=false;
 
     const code=String(err?.code||"");
-    const credentialFailure=[
-      "auth/invalid-credential","auth/wrong-password","auth/user-not-found",
-      "auth/invalid-email","auth/user-disabled","UNAUTHORIZED_ADMIN","unauthorized"
-    ].includes(code);
-
+    const credentialFailure=["INVALID_ADMIN_CREDENTIALS","UNAUTHORIZED_ADMIN","PASSWORD_SETUP_REQUIRED"].includes(code);
     const messages={
-      "UNAUTHORIZED_ADMIN":"تم قبول بيانات Firebase، لكن هذا البريد ليس البريد الإداري المصرّح به.",
-      "ADMIN_TEMPORARILY_LOCKED":"حساب الإدارة مقفول مؤقتاً من المحرك الأمني. انتظر انتهاء القفل قبل المحاولة.",
-      "EMAIL_NOT_VERIFIED":"يجب تفعيل البريد الإلكتروني قبل السماح بالدخول إلى بوابة الإدارة.",
-      "ADMIN_AUTH_NOT_CONFIGURED":"إعدادات صلاحية الإدارة غير مكتملة في قاعدة AQX؛ لم يتم تغيير أي صلاحية.",
-      "SERVER_CONFIGURATION_MISSING":"إعداد خادم محرك AQX ناقص. يلزم إصلاح إعدادات الخادم، وليس تغيير كلمة المرور.",
+      "UNAUTHORIZED_ADMIN":"هذا البريد غير موجود ضمن قائمة عناوين الإدارة المصرح بها أو تم تعطيله.",
+      "ADMIN_TEMPORARILY_LOCKED":"تم إيقاف محاولات الدخول مؤقتاً بعد محاولات غير صحيحة. انتظر 15 دقيقة.",
+      "PASSWORD_SETUP_REQUIRED":"يجب تفعيل كلمة مرور الإدارة لأول مرة باستخدام مفتاح التهيئة.",
+      "INVALID_ADMIN_CREDENTIALS":"البريد أو كلمة المرور غير صحيحة.",
+      "INVALID_BOOTSTRAP_KEY":"مفتاح التهيئة غير صحيح أو سبق استخدامه.",
+      "ADMIN_PASSWORD_ALREADY_SET":"تم إعداد كلمة المرور لهذا البريد بالفعل.",
+      "INVALID_SETUP_DATA":"كلمة المرور يجب أن تكون 12 حرفاً على الأقل.",
+      "ADMIN_AUTH_NOT_CONFIGURED":"إعدادات محرك الدخول غير مكتملة في قاعدة AQX.",
+      "SERVER_CONFIGURATION_MISSING":"إعداد خادم محرك AQX ناقص. يلزم إصلاح إعدادات الخادم.",
       "INVALID_ADMIN_SESSION":"رفض المحرك الجلسة الجديدة. تحقق من إعدادات جلسات الإدارة.",
       "ADMIN_SESSION_EXPIRED":"انتهت صلاحية الجلسة؛ أعد تسجيل الدخول.",
-      "auth/network-request-failed":"تعذر الاتصال بخدمة تسجيل الدخول. تحقق من الإنترنت وحاول مجدداً.",
-      "auth/too-many-requests":"Firebase أوقف المحاولات مؤقتاً بسبب كثرتها. انتظر ثم أعد المحاولة.",
-      "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.",
-      "auth/wrong-password":"كلمة المرور غير صحيحة.",
-      "auth/user-not-found":"لا يوجد حساب بهذا البريد في مشروع Firebase الخاص بالإدارة.",
-      "auth/user-disabled":"حساب Firebase الإداري معطّل."
+      "SESSION_ISSUE_FAILED":"تعذر إصدار جلسة الإدارة."
     };
     const known=messages[code];
     const serverFailure=!credentialFailure&&!known?.startsWith("البريد أو")&&!known?.startsWith("كلمة المرور");
@@ -409,20 +379,29 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 
 /* ---------- استعادة كلمة السر ---------- */
-$("forgotBtn").onclick=async()=>{
-  const email=$("email").value.trim();
-  if(!email){showModal({type:"err",tag:"EMAIL REQUIRED",title:"اكتب بريدك أولاً",html:`<p class="small">أدخل البريد الإلكتروني ثم اضغط «نسيت كلمة السر».</p>`,btn:"حسناً"});return}
-  try{await sendPasswordResetEmail(auth,email)}catch(e){}
-  showModal({type:"info",tag:"RESET LINK",title:"تم إرسال رابط الاستعادة",html:`<p class="small">إذا كان البريد مسجلاً ستصلك رسالة خلال دقائق.</p>`,btn:"تم"});
+$("forgotBtn").onclick=()=>{
+  showModal({type:"info",tag:"PASSWORD RECOVERY",title:"استعادة كلمة مرور الإدارة",
+    html:`<p class="small">الاستعادة الذاتية بالبريد غير مفعّلة بعد. يلزم إصدار مفتاح استعادة إداري جديد من قاعدة AQX.</p>`,btn:"حسناً"});
 };
 
-/* ---------- تفعيل البريد ---------- */
+/* ---------- إعداد كلمة المرور لأول مرة ---------- */
 $("verifyBtn").onclick=async()=>{
-  const email=$("email").value.trim(), pass=$("password").value;
-  if(!email||!pass){showModal({type:"err",tag:"DATA REQUIRED",title:"أدخل البريد وكلمة السر",html:`<p class="small">نحتاجهما لإرسال رسالة التفعيل.</p>`,btn:"حسناً"});return}
-  try{const c=await signInWithEmailAndPassword(auth,email,pass);await sendEmailVerification(c.user);await signOut(auth);
-    showModal({type:"info",tag:"VERIFICATION SENT",title:"تم إرسال رسالة التفعيل",html:`<p class="small">افتح بريدك واضغط رابط التفعيل.</p>`,btn:"تم"});
-  }catch(e){showModal({type:"err",tag:"FAILED",title:"تعذر إرسال التفعيل",html:`<p class="small">تأكد من البيانات وحاول لاحقاً.</p>`,btn:"حسناً"})}
+  const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+  if(!email||!password){showModal({type:"err",tag:"DATA REQUIRED",title:"أدخل البريد وكلمة المرور الجديدة",
+    html:`<p class="small">كلمة المرور يجب ألا تقل عن 12 حرفاً.</p>`,btn:"حسناً"});return}
+  const key=prompt("أدخل مفتاح تهيئة الإدارة لمرة واحدة:");
+  if(!key)return;
+  const btn=$("verifyBtn");btn.style.pointerEvents="none";
+  try{
+    await engineCall("auth.bootstrap",{email,password,bootstrap_key:key},"");
+    showModal({type:"ok",tag:"PASSWORD CREATED",title:"تم إعداد كلمة مرور الإدارة",
+      html:`<p class="small">تم إعداد كلمة المرور داخل محرك AQX. استخدم زر «دخول آمن» الآن.</p>`,btn:"متابعة"});
+  }catch(err){
+    const code=String(err?.code||"");
+    const detail=code==="INVALID_BOOTSTRAP_KEY"?"مفتاح التهيئة غير صحيح أو تم استخدامه.":code==="ADMIN_PASSWORD_ALREADY_SET"?"كلمة المرور مضبوطة بالفعل.":"تعذر إكمال إعداد كلمة المرور ("+code+").";
+    showModal({type:"err",tag:"SETUP FAILED",title:"تعذر إعداد كلمة المرور",
+      html:`<p class="small">${detail}</p>`,btn:"حسناً"});
+  }finally{btn.style.pointerEvents="auto"}
 };
 
 /* ================= الحماية ================= */
@@ -442,7 +421,7 @@ function breach(){
       u.onend=()=>speechSynthesis.speak(new SpeechSynthesisUtterance("Intruder detected."));}catch(e){}
   setTimeout(()=>{location.replace(BREACH_URL)},7000);
 }
-// لا توجد قيود واجهة زائفة أو كشف أدوات مطور؛ الاعتماد يتم بكلمة المرور ورمز Firebase وجلسة المحرك.
+// لا توجد قيود واجهة زائفة أو كشف أدوات مطور؛ الاعتماد يتم بكلمة المرور وكلمة مرور مشفرة وجلسة المحرك.
 </script>
 </body>
 </html>
