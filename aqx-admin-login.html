@@ -1,427 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AQX Secure Gateway</title>
-<!-- إخفاء تام من محركات البحث -->
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
-<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Cache-Control" content="no-store">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<title>AQX | بوابة الإدارة الآمنة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --blue1:#0a2a8f; --blue2:#1560ff; --teal:#00d4c8; --neon:#39ff88; --ice:#eaf4ff; --white:#fff;
-  --ink:#0b2150; --muted:#5b6f99; --red:#ff2d4a;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif}
-html,body{height:100%}
-body{
-  overflow:hidden;color:var(--white);
-  background:
-    radial-gradient(circle at 15% 20%, rgba(0,212,200,.55), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(57,255,136,.35), transparent 45%),
-    linear-gradient(135deg,#0a2a8f 0%,#1560ff 55%,#1fa2ff 100%);
-  user-select:none;-webkit-user-select:none;
-}
-input{user-select:text;-webkit-user-select:text}
-
-/* شبكة تكنولوجية متحركة */
-.grid{position:fixed;inset:-50%;background-image:
-  linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
-  background-size:60px 60px;transform:perspective(700px) rotateX(62deg) translateY(0);
-  animation:gridMove 6s linear infinite;mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 70%);
-  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 70%)}
-@keyframes gridMove{to{background-position:0 60px}}
-.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite}
-.orb.a{width:340px;height:340px;background:#39ff88;top:-80px;left:-80px}
-.orb.b{width:420px;height:420px;background:#00d4c8;bottom:-120px;right:-100px;animation-delay:-4s}
-@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
-#net{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-
-/* الواجهة الرئيسية */
-.stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px}
-.lamp-wrap{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:8px 18px;border-radius:40px;backdrop-filter:blur(10px);font-size:13px;font-weight:700}
-.lamp{width:16px;height:16px;border-radius:50%;background:#2a6b46;box-shadow:inset 0 0 4px rgba(0,0,0,.4);transition:.3s}
-.lamp.flicker{animation:flick 2.4s steps(1) forwards}
-.lamp.on{background:var(--neon);box-shadow:0 0 6px #fff,0 0 14px var(--neon),0 0 30px var(--neon),0 0 55px var(--neon)}
-.lamp.off{background:#2a6b46;box-shadow:none}
-@keyframes flick{
-  0%{background:#2a6b46;box-shadow:none}8%{background:var(--neon);box-shadow:0 0 14px var(--neon),0 0 34px var(--neon)}
-  14%{background:#2a6b46;box-shadow:none}30%{background:var(--neon);box-shadow:0 0 14px var(--neon),0 0 34px var(--neon)}
-  38%{background:#2a6b46;box-shadow:none}52%{background:#2a6b46;box-shadow:none}58%{background:var(--neon);box-shadow:0 0 14px var(--neon)}
-  64%{background:#2a6b46;box-shadow:none}80%{background:var(--neon);box-shadow:0 0 14px var(--neon),0 0 34px var(--neon)}
-  100%{background:var(--neon);box-shadow:0 0 6px #fff,0 0 14px var(--neon),0 0 30px var(--neon),0 0 55px var(--neon)}}
-
-.logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(70px,16vw,150px);letter-spacing:.08em;color:#fff;
-  text-shadow:0 0 6px #fff,0 0 16px var(--neon),0 0 34px var(--neon),0 0 70px var(--neon),0 0 110px #00ffa2;
-  animation:neon 3.2s ease-in-out infinite;direction:ltr}
-@keyframes neon{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}93%{opacity:1}94%{opacity:.6}95%{opacity:1}}
-.logo small{display:block;font-size:.2em;letter-spacing:.35em;margin-top:-6px;color:#d6fff0}
-.ar-name{font-size:clamp(22px,4vw,34px);font-weight:800;text-shadow:0 0 14px rgba(57,255,136,.9)}
-.sub{font-size:14px;color:#dbe9ff;max-width:440px;line-height:1.9}
-
-/* زر الدخول */
-.login-fab{position:fixed;z-index:5;top:26px;left:26px;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.7);
-  background:linear-gradient(145deg,#39ff88,#00d4c8);color:#06306b;font-size:24px;cursor:pointer;
-  box-shadow:0 0 0 0 rgba(57,255,136,.7),0 10px 30px rgba(0,0,0,.25);animation:pulse 2.2s infinite;transition:transform .3s}
-.login-fab:hover{transform:scale(1.1) rotate(-8deg)}
-@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(57,255,136,0),0 10px 30px rgba(0,0,0,.25)}100%{box-shadow:0 0 0 0 rgba(57,255,136,0)}}
-.fab-label{position:fixed;z-index:5;top:42px;left:100px;font-size:13px;font-weight:700;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:20px;backdrop-filter:blur(8px)}
-
-/* النافذة المنزلقة */
-.scrim{position:fixed;inset:0;z-index:6;background:rgba(5,20,70,.45);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.5s}
-.scrim.show{opacity:1;pointer-events:auto}
-.drawer{position:fixed;z-index:7;top:0;bottom:0;left:0;width:min(440px,100%);transform:translateX(-105%);
-  transition:transform .75s cubic-bezier(.2,.9,.2,1);padding:38px 32px;color:var(--ink);overflow:auto;
-  background:linear-gradient(160deg,#ffffff 0%,#e6f3ff 60%,#d9fff0 100%);
-  border-right:3px solid var(--neon);box-shadow:0 0 60px rgba(57,255,136,.55),30px 0 80px rgba(0,0,0,.3);
-  border-radius:0 34px 34px 0}
-.drawer.open{transform:translateX(0)}
-.drawer::before{content:"";position:absolute;top:0;right:0;width:3px;height:100%;background:linear-gradient(var(--neon),var(--blue2),var(--neon));background-size:100% 300%;animation:edge 3s linear infinite}
-@keyframes edge{to{background-position:0 300%}}
-.close{position:absolute;top:18px;right:20px;width:38px;height:38px;border-radius:50%;border:none;background:#e3ecff;color:var(--blue1);cursor:pointer;font-size:16px}
-.d-head{text-align:center;margin:10px 0 26px}
-.d-head .shield{width:76px;height:76px;margin:0 auto 12px;border-radius:24px;display:grid;place-items:center;font-size:34px;color:#fff;
-  background:linear-gradient(135deg,var(--blue2),var(--teal));box-shadow:0 0 28px rgba(21,96,255,.5)}
-.d-head h2{font-size:22px;font-weight:800}
-.d-head p{font-size:13px;color:var(--muted);margin-top:4px}
-.field{margin-bottom:18px}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#27408b}
-.iw{position:relative}
-.iw>i.ic{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--blue2)}
-.iw input{width:100%;padding:15px 46px 15px 48px;border-radius:16px;border:2px solid #c9dafc;background:#fff;color:var(--ink);font-size:15px;outline:none;transition:.3s}
-.iw input:focus{border-color:var(--blue2);box-shadow:0 0 0 5px rgba(21,96,255,.15),0 0 20px rgba(57,255,136,.35)}
-.eye{position:absolute;left:12px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--blue2);cursor:pointer;font-size:17px;padding:6px}
-.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:22px;font-weight:700}
-.row a{color:var(--blue2);cursor:pointer}.row a:hover{text-decoration:underline}
-.go{width:100%;padding:16px;border:none;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;color:#05305f;
-  background:linear-gradient(135deg,var(--neon),var(--teal));box-shadow:0 10px 28px rgba(0,212,200,.45);display:flex;gap:10px;justify-content:center;align-items:center;transition:.3s}
-.go:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(57,255,136,.6)}
-.go:disabled{opacity:.7;cursor:wait}
-.lock{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
-
-/* شريط الليزر */
-.laser{position:fixed;inset:0;z-index:20;pointer-events:none;display:none;background:rgba(0,212,200,.08)}
-.laser.show{display:block}
-.laser::before{content:"";position:absolute;left:0;right:0;height:5px;top:0;background:linear-gradient(90deg,transparent,#ff2d4a,#fff,#ff2d4a,transparent);
-  box-shadow:0 0 18px #ff2d4a,0 0 44px #ff2d4a,0 0 90px #ff2d4a;animation:scan 1.1s ease-in-out infinite alternate}
-.laser::after{content:"SCANNING IDENTITY";position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:'Orbitron';letter-spacing:.4em;font-size:14px;color:#fff;text-shadow:0 0 14px var(--neon)}
-@keyframes scan{from{top:0}to{top:calc(100% - 5px)}}
-
-/* النوافذ المنبثقة */
-.modal{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;background:rgba(6,25,85,.55);backdrop-filter:blur(10px)}
-.modal.show{display:grid}
-.mcard{position:relative;width:min(520px,100%);text-align:center;color:var(--ink);padding:44px 30px 34px;border-radius:30px;
-  background:linear-gradient(160deg,#fff,#e8f4ff 60%,#dcfff0);border:2px solid var(--neon);
-  box-shadow:0 0 0 6px rgba(57,255,136,.18),0 0 70px rgba(57,255,136,.6),0 30px 80px rgba(0,0,0,.35);animation:pop .7s cubic-bezier(.2,1.3,.3,1)}
-@keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}}
-.mcard.err{border-color:var(--red);box-shadow:0 0 0 6px rgba(255,45,74,.15),0 0 60px rgba(255,45,74,.5),0 30px 80px rgba(0,0,0,.35)}
-.badge{width:96px;height:96px;margin:-90px auto 18px;border-radius:50%;display:grid;place-items:center;font-size:44px;color:#fff;
-  background:linear-gradient(135deg,var(--neon),var(--teal));box-shadow:0 0 40px var(--neon);border:5px solid #fff}
-.err .badge{background:linear-gradient(135deg,#ff2d4a,#ff7a45);box-shadow:0 0 40px var(--red)}
-.tag{font-family:'Orbitron';letter-spacing:.3em;font-size:12px;color:#0a8f55;font-weight:900}
-.err .tag{color:var(--red)}
-.mcard h3{font-size:24px;font-weight:800;margin:10px 0 6px}
-.gen{font-family:'Orbitron';font-size:clamp(20px,5vw,28px);font-weight:900;direction:ltr;margin:6px 0;
-  background:linear-gradient(90deg,var(--blue1),var(--teal),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:14px;color:var(--muted);line-height:1.9;direction:ltr}
-.bar{height:8px;border-radius:8px;background:#d3e2ff;margin:24px 0 8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--teal),var(--blue2));box-shadow:0 0 14px var(--neon)}
-.bar.run i{animation:fill 5s linear forwards}
-@keyframes fill{to{width:100%}}
-.mcard .small{font-size:12px;color:var(--muted)}
-.btn2{margin-top:18px;padding:12px 26px;border:none;border-radius:14px;background:var(--blue2);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-.voice{position:absolute;top:14px;left:14px;border:none;background:#e3ecff;color:var(--blue2);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px}
-
-/* شاشة الاختراق */
-.breach{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;
-  background:repeating-linear-gradient(45deg,#b0001a 0 40px,#e60026 40px 80px);animation:flash .5s steps(1) infinite}
-.breach.show{display:flex}
-@keyframes flash{50%{filter:brightness(1.7)}}
-.breach i{font-size:110px;margin-bottom:20px;text-shadow:0 0 40px #fff}
-.breach h1{font-family:'Orbitron';font-size:clamp(28px,7vw,64px);letter-spacing:.1em}
-.breach p{font-size:clamp(16px,3vw,24px);margin-top:14px;font-weight:800;max-width:760px;line-height:1.8}
-
-@media (max-width:520px){.fab-label{display:none}.drawer{border-radius:0}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+:root{--ink:#17264a;--muted:#71809c;--blue:#3158c9;--cyan:#43c5d8;--gold:#c6a45a;--line:#e2e9f5;--paper:#fff;--bg:#f4f7fc;--red:#b93851;--green:#14805c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 10% 10%,#d8f4f2 0,transparent 35%),radial-gradient(circle at 90% 90%,#e8e6ff 0,transparent 40%),linear-gradient(135deg,#f8fbff,#edf2fb);font-family:Tajawal,system-ui,sans-serif;color:var(--ink)}
+.shell{width:min(460px,100%)}.brand{text-align:center;margin-bottom:22px}.logo{font-size:54px;line-height:1;font-weight:900;letter-spacing:5px;background:linear-gradient(120deg,#3158c9,#3db7c9 55%,#c6a45a);color:transparent;background-clip:text}.brand h1{font-size:23px;margin:10px 0 4px}.brand p{margin:0;color:var(--muted);font-size:13px}
+.card{background:#ffffffed;border:1px solid #fff;border-radius:26px;padding:30px;box-shadow:0 24px 70px #273b641a,0 3px 12px #273b640c;backdrop-filter:blur(12px)}.secure{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--green);font-size:12px;font-weight:800;margin-bottom:22px}.secure i{width:8px;height:8px;border-radius:50%;background:#26b783;box-shadow:0 0 0 5px #26b7831b}
+h2{font-size:21px;margin:0 0 7px;text-align:center}.intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 24px}
+label{display:block;font-size:13px;font-weight:800;margin:15px 0 7px}.field{width:100%;border:1px solid var(--line);background:#fbfcff;border-radius:13px;padding:14px 15px;font:inherit;font-size:15px;color:var(--ink);outline:none;direction:ltr;text-align:left}.field:focus{border-color:#7191e5;box-shadow:0 0 0 4px #3158c91a}
+button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13px;padding:14px 18px;margin-top:19px;color:white;font-size:16px;font-weight:900;background:linear-gradient(110deg,#3158c9,#338fcb 65%,#35b8b2);box-shadow:0 10px 22px #3158c92b}.primary:disabled{opacity:.6;cursor:wait}
+.links{display:flex;justify-content:space-between;gap:12px;margin-top:17px}.link{border:0;background:none;color:var(--blue);font-size:13px;font-weight:800;padding:4px 0}.msg{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.8}.msg.show{display:block}.msg.error{background:#fff0f2;color:var(--red);border:1px solid #f3cbd3}.msg.ok{background:#eaf8f2;color:var(--green);border:1px solid #c8eadb}.hidden{display:none!important}.foot{text-align:center;color:#8491a8;font-size:11px;margin-top:18px}.back{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);font-weight:700}
+@media(max-width:420px){.card{padding:24px 19px}.logo{font-size:46px}}
 </style>
 </head>
-<body oncontextmenu="return false">
-
-<div class="grid"></div><div class="orb a"></div><div class="orb b"></div><canvas id="net"></canvas>
-
-<button class="login-fab" id="openBtn" aria-label="تسجيل الدخول"><i class="fa-solid fa-right-to-bracket"></i></button>
-<span class="fab-label">دخول الإدارة</span>
-
-<main class="stage">
-  <div class="lamp-wrap"><span class="lamp" id="lamp"></span><span id="lampTxt">جاري الاتصال…</span></div>
-  <div class="logo">AQX<small>CENTRAL COMMAND</small></div>
-  <div class="ar-name">القرمانى إكس</div>
-  <p class="sub">بوابة الإدارة المركزية العامة — وصول مشفّر ومحمي للمصرّح لهم فقط.</p>
+<body>
+<main class="shell">
+ <header class="brand"><div class="logo">AQX</div><h1>الإدارة المركزية العامة</h1><p>بوابة دخول مستقلة وآمنة للمشرفين المعتمدين</p></header>
+ <section class="card">
+  <div class="secure"><i></i> اتصال محمي · صلاحيات من قاعدة البيانات</div>
+  <section id="loginPanel">
+   <h2>تسجيل دخول الإدارة</h2><p class="intro">أدخل البريد الإلكتروني وكلمة المرور الخاصة بحساب الإدارة.</p>
+   <form id="loginForm">
+    <label for="email">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username" required placeholder="admin@example.com">
+    <label for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+    <button class="primary" id="loginBtn" type="submit">دخول آمن</button>
+   </form>
+   <div class="links"><button class="link" id="setupBtn" type="button">تفعيل كلمة المرور لأول مرة</button><button class="link" id="forgotBtn" type="button">نسيت كلمة المرور؟</button></div>
+  </section>
+  <section id="passwordPanel" class="hidden">
+   <h2 id="passwordTitle">إنشاء كلمة مرور الإدارة</h2><p class="intro" id="passwordIntro">تم التحقق من بريدك. أنشئ كلمة مرور قوية لإكمال تفعيل الحساب.</p>
+   <form id="passwordForm">
+    <label for="newPassword">كلمة المرور الجديدة</label><input class="field" id="newPassword" type="password" autocomplete="new-password" minlength="12" required placeholder="12 حرفًا على الأقل">
+    <label for="confirmPassword">تأكيد كلمة المرور</label><input class="field" id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required placeholder="أعد كتابة كلمة المرور">
+    <button class="primary" id="savePasswordBtn" type="submit">حفظ كلمة المرور والمتابعة</button>
+   </form>
+   <button class="back" id="backBtn" type="button">العودة إلى الدخول</button>
+  </section>
+  <div id="message" class="msg" role="status" aria-live="polite"></div>
+ </section>
+ <footer class="foot">AQX CONTROL · جميع محاولات الدخول تخضع للتسجيل والمراجعة</footer>
 </main>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
-  <button class="close" id="closeBtn" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
-  <div class="d-head">
-    <div class="shield"><i class="fa-solid fa-shield-halved"></i></div>
-    <h2>الإدارة المركزية العامة</h2>
-    <p>AQX القرمانى إكس — تسجيل دخول آمن</p>
-  </div>
-  <form id="loginForm" autocomplete="off">
-    <div class="field"><label for="email">البريد الإلكتروني</label>
-      <div class="iw"><i class="fa-regular fa-envelope ic"></i><input type="email" id="email" required placeholder="name@domain.com" dir="ltr"></div></div>
-    <div class="field"><label for="password">كلمة السر</label>
-      <div class="iw"><i class="fa-solid fa-lock ic"></i><input type="password" id="password" required placeholder="••••••••" dir="ltr">
-        <button type="button" class="eye" id="eyeBtn" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye"></i></button></div></div>
-    <div class="row"><a id="verifyBtn"><i class="fa-solid fa-key"></i> تفعيل الدخول لأول مرة</a><a id="forgotBtn">نسيت كلمة السر؟</a></div>
-    <button class="go" id="submitBtn" type="submit"><i class="fa-solid fa-fingerprint"></i> دخول آمن</button>
-    <p class="lock"><i class="fa-solid fa-lock"></i> اتصال مشفّر · محاولات الدخول مراقبة ومسجّلة</p>
-  </form>
-</aside>
-
-<div class="laser" id="laser"></div>
-
-<div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
-
-<div class="breach" id="breach">
-  <i class="fa-solid fa-triangle-exclamation"></i>
-  <h1>SECURITY BREACH</h1>
-  <p>تم رصد محاولة وصول غير مصرح بها أو فحص للكود.<br>تم تسجيل جهازك وإنهاء الجلسة فوراً.</p>
-</div>
-
-<script type="module">
-/* AQX native admin authentication */
-const ENGINE_URL = "https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
-const ADMIN_SESSION_KEY = "aqx_admin_session_token";
-const ADMIN_SESSION_EXPIRY_KEY = "aqx_admin_session_expires_at";
-const NEXT_PAGE   = "aqx-central-dashboard.html"; // الانتقال المباشر للوحة بعد اعتماد تسجيل الدخول
-const BREACH_URL  = "#";                        // ضع الرابط هنا لاحقاً
-/* ================================================= */
-
-const $ = id => document.getElementById(id);
-
-/* ---------- لمبة النيون ---------- */
-const lamp = $("lamp"), lampTxt = $("lampTxt");
-function lampStart(){
-  lamp.className = "lamp flicker"; lampTxt.textContent = "جاري الاتصال…";
-  setTimeout(()=>{ if(navigator.onLine){ lamp.className="lamp on"; lampTxt.textContent="النظام متصل"; }
-                   else { lamp.className="lamp off"; lampTxt.textContent="غير متصل"; } }, 2400);
-}
-lampStart();
-addEventListener("online", lampStart);
-addEventListener("offline", ()=>{ lamp.className="lamp off"; lampTxt.textContent="غير متصل"; });
-
-/* ---------- خلفية شبكة نقاط ---------- */
-const cv = $("net"), cx = cv.getContext("2d"); let pts=[];
-function sz(){ cv.width=innerWidth; cv.height=innerHeight; pts=Array.from({length:Math.min(70,innerWidth/18)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6})); }
-sz(); addEventListener("resize",sz);
-(function draw(){ cx.clearRect(0,0,cv.width,cv.height);
-  pts.forEach((p,i)=>{ p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>cv.width)p.vx*=-1; if(p.y<0||p.y>cv.height)p.vy*=-1;
-    cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill();
-    for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y); if(d<130){cx.strokeStyle=`rgba(57,255,136,${.5-d/260})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();}}});
-  requestAnimationFrame(draw); })();
-
-/* ---------- النافذة المنزلقة ---------- */
-const drawer=$("drawer"), scrim=$("scrim");
-const openD=()=>{drawer.classList.add("open");scrim.classList.add("show");drawer.setAttribute("aria-hidden","false");setTimeout(()=>$("email").focus(),700)};
-const closeD=()=>{drawer.classList.remove("open");scrim.classList.remove("show");drawer.setAttribute("aria-hidden","true")};
-$("openBtn").onclick=openD; $("closeBtn").onclick=closeD; scrim.onclick=closeD;
-addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
-$("eyeBtn").onclick=()=>{const p=$("password"),s=p.type==="password";p.type=s?"text":"password";$("eyeBtn").innerHTML=`<i class="fa-regular fa-eye${s?"-slash":""}"></i>`};
-
-/* ---------- نوافذ منبثقة ---------- */
-const modal=$("modal"), mcard=$("mcard");
-function showModal({type="ok",tag,title,html,btn}){
-  mcard.className="mcard "+(type==="err"?"err":"");
-  mcard.innerHTML=`<div class="badge"><i class="fa-solid ${type==="err"?"fa-xmark":type==="info"?"fa-envelope-circle-check":"fa-check"}"></i></div>
-    <div class="tag">${tag}</div><h3>${title}</h3>${html||""}${btn?`<button class="btn2" id="mBtn">${btn}</button>`:""}`;
-  modal.classList.add("show");
-  if(btn)$("mBtn").onclick=()=>modal.classList.remove("show");
-}
-
-/* ---------- صوت الترحيب (صوت أنثوي) ---------- */
-function speak(text){
-  if(!("speechSynthesis" in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.pitch=1.25; u.rate=.95;
-  const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith("en"));
-  const f=vs.find(v=>/female|zira|samantha|aria|jenny|susan|karen|victoria|google us english/i.test(v.name))||vs[0];
-  if(f)u.voice=f; speechSynthesis.speak(u);
-}
-speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{});
-const WELCOME="Access granted. Welcome, General Mohamed Bassiouny, Commander and Founder of A Q X. All systems are online and secured.";
-
-
-/* ---------- اتصال فعلي بمحرك AQX وقاعدة الجلسات ---------- */
-async function engineCall(action,payload={},token=localStorage.getItem(ADMIN_SESSION_KEY)||""){
-  const headers={"Content-Type":"application/json"};
-  if(token)headers.Authorization="Bearer "+token;
-  const response=await fetch(ENGINE_URL,{
-    method:"POST",headers,body:JSON.stringify({action,payload}),cache:"no-store",
-    credentials:"omit"
-  });
-  const result=await response.json().catch(()=>({ok:false,error:"INVALID_ENGINE_RESPONSE"}));
-  if(!response.ok||result?.ok!==true) {
-    const error=new Error(result?.message||result?.error||"تعذر التحقق من جلسة الإدارة.");
-    error.code=result?.error||"ENGINE_REQUEST_FAILED";
-    throw error;
-  }
-  return result;
-}
-function clearAdminSession(){
-  localStorage.removeItem(ADMIN_SESSION_KEY);
-  localStorage.removeItem(ADMIN_SESSION_EXPIRY_KEY);
-}
-async function issueAdminSession(email,password){
-  const result=await engineCall("auth.login",{email,password},"");
-  if(typeof result.token!=="string"||!/^[a-f0-9]{64}$/.test(result.token)){
-    const error=new Error("لم يتمكن محرك AQX من إصدار جلسة الإدارة.");
-    error.code="SESSION_ISSUE_FAILED";throw error;
-  }
-  localStorage.setItem(ADMIN_SESSION_KEY,result.token);
-  localStorage.setItem(ADMIN_SESSION_EXPIRY_KEY,String(Date.parse(result.expires_at)||0));
-  return result;
-}
-async function validateAdminSession(){
-  const token=localStorage.getItem(ADMIN_SESSION_KEY)||"";
-  if(!/^[a-f0-9]{64}$/.test(token)){clearAdminSession();return false;}
-  try{await engineCall("overview",{},token);return true;}
-  catch(error){clearAdminSession();return false;}
-}
-async function revokeAdminSession(){
-  const token=localStorage.getItem(ADMIN_SESSION_KEY)||"";
-  if(token){try{await engineCall("auth.logout",{},token);}catch{}}
-  clearAdminSession();
-}
-window.AQXAdminSession={
-  get token(){return localStorage.getItem(ADMIN_SESSION_KEY)||"";},
-  get expiresAt(){return localStorage.getItem(ADMIN_SESSION_EXPIRY_KEY)||"";},
-  request:(action,payload={})=>engineCall(action,payload),
-  validate:validateAdminSession,
-  logout:revokeAdminSession
-};
-
-/* ---------- استعادة الجلسة عند إعادة فتح البوابة ---------- */
-(async()=>{
-  const token=localStorage.getItem(ADMIN_SESSION_KEY);
-  if(!token)return;
-  lampTxt.textContent="جاري التحقق من جلسة الإدارة…";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script src="aqx-admin-session.js"></script>
+<script>
+(function(){
+ "use strict";
+ const $=id=>document.getElementById(id), auth=window.AQXAdmin;
+ const params=new URLSearchParams(location.search);
+ let passwordMode=params.has("setup")?"setup":params.has("recover")?"recover":"";
+ function message(text,type="ok"){const el=$("message");el.textContent=text;el.className="msg show "+(type==="error"?"error":"ok");}
+ function busy(btn,on,text){btn.disabled=on;if(on){btn.dataset.old=btn.textContent;btn.textContent=text||"جارٍ التنفيذ...";}else{btn.textContent=btn.dataset.old||btn.textContent;}}
+ function email(){return $("email").value.trim().toLowerCase();}
+ function showPassword(mode){passwordMode=mode;$("loginPanel").classList.add("hidden");$("passwordPanel").classList.remove("hidden");$("passwordTitle").textContent=mode==="recover"?"تعيين كلمة مرور جديدة":"إنشاء كلمة مرور الإدارة";$("passwordIntro").textContent=mode==="recover"?"تم التحقق من رابط الاستعادة. أدخل كلمة المرور الجديدة.":"تم التحقق من بريدك. أنشئ كلمة مرور قوية لإكمال تفعيل الحساب.";}
+ function showLogin(){passwordMode="";$("passwordPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");}
+ async function preflight(address){return auth.gateway("preflight",{email:address},false);}
+ async function startAndGo(){await auth.gateway("session.start");location.replace("aqx-security-check.html");}
+ $("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("loginBtn"),address=email(),pass=$("password").value;busy(btn,true,"جارٍ التحقق...");
   try{
-    if(await validateAdminSession()){
-      lamp.className="lamp on";lampTxt.textContent="جلسة الإدارة مفعلة";
-      location.replace(NEXT_PAGE);
-    }else{
-      lamp.className="lamp off";lampTxt.textContent="يلزم تسجيل الدخول من جديد";
-    }
-  }catch{
-    clearAdminSession();
-    lamp.className="lamp off";lampTxt.textContent="تعذر التحقق من الجلسة";
-  }
+   const gate=await preflight(address);
+   if(gate.state!=="active"){message("الحساب لم يُفعّل بعد. استخدم تفعيل كلمة المرور لأول مرة لإثبات ملكية البريد.", "error");return;}
+   const {data,error}=await auth.client.auth.signInWithPassword({email:address,password:pass});
+   if(error||!data.session)throw new Error("بيانات الدخول غير صحيحة أو الحساب غير مفعّل.");
+   await startAndGo();
+  }catch(err){message(err.message||"تعذر تسجيل الدخول. حاول مرة أخرى.","error");}
+  finally{busy(btn,false);}
+ });
+ $("setupBtn").addEventListener("click",async()=>{
+  const address=email();if(!address){message("اكتب البريد الإلكتروني أولًا.","error");$("email").focus();return;}
+  const btn=$("setupBtn");busy(btn,true,"جارٍ إرسال رابط التفعيل...");
+  try{
+   const gate=await preflight(address);
+   if(gate.state!=="setup_required"){message("هذا الحساب مفعّل بالفعل. استخدم تسجيل الدخول أو استعادة كلمة المرور.","error");return;}
+   const {error}=await auth.client.auth.signInWithOtp({email:address,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname+"?setup=1"}});
+   if(error)throw error;
+   message("إذا كان البريد ضمن قائمة المشرفين، سيصلك رابط تحقق لإكمال إعداد كلمة المرور.");
+  }catch(err){message(err.message||"تعذر إرسال رابط التفعيل.","error");}
+  finally{busy(btn,false);}
+ });
+ $("forgotBtn").addEventListener("click",async()=>{
+  const address=email();if(!address){message("اكتب البريد الإلكتروني أولًا.","error");$("email").focus();return;}
+  const btn=$("forgotBtn");busy(btn,true,"جارٍ إرسال رابط الاستعادة...");
+  try{
+   const gate=await preflight(address);
+   if(gate.state!=="active")throw new Error("الحساب غير مفعّل بعد.");
+   const {error}=await auth.client.auth.resetPasswordForEmail(address,{redirectTo:location.origin+location.pathname+"?recover=1"});
+   if(error)throw error;
+   message("إذا كان البريد مسجلًا ومفعّلًا، سيصلك رابط استعادة كلمة المرور.");
+  }catch(err){message(err.message||"تعذر إرسال رابط الاستعادة.","error");}
+  finally{busy(btn,false);}
+ });
+ $("passwordForm").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("savePasswordBtn"),p=$("newPassword").value,c=$("confirmPassword").value;busy(btn,true,"جارٍ حفظ كلمة المرور...");
+  try{
+   if(p.length<12)throw new Error("استخدم كلمة مرور لا تقل عن 12 حرفًا.");
+   if(p!==c)throw new Error("كلمتا المرور غير متطابقتين.");
+   const {data:{session}}=await auth.client.auth.getSession();if(!session)throw new Error("انتهت جلسة التحقق. أعد فتح رابط البريد.");
+   const {error}=await auth.client.auth.updateUser({password:p});if(error)throw error;
+   if(passwordMode==="setup")await auth.gateway("activate");
+   await auth.gateway("session.start");
+   location.replace("aqx-security-check.html");
+  }catch(err){message(err.message||"تعذر حفظ كلمة المرور.","error");}
+  finally{busy(btn,false);}
+ });
+ $("backBtn").addEventListener("click",showLogin);
+ auth.client.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){showPassword("recover");}
+  else if(session&&params.has("setup")){showPassword("setup");}
+ });
+ auth.client.auth.getSession().then(({data})=>{
+  if(data.session&&params.has("setup"))showPassword("setup");
+  else if(data.session&&params.has("recover"))showPassword("recover");
+  else if(data.session&&!params.has("setup")&&!params.has("recover"))auth.client.auth.signOut();
+ });
 })();
-
-/* ---------- تسجيل الدخول وإنشاء جلسة فعلية ---------- */
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const email=$("email").value.trim().toLowerCase(), pass=$("password").value;
-  const btn=$("submitBtn");btn.disabled=true;
-  $("laser").classList.add("show");closeD();
-  const minWait=new Promise(r=>setTimeout(r,1800));
-  try{
-    const issued=await issueAdminSession(email,pass);
-    await engineCall("overview",{},issued.token);
-    await minWait;
-    localStorage.removeItem("aqx_fail");
-    $("laser").classList.remove("show");
-    lamp.className="lamp on";lampTxt.textContent="تم تفعيل جلسة الإدارة وربطها بالقاعدة والمحرك";
-    showModal({tag:"SESSION ACTIVE",title:"تم التحقق وتفعيل جلسة الإدارة",
-      html:`<p class="small">تم اعتماد الهوية وإصدار جلسة محفوظة في قاعدة AQX.</p>
-            <div class="gen">AQX CONTROL</div>
-            <p class="role">جلسة الإدارة نشطة ومتحقق منها عبر المحرك<br>تُغلق تلقائيًا بعد 15 دقيقة خمول متواصل.</p>
-            <div class="bar run"><i></i></div><p class="small">جاري التحويل إلى الفحص الأمني…</p>`});
-    mcard.insertAdjacentHTML("afterbegin",`<button class="voice" id="vBtn" aria-label="إعادة الترحيب الصوتي"><i class="fa-solid fa-volume-high"></i></button>`);
-    $("vBtn").onclick=()=>speak(WELCOME);
-    speak(WELCOME);
-    setTimeout(()=>{location.href=NEXT_PAGE},5200);
-  }catch(err){
-    await minWait;
-    clearAdminSession();
-      $("laser").classList.remove("show");btn.disabled=false;
-
-    const code=String(err?.code||"");
-    const credentialFailure=["INVALID_ADMIN_CREDENTIALS","UNAUTHORIZED_ADMIN","PASSWORD_SETUP_REQUIRED"].includes(code);
-    const messages={
-      "UNAUTHORIZED_ADMIN":"هذا البريد غير موجود ضمن قائمة عناوين الإدارة المصرح بها أو تم تعطيله.",
-      "ADMIN_TEMPORARILY_LOCKED":"تم إيقاف محاولات الدخول مؤقتاً بعد محاولات غير صحيحة. انتظر 15 دقيقة.",
-      "PASSWORD_SETUP_REQUIRED":"يجب تفعيل كلمة مرور الإدارة لأول مرة باستخدام مفتاح التهيئة.",
-      "INVALID_ADMIN_CREDENTIALS":"البريد أو كلمة المرور غير صحيحة.",
-      "INVALID_BOOTSTRAP_KEY":"مفتاح التهيئة غير صحيح أو سبق استخدامه.",
-      "ADMIN_PASSWORD_ALREADY_SET":"تم إعداد كلمة المرور لهذا البريد بالفعل.",
-      "INVALID_SETUP_DATA":"كلمة المرور يجب أن تكون 12 حرفاً على الأقل.",
-      "ADMIN_AUTH_NOT_CONFIGURED":"إعدادات محرك الدخول غير مكتملة في قاعدة AQX.",
-      "SERVER_CONFIGURATION_MISSING":"إعداد خادم محرك AQX ناقص. يلزم إصلاح إعدادات الخادم.",
-      "INVALID_ADMIN_SESSION":"رفض المحرك الجلسة الجديدة. تحقق من إعدادات جلسات الإدارة.",
-      "ADMIN_SESSION_EXPIRED":"انتهت صلاحية الجلسة؛ أعد تسجيل الدخول.",
-      "SESSION_ISSUE_FAILED":"تعذر إصدار جلسة الإدارة."
-    };
-    const known=messages[code];
-    const serverFailure=!credentialFailure&&!known?.startsWith("البريد أو")&&!known?.startsWith("كلمة المرور");
-    const detail=known||("فشل التحقق ("+code+"). لم نحتسب هذا كخطأ كلمة مرور.");
-    showModal({type:"err",tag:"ACCESS DENIED",
-      title:code==="EMAIL_NOT_VERIFIED"?"يلزم تفعيل البريد":credentialFailure?"تعذر اعتماد بيانات الدخول":serverFailure?"تعذر إكمال التحقق الأمني":"تعذر تسجيل الدخول",
-      html:`<p class="small">${detail}</p>`,btn:"إعادة المحاولة"});
-    openD();
-  }
-});
-
-/* ---------- استعادة كلمة السر ---------- */
-$("forgotBtn").onclick=()=>{
-  showModal({type:"info",tag:"PASSWORD RECOVERY",title:"استعادة كلمة مرور الإدارة",
-    html:`<p class="small">الاستعادة الذاتية بالبريد غير مفعّلة بعد. يلزم إصدار مفتاح استعادة إداري جديد من قاعدة AQX.</p>`,btn:"حسناً"});
-};
-
-/* ---------- إعداد كلمة المرور لأول مرة ---------- */
-$("verifyBtn").onclick=async()=>{
-  const email=$("email").value.trim().toLowerCase(),password=$("password").value;
-  if(!email||!password){showModal({type:"err",tag:"DATA REQUIRED",title:"أدخل البريد وكلمة المرور الجديدة",
-    html:`<p class="small">كلمة المرور يجب ألا تقل عن 12 حرفاً.</p>`,btn:"حسناً"});return}
-  const key=prompt("أدخل مفتاح تهيئة الإدارة لمرة واحدة:");
-  if(!key)return;
-  const btn=$("verifyBtn");btn.style.pointerEvents="none";
-  try{
-    await engineCall("auth.bootstrap",{email,password,bootstrap_key:key},"");
-    showModal({type:"ok",tag:"PASSWORD CREATED",title:"تم إعداد كلمة مرور الإدارة",
-      html:`<p class="small">تم إعداد كلمة المرور داخل محرك AQX. استخدم زر «دخول آمن» الآن.</p>`,btn:"متابعة"});
-  }catch(err){
-    const code=String(err?.code||"");
-    const detail=code==="INVALID_BOOTSTRAP_KEY"?"مفتاح التهيئة غير صحيح أو تم استخدامه.":code==="ADMIN_PASSWORD_ALREADY_SET"?"كلمة المرور مضبوطة بالفعل.":"تعذر إكمال إعداد كلمة المرور ("+code+").";
-    showModal({type:"err",tag:"SETUP FAILED",title:"تعذر إعداد كلمة المرور",
-      html:`<p class="small">${detail}</p>`,btn:"حسناً"});
-  }finally{btn.style.pointerEvents="auto"}
-};
-
-/* ================= الحماية ================= */
-let breached=false;
-function siren(){
-  try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();
-    o.type="sawtooth";g.gain.value=.5;o.connect(g);g.connect(a.destination);o.start();
-    let t=0;setInterval(()=>{o.frequency.value=t++%2?1400:600},350);}catch(e){}
-}
-function breach(){
-  if(breached)return;breached=true;
-  document.querySelectorAll("main,aside,.modal,.scrim,.login-fab,.fab-label").forEach(n=>n.remove());
-  $("breach").classList.add("show");
-  siren();
-  try{const u=new SpeechSynthesisUtterance("Warning! Warning! Unauthorized access detected. Security protocol activated. Leave immediately.");
-      u.pitch=.6;u.rate=.9;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);
-      u.onend=()=>speechSynthesis.speak(new SpeechSynthesisUtterance("Intruder detected."));}catch(e){}
-  setTimeout(()=>{location.replace(BREACH_URL)},7000);
-}
-// لا توجد قيود واجهة زائفة أو كشف أدوات مطور؛ الاعتماد يتم بكلمة المرور وكلمة مرور مشفرة وجلسة المحرك.
 </script>
-</body>
-</html>
+</body></html>
