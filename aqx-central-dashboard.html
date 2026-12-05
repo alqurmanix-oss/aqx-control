@@ -5,126 +5,85 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>AQX | لوحة التحكم المركزية للإدارة</title>
 <style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#263b57;--text:#edf4ff;--muted:#9fb0c8;--accent:#54d6a0;--blue:#6da9ff;--danger:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#183455 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:#08111fdc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
-.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:1px solid var(--line);background:#15263c;color:var(--text);padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:wait}
-main{max-width:1400px;margin:auto;padding:28px clamp(14px,3vw,38px) 60px}.welcome{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px}h1{margin:7px 0;font-size:clamp(24px,4vw,38px)}.sub{color:var(--muted);margin:0;line-height:1.8}
-.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:30px;font-weight:900;margin-top:10px;overflow-wrap:anywhere}.section{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}h2{font-size:18px;margin:0}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel-title{font-weight:800;margin-bottom:12px}.data{white-space:pre-wrap;overflow-wrap:anywhere;color:#c8d7ec;font-size:12px;line-height:1.7;max-height:360px;overflow:auto;background:#091423;border:1px solid #20344d;padding:12px;border-radius:10px;direction:ltr;text-align:left}
-.notice{margin-top:18px;padding:13px 15px;border-radius:12px;background:#10283a;border:1px solid #28506a;color:#c9e7f8;line-height:1.7}.error{background:#351824;border-color:#713348;color:#ffd9df}.loading{opacity:.65}
-footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.metric{font-size:25px}}
+:root{color-scheme:light;--ink:#26334a;--muted:#78859a;--line:#e7ebf2;--purple:#7561bb;--sky:#8dbfe9;--paper:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f7f8fc;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:950;letter-spacing:2px;font-size:23px;color:#6655a8}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#98a2b4}
+.top-actions{display:flex;align-items:center;gap:10px}.top-actions button,.drawer-head button{border:1px solid #e2e6ef;background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font-weight:750;cursor:pointer}.top-actions button:hover,.drawer-head button:hover{border-color:#a99bd7;color:#6655a8}
+.session-pill{display:flex;align-items:center;gap:7px;color:#64728a;font-size:12px}.session-pill i{width:8px;height:8px;background:#35b981;border-radius:50%;box-shadow:0 0 0 4px #e4f7ef}
+.workspace{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.page-heading{display:flex;align-items:center;min-height:90px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}.page-heading h1{font-size:30px;margin:6px 0 3px}.page-heading p{color:var(--muted);margin:0;font-size:13px}
+.blank-canvas{min-height:calc(100vh - 230px);background:#fff;border:1px solid #edf0f5;border-radius:18px;box-shadow:0 8px 28px #27365308}
+.drawer-backdrop{position:fixed;inset:0;background:#17233c55;opacity:0;visibility:hidden;transition:.22s;z-index:8}.drawer-backdrop.show{opacity:1;visibility:visible}
+.drawer{position:fixed;z-index:9;top:0;bottom:0;right:0;width:min(390px,88vw);background:#fff;border-left:1px solid var(--line);box-shadow:-18px 0 55px #1f2c451a;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}
+.drawer-head{height:72px;flex:0 0 72px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line)}
+.menu-list{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:7px}.menu-link{min-height:45px;display:flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid #edf0f5;border-radius:11px;text-decoration:none;color:#4d5b72;background:#fff;font-size:13px;font-weight:720;transition:.15s}.menu-link span{width:22px;text-align:center;color:#8979c0;font-size:17px}.menu-link:hover{background:#f7f5ff;border-color:#dcd5f1;color:#5f4e9e;transform:translateX(-2px)}.menu-link.active{background:#f2effb;border-color:#ded7f2;color:#5f4e9e}
+@media(max-width:520px){.session-pill{display:none}.page-heading h1{font-size:25px}.workspace{padding-top:24px}.blank-canvas{min-height:calc(100vh - 200px)}}
 </style>
  
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script src="aqx-admin-session.js"></script>
 <script src="aqx-admin-page-guard.js"></script>
 </head>
 <body>
-<header><div class="brand">AQX<small>CENTRAL ADMINISTRATION</small></div><div class="actions"><button id="refresh">تحديث البيانات</button><button id="logout">تسجيل الخروج الآمن</button></div></header>
-<main>
- <div class="welcome"><div><div class="eyebrow">لوحة الإدارة المركزية</div><h1>مركز قيادة AQX</h1><p class="sub">متابعة الأنظمة والمشروعات والمنصات والمهام والأحداث من نقطة إدارة واحدة.</p></div><div class="status"><span class="dot"></span><span id="sessionState">التحقق من الجلسة...</span></div></div>
- <div id="message" class="notice" role="status">جارٍ تحميل بيانات المحرك...</div>
- <section class="grid" aria-label="ملخص النظام">
-  <article class="card"><div class="metric-label">المشروعات</div><div class="metric" id="projectsCount">—</div></article>
-  <article class="card"><div class="metric-label">المنصات</div><div class="metric" id="platformsCount">—</div></article>
-  <article class="card"><div class="metric-label">النطاقات</div><div class="metric" id="domainsCount">—</div></article>
-  <article class="card"><div class="metric-label">المهام</div><div class="metric" id="tasksCount">—</div></article>
- </section>
- <section class="section"><a href="aqx-digital-workforce.html" style="display:block;text-decoration:none;color:inherit;background:linear-gradient(120deg,#182d45,#14243a);border:1px solid #3b796c;border-radius:15px;padding:17px"><div style="font-weight:900;color:#8ee7c7">🤖 مركز متابعة الموظفين الرقميين</div><div style="color:#a9bdd2;font-size:12px;margin-top:6px;line-height:1.8">مراقبة Robot وBot · صحة التشغيل · الطوابير · التنبيهات · سجل الأعطال — قراءة فقط</div></a></section>
- <section class="section"><div class="panels"><a href="aqx-comments-central-admin.html" style="display:block;text-decoration:none;color:inherit;background:linear-gradient(120deg,#f4f0ff,#eaf3ff);border:1px solid #c9d7f5;border-radius:15px;padding:17px"><div style="font-weight:900;color:#3557a7">💬 الإدارة المركزية لـ AQX Comments</div><div style="color:#64748b;font-size:12px;margin-top:6px;line-height:1.8">إدارة الخدمة والمنصات والسياسات والصلاحيات ومراقبة التشغيل</div></a><a href="aqx-comments-platform-admin.html" style="display:block;text-decoration:none;color:inherit;background:linear-gradient(120deg,#eaf8f6,#eef4ff);border:1px solid #b9e0d8;border-radius:15px;padding:17px"><div style="font-weight:900;color:#187b70">🗨️ إدارة تعليقات المنصات</div><div style="color:#64748b;font-size:12px;margin-top:6px;line-height:1.8">التعليقات والردود والبلاغات والحظر والإشراف</div></a></div></section>\n <section class="section"><a href="aqx-identity-verifications.html" style="display:block;text-decoration:none;color:inherit;background:linear-gradient(120deg,#142f3d,#14243a);border:1px solid #3b796c;border-radius:15px;padding:17px"><div style="font-weight:900;color:#8ee7c7">🛡️ التوثيقات الإدارية</div><div style="color:#a9bdd2;font-size:12px;margin-top:6px;line-height:1.8">طلبات توثيق الهوية · الملف الشخصي · المستندات · مراجعة المالك</div></a></section>
- <section class="section"><div class="section-head"><h2>بيانات مركز القيادة</h2><span class="eyebrow">LIVE ENGINE DATA</span></div>
-  <div class="panels">
-   <article class="card"><div class="panel-title">ملخص المحرك — overview</div><pre class="data" id="overviewData">بانتظار البيانات...</pre></article>
-   <article class="card"><div class="panel-title">الأحداث الأخيرة</div><pre class="data" id="eventsData">بانتظار البيانات...</pre></article>
-   <article class="card"><div class="panel-title">المشروعات</div><pre class="data" id="projectsData">بانتظار البيانات...</pre></article>
-   <article class="card"><div class="panel-title">المنصات والنطاقات والمهام</div><pre class="data" id="resourcesData">بانتظار البيانات...</pre></article>
+<header class="topbar">
+  <div class="brand">AQX <small>CONTROL CENTER</small></div>
+  <div class="top-actions">
+    <span class="session-pill"><i></i> جلسة الإدارة</span>
+    <button id="menuToggle" aria-expanded="false" aria-controls="adminDrawer">☰ القائمة</button>
+    <button id="logout">خروج</button>
   </div>
- </section>
- <div class="notice">هذه اللوحة تستخدم جلسة الإدارة الصادرة من محرك AQX. لا تعرض أي بيانات إذا فشل التحقق من الجلسة أو انتهت صلاحيتها.</div>
-</main>
-<footer>AQX CONTROL · PRIVATE ADMIN CONSOLE</footer>
+</header>
+<div class="shell">
+  <main class="workspace">
+    <div class="page-heading"><div><span class="eyebrow">AQX ADMINISTRATION</span><h1>نظرة عامة</h1><p>لوحة التحكم المركزية</p></div></div>
+    <section class="blank-canvas" aria-label="مساحة محتوى لوحة التحكم"></section>
+  </main>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="adminDrawer" aria-label="قائمة الإدارة" aria-hidden="true">
+  <div class="drawer-head"><div class="brand">AQX <small>ADMIN MENU</small></div><button id="menuClose" aria-label="إغلاق القائمة">✕</button></div>
+  <nav class="menu-list">
+    <a class="menu-link active" href="aqx-central-dashboard.html"><span>⌂</span> نظرة عامة</a>
+    <a class="menu-link" href="aqx-comments-central-admin.html"><span>▤</span> إدارة التعليقات</a>
+    <a class="menu-link" href="aqx-platforms-admin.html"><span>▦</span> إدارة المنصات</a>
+    <a class="menu-link" href="aqx-domains-admin.html"><span>◎</span> إدارة النطاقات</a>
+    <a class="menu-link" href="aqx-identity-admin.html"><span>◈</span> إدارة الحساب الموحد</a>
+    <a class="menu-link" href="aqx-favorites-admin.html"><span>☆</span> إدارة المفضلة</a>
+    <a class="menu-link" href="aqx-email-admin.html"><span>✉</span> إدارة الإيميلات</a>
+    <a class="menu-link" href="aqx-newsletter-admin.html"><span>▧</span> إدارة النشرة البريدية</a>
+    <a class="menu-link" href="aqx-advertising-admin.html"><span>▣</span> إدارة الإعلانات</a>
+    <a class="menu-link" href="aqx-time-exchange-admin.html"><span>◷</span> إدارة بورصة الوقت</a>
+    <a class="menu-link" href="aqx-services-admin.html"><span>◇</span> إدارة الخدمات</a>
+    <a class="menu-link" href="aqx-wallet-admin.html"><span>▱</span> إدارة المحفظة</a>
+    <a class="menu-link" href="aqx-vodafone-cash-admin.html"><span>●</span> إدارة فودافون كاش</a>
+    <a class="menu-link" href="aqx-orange-cash-admin.html"><span>●</span> إدارة أورنج كاش</a>
+    <a class="menu-link" href="aqx-binance-admin.html"><span>◆</span> إدارة باينانس</a>
+    <a class="menu-link" href="aqx-finance-admin.html"><span>＄</span> الإدارة المالية</a>
+    <a class="menu-link" href="aqx-community-admin.html"><span>♧</span> إدارة مجتمع AQX</a>
+    <a class="menu-link" href="aqx-jobs-admin.html"><span>▣</span> إدارة التوظيف والوظائف</a>
+    <a class="menu-link" href="aqx-shortlinks-admin.html"><span>↗</span> إدارة اختصار الروابط</a>
+    <a class="menu-link" href="aqx-games-admin.html"><span>♧</span> إدارة الألعاب</a>
+    <a class="menu-link" href="aqx-memberships-admin.html"><span>♙</span> إدارة العضويات</a>
+    <a class="menu-link" href="aqx-store-admin.html"><span>▣</span> إدارة المتجر</a>
+    <a class="menu-link" href="aqx-support-admin.html"><span>☏</span> إدارة الدعم الفني</a>
+    <a class="menu-link" href="aqx-digital-workforce.html"><span>🤖</span> الموظفون الرقميون</a>
+    <a class="menu-link" href="aqx-identity-verifications.html"><span>🛡</span> مراجعة التوثيقات</a>
+    <a class="menu-link" href="aqx-notifications-admin.html"><span>♧</span> إدارة الإشعارات</a>
+    <a class="menu-link" href="aqx-points-admin.html"><span>✧</span> إدارة النقاط</a>
+    <a class="menu-link" href="aqx-repositories.html"><span>⌘</span> إدارة مستودعات GitHub</a>
+  </nav>
+</aside>
 <script>
 (() => {
- "use strict";
- const API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
- const AUTH=window.AQXAdmin;
- const $=id=>document.getElementById(id);
- let busy=false, ending=false;
- const IDLE_LIMIT=15*60*1000;
- let lastActivity=Date.now(), idleTimer;
- async function clearSession(){await AUTH.clear();}
- async function closeForIdle(){
-  if(ending)return;ending=true;
-  try{await AUTH.logout();}catch{await clearSession();}
-  location.replace("aqx-admin-login.html");
- }
- function resetIdleTimer(){
-  clearTimeout(idleTimer);
-  const remaining=IDLE_LIMIT-(Date.now()-lastActivity);
-  if(remaining<=0){closeForIdle();return;}
-  idleTimer=setTimeout(closeForIdle,remaining);
- }
- function registerActivity(){
-  if(ending)return;
-  if(Date.now()-lastActivity>=IDLE_LIMIT){closeForIdle();return;}
-  lastActivity=Date.now();resetIdleTimer();
- }
- let lastPointerMove=0;
- ["pointerdown","keydown","touchstart","scroll","wheel"].forEach(type=>addEventListener(type,registerActivity,{passive:true}));
- addEventListener("pointermove",()=>{const now=Date.now();if(now-lastPointerMove>=5000){lastPointerMove=now;registerActivity();}},{passive:true});
- addEventListener("pageshow",()=>{if(Date.now()-lastActivity>=IDLE_LIMIT)closeForIdle();else resetIdleTimer();});
- addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(Date.now()-lastActivity>=IDLE_LIMIT)closeForIdle();else resetIdleTimer();}});
- resetIdleTimer();
- setInterval(async()=>{
-  if(ending||document.visibilityState!=="visible")return;
-  if(Date.now()-lastActivity>=IDLE_LIMIT){closeForIdle();return;}
-  try{await AUTH.gateway("session.heartbeat");}catch{deny();}
- },15000);
- function deny(){clearSession();location.replace("aqx-admin-login.html");}
- async function call(action,payload={}){
-  if(action==="auth.logout"){await AUTH.logout();return {ok:true};}
-  const {data:{session}}=await AUTH.client.auth.getSession();
-  if(!session?.access_token)throw Object.assign(new Error("جلسة الإدارة غير صالحة."),{unauthorized:true});
-  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
-  const body=await res.json().catch(()=>null);
-  if(!res.ok||body?.ok!==true){if(res.status===401)throw Object.assign(new Error("تم رفض جلسة الإدارة."),{unauthorized:true});throw new Error(body?.message||body?.error||"محرك بيانات الإدارة غير متاح حاليًا.");}
-  return body.data??body;
- }
- function pretty(v){return JSON.stringify(v,null,2);}
- function countFrom(obj,keys){for(const k of keys){if(Array.isArray(obj?.[k]))return obj[k].length;if(Number.isFinite(obj?.[k]))return obj[k];}return "—";}
- async function refresh(){
-  if(busy)return;busy=true;$("refresh").disabled=true;$("message").classList.remove("error");$("message").textContent="جارٍ التحقق من الجلسة وجلب البيانات...";
-  try{
-   const overview=await call("overview");
-   $("overviewData").textContent=pretty(overview);
-   const results=await Promise.allSettled([call("projects.list"),call("platforms.list"),call("domains.list"),call("tasks.list"),call("events.list")]);
-   if(results.some(x=>x.status==="rejected"&&x.reason?.unauthorized))throw Object.assign(new Error("الجلسة لم تعد صالحة."),{unauthorized:true});
-   const val=i=>results[i].status==="fulfilled"?results[i].value:{error:String(results[i].reason?.message||"تعذر تحميل القسم")};
-   const projects=val(0),platforms=val(1),domains=val(2),tasks=val(3),events=val(4);
-   $("projectsCount").textContent=countFrom(projects,["projects","items","data","count"]);
-   $("platformsCount").textContent=countFrom(platforms,["platforms","items","data","count"]);
-   $("domainsCount").textContent=countFrom(domains,["domains","items","data","count"]);
-   $("tasksCount").textContent=countFrom(tasks,["tasks","items","data","count"]);
-   $("projectsData").textContent=pretty(projects);
-   $("eventsData").textContent=pretty(events);
-   $("resourcesData").textContent=pretty({platforms,domains,tasks});
-   $("sessionState").textContent="جلسة الإدارة مؤكدة";
-   $("message").textContent="تم التحقق من الجلسة والاتصال بمحرك AQX. قد تظهر أقسام منفردة كغير متاحة إذا تعذر تحميلها.";
-  }catch(e){
-   if(e.unauthorized){deny();return;}
-   $("message").classList.add("error");$("message").textContent="تعذر تحميل لوحة الإدارة: "+e.message;
-   $("sessionState").textContent="تعذر التحقق";
-  }finally{busy=false;$("refresh").disabled=false;}
- }
- $("refresh").addEventListener("click",refresh);
- $("logout").addEventListener("click",async()=>{if(ending)return;ending=true;try{await AUTH.logout();}catch{await clearSession();}location.replace("aqx-admin-login.html");});
- addEventListener("pageshow",()=>{if(!busy)refresh();});
- addEventListener("focus",()=>{if(!busy)refresh();});
- refresh();
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const drawer=$("adminDrawer"),backdrop=$("drawerBackdrop"),toggle=$("menuToggle");
+  function openMenu(){drawer.classList.add("open");backdrop.classList.add("show");drawer.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");}
+  function closeMenu(){drawer.classList.remove("open");backdrop.classList.remove("show");drawer.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");}
+  toggle.addEventListener("click",openMenu);$("menuClose").addEventListener("click",closeMenu);backdrop.addEventListener("click",closeMenu);
+  addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+  $("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout();}catch{await window.AQXAdmin.clear();}location.replace("aqx-admin-login.html");});
 })();
 </script>
 </body></html>
