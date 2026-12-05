@@ -103,7 +103,11 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
    if(p!==c)throw new Error("كلمتا المرور غير متطابقتين.");
    const {data:{session}}=await auth.client.auth.getSession();if(!session)throw new Error("انتهت جلسة التحقق. أعد فتح رابط البريد.");
    const {error}=await auth.client.auth.updateUser({password:p});if(error)throw error;
-   if(passwordMode==="setup")await auth.gateway("activate");
+   if(passwordMode==="setup"){
+    const {data:{user}}=await auth.client.auth.getUser();if(!user?.email)throw new Error("تعذر تحديد البريد الذي تم التحقق منه.");
+    const result=await auth.gateway("login",{email:user.email,password:p},false);
+    const {error:setError}=await auth.client.auth.setSession(result.session);if(setError)throw setError;
+   }
    await auth.gateway("session.start");
    location.replace("aqx-security-check.html");
   }catch(err){message(err.message||"تعذر حفظ كلمة المرور.","error");}
