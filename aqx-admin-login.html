@@ -306,7 +306,7 @@ async function issueAdminSession(firebaseUser){
     throw error;
   }
   localStorage.setItem(ADMIN_SESSION_KEY,result.token);
-  localStorage.setItem(ADMIN_SESSION_EXPIRY_KEY,result.expires_at||"");
+  localStorage.setItem(ADMIN_SESSION_EXPIRY_KEY,String(Date.parse(result.expires_at)||0));
   return result;
 }
 async function validateAdminSession(){
