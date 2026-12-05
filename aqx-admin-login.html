@@ -20,17 +20,16 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
 </head>
 <body>
 <main class="shell">
- <header class="brand"><div class="logo">AQX</div><h1>الإدارة المركزية العامة</h1><p>بوابة دخول مستقلة وآمنة للمشرفين المعتمدين</p></header>
+ <header class="brand"><div class="logo">AQX</div><h1>الإدارة المركزية العامة</h1></header>
  <section class="card">
-  <div class="secure"><i></i> اتصال محمي · صلاحيات من قاعدة البيانات</div>
   <section id="loginPanel">
-   <h2>تسجيل دخول الإدارة</h2><p class="intro">أدخل البريد الإلكتروني وكلمة المرور الخاصة بحساب الإدارة.</p>
+   <h2>تسجيل دخول</h2>
    <form id="loginForm">
     <label for="email">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username" required placeholder="admin@example.com">
     <label for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="8 أحرف على الأقل">
-    <button class="primary" id="loginBtn" type="submit">دخول آمن</button>
+    <button class="primary" id="loginBtn" type="submit">دخول</button>
    </form>
-   <div class="links"><button class="link" id="setupBtn" type="button">تفعيل كلمة المرور لأول مرة</button><button class="link" id="forgotBtn" type="button">نسيت كلمة المرور؟</button></div>
+   <div class="links"><button class="link hidden" id="setupBtn" type="button">تفعيل كلمة المرور لأول مرة</button><button class="link" id="forgotBtn" type="button">نسيت كلمة المرور؟</button></div>
   </section>
   <section id="passwordPanel" class="hidden">
    <h2 id="passwordTitle">إنشاء كلمة مرور الإدارة</h2><p class="intro" id="passwordIntro">تم التحقق من بريدك. أنشئ كلمة مرور قوية لإكمال تفعيل الحساب.</p>
@@ -43,7 +42,7 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
   </section>
   <div id="message" class="msg" role="status" aria-live="polite"></div>
  </section>
- <footer class="foot">AQX CONTROL · جميع محاولات الدخول تخضع للتسجيل والمراجعة</footer>
+
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script src="aqx-admin-session.js"></script>
