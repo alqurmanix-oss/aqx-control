@@ -46,6 +46,11 @@
     <button id="menuToggle" aria-expanded="false" aria-controls="adminDrawer">☰ القائمة</button>
     <button id="logout">خروج</button>
   </div>
+  <div class="inbox-menu" id="inboxMenu" role="dialog" aria-label="صندوق الوارد">
+    <button type="button" data-inbox="red"><span class="mail-red">✉</span> الوارد العاجل</button>
+    <button type="button" data-inbox="yellow"><span class="mail-yellow">✉</span> الوارد العام</button>
+    <button type="button" data-inbox="notifications">♧ مركز الإشعارات</button>
+  </div>
 </header>
 <div class="shell">
   <main class="workspace">
@@ -127,7 +132,15 @@
   document.getElementById("modalClose").onclick=()=>modal.classList.remove("show");
   modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
   document.getElementById("quickForm").onsubmit=e=>{e.preventDefault();const key="aqx_admin_quick_drafts";const arr=JSON.parse(localStorage.getItem(key)||"[]");arr.unshift({title:title.textContent,value:input.value,details:detail.value,created_at:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(arr.slice(0,30)));hint.textContent="تم حفظ المسودة على هذا الجهاز فقط. لم يتم إرسالها أو مزامنتها.";};
-  const inbox=document.getElementById("inboxMenu");document.getElementById("mailRedBtn").onclick=()=>inbox.classList.toggle("show");document.getElementById("mailYellowBtn").onclick=()=>inbox.classList.toggle("show");document.getElementById("bellBtn").onclick=()=>{inbox.classList.toggle("show")};document.querySelectorAll("[data-inbox]").forEach(b=>b.onclick=()=>{inbox.classList.remove("show");alert("قسم "+b.textContent.trim()+" جاهز للربط؛ لا توجد رسائل موصلة بعد.")});
+  
+  const inbox=document.getElementById("inboxMenu");
+  const toggleInbox=(kind)=>{inbox.classList.add("show");inbox.querySelectorAll("[data-inbox]").forEach(b=>b.style.background=b.dataset.inbox===kind?"#f1edfb":"");};
+  document.getElementById("mailRedBtn").addEventListener("click",()=>toggleInbox("red"));
+  document.getElementById("mailYellowBtn").addEventListener("click",()=>toggleInbox("yellow"));
+  document.getElementById("bellBtn").addEventListener("click",()=>toggleInbox("notifications"));
+  document.querySelectorAll("[data-inbox]").forEach(b=>b.addEventListener("click",()=>{const label=b.textContent.trim();inbox.classList.remove("show");openQuick(label,"صندوق "+label+" جاهز للعرض، ولم يتم ربط الرسائل الفعلية بعد.","بحث في "+label)}));
+  document.addEventListener("click",e=>{if(!e.target.closest("#inboxMenu")&&!e.target.closest("#bellBtn")&&!e.target.closest("#mailRedBtn")&&!e.target.closest("#mailYellowBtn"))inbox.classList.remove("show")});
+
   async function loadGoals(){try{const client=window.AQXAdmin?.client;if(!client)return;const {data,error}=await client.from("aqx_control_goals").select("*");if(error)throw error;for(const g of data||[]){const financial=g.goal_key==="financial",prefix=financial?"financial":"links",target=Number(g.target_value||0),current=Number(g.current_value||0),configured=target>0;const percent=configured?Math.min(100,current/target*100):0;document.getElementById(prefix+"Done").textContent=configured?Math.round(percent)+"%":"لم يحدد";document.getElementById(prefix+"Current").textContent=financial?current.toLocaleString("en-US")+" USD":current.toLocaleString("en-US");document.getElementById(prefix+"Remaining").textContent=configured?Math.max(0,target-current).toLocaleString("en-US")+(financial?" USD":""):"بانتظار تحديد الهدف";document.getElementById(prefix+"Percent").textContent=configured?percent.toFixed(1)+"%":"—";document.getElementById(prefix+"Fill").style.width=percent+"%";}}catch(e){console.warn("AQX goals unavailable",e)}}
   loadGoals();
 \n  $("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout();}catch{await window.AQXAdmin.clear();}location.replace("aqx-admin-login.html");});
