@@ -18,7 +18,7 @@ footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.metric{font-size:25px}}
 </style>
- <script src="aqx-admin-session.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script><script src="aqx-admin-session.js"></script>
 </head>
 <body>
 <header><div class="brand">AQX<small>CENTRAL ADMINISTRATION</small></div><div class="actions"><button id="refresh">تحديث البيانات</button><button id="logout">تسجيل الخروج الآمن</button></div></header>
@@ -48,16 +48,16 @@ footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
 (() => {
  "use strict";
  const API="https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-command-center";
- const TOKEN_KEY="aqx_admin_session_token", EXP_KEY="aqx_admin_session_expires_at";
+ const AUTH=window.AQXAdmin;
  const $=id=>document.getElementById(id);
  let busy=false, ending=false;
  const IDLE_LIMIT=15*60*1000;
  let lastActivity=Date.now(), idleTimer;
- function clearSession(){localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(EXP_KEY);}
+ async function clearSession(){await AUTH.clear();}
  async function closeForIdle(){
   if(ending)return;ending=true;
-  try{await call("auth.logout");}catch{}
-  clearSession();location.replace("aqx-admin-login.html");
+  try{await AUTH.logout();}catch{await clearSession();}
+  location.replace("aqx-admin-login.html");
  }
  function resetIdleTimer(){
   clearTimeout(idleTimer);
@@ -79,15 +79,16 @@ footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
  setInterval(async()=>{
   if(ending||document.visibilityState!=="visible")return;
   if(Date.now()-lastActivity>=IDLE_LIMIT){closeForIdle();return;}
-  try{await call("overview");}catch(e){if(e.unauthorized)deny();}
+  try{await AUTH.gateway("session.heartbeat");}catch{deny();}
  },15000);
  function deny(){clearSession();location.replace("aqx-admin-login.html");}
  async function call(action,payload={}){
-  const token=localStorage.getItem(TOKEN_KEY)||"";
-  if(!/^[a-f0-9]{64}$/.test(token))throw new Error("جلسة الإدارة غير صالحة.");
-  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
+  if(action==="auth.logout"){await AUTH.logout();return {ok:true};}
+  const {data:{session}}=await AUTH.client.auth.getSession();
+  if(!session?.access_token)throw Object.assign(new Error("جلسة الإدارة غير صالحة."),{unauthorized:true});
+  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
   const body=await res.json().catch(()=>null);
-  if(!res.ok||body?.ok!==true){if(res.status===401)throw Object.assign(new Error("تم رفض جلسة الإدارة."),{unauthorized:true});throw new Error(body?.error||"تعذر الاتصال بمحرك الإدارة.");}
+  if(!res.ok||body?.ok!==true){if(res.status===401)throw Object.assign(new Error("تم رفض جلسة الإدارة."),{unauthorized:true});throw new Error(body?.message||body?.error||"محرك بيانات الإدارة غير متاح حاليًا.");}
   return body.data??body;
  }
  function pretty(v){return JSON.stringify(v,null,2);}
@@ -117,7 +118,7 @@ footer{text-align:center;color:#71849e;padding:24px;font-size:11px}
   }finally{busy=false;$("refresh").disabled=false;}
  }
  $("refresh").addEventListener("click",refresh);
- $("logout").addEventListener("click",async()=>{if(ending)return;ending=true;try{await call("auth.logout");}catch{}clearSession();location.replace("aqx-admin-login.html");});
+ $("logout").addEventListener("click",async()=>{if(ending)return;ending=true;try{await AUTH.logout();}catch{await clearSession();}location.replace("aqx-admin-login.html");});
  addEventListener("pageshow",()=>{if(!busy)refresh();});
  addEventListener("focus",()=>{if(!busy)refresh();});
  refresh();
