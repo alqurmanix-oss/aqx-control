@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
    <h2>تسجيل دخول الإدارة</h2><p class="intro">أدخل البريد الإلكتروني وكلمة المرور الخاصة بحساب الإدارة.</p>
    <form id="loginForm">
     <label for="email">البريد الإلكتروني</label><input class="field" id="email" type="email" autocomplete="username" required placeholder="admin@example.com">
-    <label for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+    <label for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="8 أحرف على الأقل">
     <button class="primary" id="loginBtn" type="submit">دخول آمن</button>
    </form>
    <div class="links"><button class="link" id="setupBtn" type="button">تفعيل كلمة المرور لأول مرة</button><button class="link" id="forgotBtn" type="button">نسيت كلمة المرور؟</button></div>
@@ -35,8 +35,8 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
   <section id="passwordPanel" class="hidden">
    <h2 id="passwordTitle">إنشاء كلمة مرور الإدارة</h2><p class="intro" id="passwordIntro">تم التحقق من بريدك. أنشئ كلمة مرور قوية لإكمال تفعيل الحساب.</p>
    <form id="passwordForm">
-    <label for="newPassword">كلمة المرور الجديدة</label><input class="field" id="newPassword" type="password" autocomplete="new-password" minlength="12" required placeholder="12 حرفًا على الأقل">
-    <label for="confirmPassword">تأكيد كلمة المرور</label><input class="field" id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required placeholder="أعد كتابة كلمة المرور">
+    <label for="newPassword">كلمة المرور الجديدة</label><input class="field" id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8 أحرف على الأقل">
+    <label for="confirmPassword">تأكيد كلمة المرور</label><input class="field" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="أعد كتابة كلمة المرور">
     <button class="primary" id="savePasswordBtn" type="submit">حفظ كلمة المرور والمتابعة</button>
    </form>
    <button class="back" id="backBtn" type="button">العودة إلى الدخول</button>
@@ -99,7 +99,7 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
  $("passwordForm").addEventListener("submit",async e=>{
   e.preventDefault();const btn=$("savePasswordBtn"),p=$("newPassword").value,c=$("confirmPassword").value;busy(btn,true,"جارٍ حفظ كلمة المرور...");
   try{
-   if(p.length<12)throw new Error("استخدم كلمة مرور لا تقل عن 12 حرفًا.");
+   if(p.length<8)throw new Error("كلمة المرور يجب ألا تقل عن 8 أحرف.");
    if(p!==c)throw new Error("كلمتا المرور غير متطابقتين.");
    const {data:{session}}=await auth.client.auth.getSession();if(!session)throw new Error("انتهت جلسة التحقق. أعد فتح رابط البريد.");
    const {error}=await auth.client.auth.updateUser({password:p});if(error)throw error;
