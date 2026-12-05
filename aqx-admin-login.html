@@ -213,7 +213,7 @@ const ENGINE_URL = "https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-co
 const ADMIN_SESSION_KEY = "aqx_admin_session_token";
 const ADMIN_SESSION_EXPIRY_KEY = "aqx_admin_session_expires_at";
 const ADMIN_EMAIL = "alqurmanix@gmail.com";
-const NEXT_PAGE   = "aqx-security-check.html"; // ملف الفحص الأمني
+const NEXT_PAGE   = "aqx-central-dashboard.html"; // الانتقال المباشر للوحة بعد اعتماد تسجيل الدخول
 const BREACH_URL  = "#";                        // ضع الرابط هنا لاحقاً
 /* ================================================= */
 
@@ -271,9 +271,6 @@ function speak(text){
 speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{});
 const WELCOME="Access granted. Welcome, General Mohamed Bassiouny, Commander and Founder of A Q X. All systems are online and secured.";
 
-/* ---------- حماية: قفل بعد محاولات فاشلة ---------- */
-const MAX=5, LOCK_MS=5*60*1000;
-const lockLeft=()=>Math.max(0,(+localStorage.getItem("aqx_lock")||0)-Date.now());
 
 /* ---------- اتصال فعلي بمحرك AQX وقاعدة الجلسات ---------- */
 async function engineCall(action,payload={},token=localStorage.getItem(ADMIN_SESSION_KEY)||""){
@@ -354,7 +351,6 @@ window.AQXAdminSession={
 /* ---------- تسجيل الدخول وإنشاء جلسة فعلية ---------- */
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  if(lockLeft()){showModal({type:"err",tag:"LOCKED",title:"الحساب مقفل مؤقتاً",html:`<p class="small">حاول بعد ${Math.ceil(lockLeft()/60000)} دقيقة.</p>`,btn:"حسناً"});return}
   const email=$("email").value.trim().toLowerCase(), pass=$("password").value;
   const btn=$("submitBtn");btn.disabled=true;
   $("laser").classList.add("show");closeD();
@@ -392,8 +388,6 @@ $("loginForm").addEventListener("submit",async e=>{
     ].includes(code);
     let n=+(localStorage.getItem("aqx_fail")||0);
     if(credentialFailure){
-      n+=1;localStorage.setItem("aqx_fail",String(n));
-      if(n>=MAX){localStorage.setItem("aqx_lock",String(Date.now()+LOCK_MS));localStorage.removeItem("aqx_fail");}
     }
 
     const messages={
@@ -454,20 +448,7 @@ function breach(){
       u.onend=()=>speechSynthesis.speak(new SpeechSynthesisUtterance("Intruder detected."));}catch(e){}
   setTimeout(()=>{location.replace(BREACH_URL)},7000);
 }
-// منع الاختصارات
-addEventListener("keydown",e=>{
-  const k=e.key.toLowerCase();
-  if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&["i","j","c","k"].includes(k))||(e.ctrlKey&&["u","s","p"].includes(k))||(e.metaKey&&e.altKey&&["i","j","u"].includes(k))){
-    e.preventDefault();breach();}
-},true);
-["copy","cut","dragstart","selectstart"].forEach(ev=>addEventListener(ev,e=>{if(!/INPUT/.test(e.target.tagName))e.preventDefault()}));
-// كشف أدوات المطور
-setInterval(()=>{
-  if(innerWidth>700&&(outerWidth-innerWidth>170||outerHeight-innerHeight>200))breach();
-  const t=performance.now();debugger;if(performance.now()-t>120)breach();
-},1000);
-// منع العرض داخل iframe
-if(top!==self){try{top.location=self.location}catch(e){breach()}}
+// لا توجد قيود واجهة زائفة أو كشف أدوات مطور؛ الاعتماد يتم بكلمة المرور ورمز Firebase وجلسة المحرك.
 </script>
 </body>
 </html>
