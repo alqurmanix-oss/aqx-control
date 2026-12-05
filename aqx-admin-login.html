@@ -65,10 +65,11 @@ button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:13
   try{
    const gate=await preflight(address);
    if(gate.state!=="active"){message("الحساب لم يُفعّل بعد. استخدم تفعيل كلمة المرور لأول مرة لإثبات ملكية البريد.", "error");return;}
-   const {data,error}=await auth.client.auth.signInWithPassword({email:address,password:pass});
-   if(error||!data.session)throw new Error("بيانات الدخول غير صحيحة أو الحساب غير مفعّل.");
+   const result=await auth.gateway("login",{email:address,password:pass},false);
+   const {error:setError}=await auth.client.auth.setSession(result.session);
+   if(setError)throw setError;
    await startAndGo();
-  }catch(err){await auth.gateway("login.failed",{email:address},false).catch(()=>{});message(err.message||"تعذر تسجيل الدخول. حاول مرة أخرى.","error");}
+  }catch(err){message(err.message==="INVALID_CREDENTIALS"?"بيانات الدخول غير صحيحة أو الحساب غير مفعّل.":err.message||"تعذر تسجيل الدخول. حاول مرة أخرى.","error");}
   finally{busy(btn,false);}
  });
  $("setupBtn").addEventListener("click",async()=>{
