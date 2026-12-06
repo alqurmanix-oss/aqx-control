@@ -142,6 +142,14 @@
   function number(value) {
     return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Number(value) || 0);
   }
+  function percent(value) {
+    return new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0);
+  }
+  function countryName(code) {
+    if (!code) return "";
+    try { return new Intl.DisplayNames(["ar"], { type: "region" }).of(code) || code; }
+    catch { return code; }
+  }
   function renderTable(id, rows, columns) {
     const body = $(id);
     body.replaceChildren();
@@ -164,8 +172,8 @@
       "stat-clicks": number(t.clicks),
       "stat-visitors": number(t.unique_visitors),
       "stat-sessions": number(t.unique_sessions),
-      "stat-ctr": number(t.ctr_percent) + "%",
-      "stat-viewability": number(t.viewability_percent) + "%",
+      "stat-ctr": percent(t.ctr_percent) + "%",
+      "stat-viewability": percent(t.viewability_percent) + "%",
       "stat-billable-impressions": number(t.billable_impressions),
       "stat-billable-clicks": number(t.billable_clicks),
       "stat-spend": Number(t.billable_spend_usd || 0).toFixed(2) + " USD",
@@ -181,7 +189,7 @@
       { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) }
     ]);
     renderTable("stats-countries", report?.by_country, [
-      { key: "country_code" }, { value: r => number(r.impressions) },
+      { value: r => countryName(r.country_code) }, { value: r => number(r.impressions) },
       { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) },
       { value: r => number(r.unique_visitors) }
     ]);
@@ -194,6 +202,13 @@
       { key: "city_name" }, { key: "region_name" },
       { value: r => number(r.impressions) }, { value: r => number(r.clicks) },
       { value: r => number(r.unique_visitors) }
+    ]);
+    renderTable("stats-postal", report?.by_postal_code, [
+      { key: "postal_code" }, { key: "city_name" },
+      { value: r => number(r.impressions) }, { value: r => number(r.clicks) }
+    ]);
+    renderTable("stats-timezones", report?.by_timezone, [
+      { key: "timezone" }, { value: r => number(r.impressions) }, { value: r => number(r.clicks) }
     ]);
     renderTable("stats-devices", report?.by_device, [
       { key: "device_type" }, { value: r => number(r.impressions) },
