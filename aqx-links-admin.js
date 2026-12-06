@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const API="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-admin-console";
-const KEY="sb_publishable_DnPEfYfdRA44MK3vGjmM4A_0kVu2ouw";
+const KEY="sb_publishable_DnPEYfYfdRA44MK3vGjmM4A_0kVu2ouw";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const n=v=>Number(v||0).toLocaleString("en-US"),date=v=>v?new Date(v).toLocaleString("ar-EG"):"—";
 const views={overview:["نظرة عامة","ملخص المواقع والروابط والزحف والتحليلات."],websites:["إدارة المواقع والمنصات","المواقع المسجلة وحالة الربط ومؤشرات كل موقع."],catalog:["دليل الروابط والمحتوى","بيانات كل رابط وخصائص الصفحة والاستخراج والفهرسة والزيارات."],crawler:["مركز الزحف","قائمة المهام وحالات التنفيذ وإعادة المحاولة."],sitemaps:["مصادر Sitemap","مصادر الخرائط وحالتها وآخر تحديث."],analytics:["تحليلات الزيارات","الزيارات والزوار والتصنيف والدول والأجهزة لكل رابط وموقع."],taxonomy:["الأقسام والتصنيفات","هيكل التصنيف وربطه بأداء المحتوى."],search:["البحث والفهرسة الداخلية","اختبار البحث ومراجعة قابلية الصفحات للفهرسة."]};
