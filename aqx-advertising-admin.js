@@ -2,7 +2,7 @@
   "use strict";
   const API = "https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-advertiser-admin";
   const $ = id => document.getElementById(id);
-  const state = { campaigns: [], creatives: [], busy: false };
+  const state = { campaigns: [], creatives: [], stats: null, busy: false };
 
   async function request(action, payload = {}) {
     const { data, error } = await window.AQXAdmin.client.auth.getSession();
@@ -139,6 +139,100 @@
     else state.creatives.forEach(c => $("creative-queue").append(creativeCard(c)));
     $("last-updated").textContent = "آخر تحديث: " + new Date().toLocaleString("ar-EG");
   }
+  function number(value) {
+    return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Number(value) || 0);
+  }
+  function renderTable(id, rows, columns) {
+    const body = $(id);
+    body.replaceChildren();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const tr = node("tr");
+      for (const column of columns) {
+        const value = typeof column.value === "function" ? column.value(row) : row[column.key];
+        tr.append(node("td", "", value == null ? "" : value));
+      }
+      body.append(tr);
+    }
+  }
+  function renderStats(report) {
+    state.stats = report || {};
+    const t = report?.totals || {};
+    const values = {
+      "stat-requests": number(t.ad_requests),
+      "stat-impressions": number(t.impressions),
+      "stat-qualified": number(t.qualified_impressions),
+      "stat-clicks": number(t.clicks),
+      "stat-visitors": number(t.unique_visitors),
+      "stat-sessions": number(t.unique_sessions),
+      "stat-ctr": number(t.ctr_percent) + "%",
+      "stat-viewability": number(t.viewability_percent) + "%",
+      "stat-billable-impressions": number(t.billable_impressions),
+      "stat-billable-clicks": number(t.billable_clicks),
+      "stat-spend": Number(t.billable_spend_usd || 0).toFixed(2) + " USD",
+      "stat-excluded": number(t.excluded_events)
+    };
+    for (const [id, value] of Object.entries(values)) $(id).textContent = value;
+    const period = report?.period || {};
+    $("stats-period").textContent = period.from && period.to
+      ? "من " + date(period.from) + " إلى " + date(period.to)
+      : "آخر 30 يومًا";
+    renderTable("stats-days", report?.by_day, [
+      { key: "day_label" }, { value: r => number(r.impressions) },
+      { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) }
+    ]);
+    renderTable("stats-countries", report?.by_country, [
+      { key: "country_code" }, { value: r => number(r.impressions) },
+      { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) },
+      { value: r => number(r.unique_visitors) }
+    ]);
+    renderTable("stats-regions", report?.by_region, [
+      { key: "country_code" }, { value: r => r.region_name || r.region_code || "" },
+      { value: r => number(r.impressions) }, { value: r => number(r.clicks) },
+      { value: r => number(r.unique_visitors) }
+    ]);
+    renderTable("stats-cities", report?.by_city, [
+      { key: "city_name" }, { key: "region_name" },
+      { value: r => number(r.impressions) }, { value: r => number(r.clicks) },
+      { value: r => number(r.unique_visitors) }
+    ]);
+    renderTable("stats-devices", report?.by_device, [
+      { key: "device_type" }, { value: r => number(r.impressions) },
+      { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) }
+    ]);
+    renderTable("stats-browsers", report?.by_browser, [
+      { key: "browser" }, { value: r => number(r.impressions) }, { value: r => number(r.clicks) }
+    ]);
+    renderTable("stats-os", report?.by_os, [
+      { key: "operating_system" }, { value: r => number(r.impressions) }, { value: r => number(r.clicks) }
+    ]);
+    renderTable("stats-sources", report?.by_source, [
+      { key: "ad_source" }, { value: r => number(r.impressions) },
+      { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) }
+    ]);
+    renderTable("stats-sites", report?.by_site, [
+      { key: "site_host" }, { value: r => number(r.impressions) },
+      { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) },
+      { value: r => number(r.unique_visitors) }
+    ]);
+    renderTable("stats-campaigns", report?.by_campaign, [
+      { value: r => r.campaign_id || "" }, { value: r => r.ad_id || "" },
+      { key: "ad_source" }, { value: r => number(r.impressions) },
+      { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) }
+    ]);
+  }
+  async function loadStats() {
+    $("stats-error").hidden = true;
+    $("stats-refresh").disabled = true;
+    try {
+      const report = await request("placement.stats", { placement_key: "AQX_COMMENTS_300X250", days: 30 });
+      renderStats(report);
+    } catch (e) {
+      $("stats-error").textContent = e.message;
+      $("stats-error").hidden = false;
+    } finally {
+      $("stats-refresh").disabled = false;
+    }
+  }
   async function load() {
     if (state.busy) return;
     state.busy = true; $("refresh").disabled = true; $("refresh").textContent = "جارٍ التحديث…";
@@ -148,6 +242,7 @@
       state.campaigns = Array.isArray(data?.campaigns) ? data.campaigns : [];
       state.creatives = Array.isArray(data?.creatives) ? data.creatives : [];
       render();
+      await loadStats();
     } catch (e) {
       $("load-error").textContent = e.message;
       $("load-error").hidden = false;
@@ -180,6 +275,7 @@
     } catch (e) { alert(e.message); }
   }
   $("refresh").addEventListener("click", load);
+  $("stats-refresh").addEventListener("click", loadStats);
   window.AQXAdvertisingAdminReady = (async () => {
     const ready = await window.AQX_PAGE_SESSION_READY;
     if (ready) await load();
