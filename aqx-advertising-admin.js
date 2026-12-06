@@ -1,0 +1,187 @@
+(() => {
+  "use strict";
+  const API = "https://rtrqvxurtcefxxbuqjgf.supabase.co/functions/v1/aqx-advertiser-admin";
+  const $ = id => document.getElementById(id);
+  const state = { campaigns: [], creatives: [], busy: false };
+
+  async function request(action, payload = {}) {
+    const { data, error } = await window.AQXAdmin.client.auth.getSession();
+    const token = data?.session?.access_token;
+    if (error || !token) throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
+    const response = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ action, ...payload }),
+      cache: "no-store",
+      credentials: "omit"
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success !== true) {
+      const messages = {
+        ADMIN_AUTH_REQUIRED: "يلزم تسجيل الدخول إلى لوحة الإدارة.",
+        ADMIN_SESSION_INVALID: "جلسة الإدارة غير صالحة أو منتهية.",
+        ADMIN_PERMISSION_DENIED: "حسابك لا يملك صلاحية إدارة الإعلانات.",
+        CAMPAIGN_NOT_PENDING_REVIEW: "الحملة لم تعد في قائمة المراجعة.",
+        CAMPAIGN_APPROVAL_REQUIREMENTS_NOT_MET: "لا يمكن اعتماد الحملة: توجد متطلبات غير مكتملة.",
+        REVIEW_REASON_REQUIRED: "اكتب سبب الرفض أو التقييد."
+      };
+      throw new Error(messages[result.error] || result.error || "تعذر تنفيذ الطلب.");
+    }
+    return result.result;
+  }
+
+  function node(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined && text !== null) el.textContent = String(text);
+    return el;
+  }
+  function field(parent, label, value) {
+    const wrap = node("div", "detail");
+    wrap.append(node("small", "", label), node("b", "", value || "—"));
+    parent.append(wrap);
+  }
+  function money(v) {
+    return v == null ? "—" : new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(v)) + " USD";
+  }
+  function date(v) {
+    if (!v) return "—";
+    const d = new Date(v);
+    return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString("ar-EG");
+  }
+  function makeAction(label, cls, onClick) {
+    const b = node("button", "review-btn " + cls, label);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function summaryList(values) {
+    return Array.isArray(values) && values.length ? values.join("، ") : "غير محدد";
+  }
+  function campaignCard(c) {
+    const card = node("article", "review-card");
+    const top = node("div", "card-top");
+    top.append(node("span", "status-chip", "بانتظار مراجعة الحملة"), node("span", "code", c.advertiser?.advertiser_code || "—"));
+    card.append(top, node("h2", "", c.campaign_name));
+    card.append(node("p", "muted", (c.advertiser?.display_name || "معلن") + " · " + (c.advertiser?.contact_email || "لا يوجد بريد")));
+    const grid = node("div", "detail-grid");
+    field(grid, "هدف الحملة", c.objective);
+    field(grid, "نموذج الشراء", c.buying_model?.toUpperCase());
+    field(grid, "الميزانية الإجمالية", money(c.total_budget));
+    field(grid, "الميزانية اليومية", money(c.daily_budget));
+    field(grid, "المزايدة", money(c.bid_amount));
+    field(grid, "حالة حساب المعلن", (c.advertiser?.status || "—") + " / " + (c.advertiser?.verification_status || "—"));
+    field(grid, "الفوترة", c.billing?.status || "غير مسجلة");
+    field(grid, "فترة الحملة", date(c.starts_at) + " — " + date(c.ends_at));
+    field(grid, "الدول", summaryList(c.targeting?.countries));
+    field(grid, "الأجهزة", summaryList(c.targeting?.devices));
+    field(grid, "المنصات", summaryList(c.targeting?.platforms));
+    field(grid, "المساحات", summaryList(c.targeting?.placement_keys));
+    card.append(grid);
+    if (c.landing_url) {
+      const link = node("a", "external-link", "فتح رابط الوجهة");
+      try { const u = new URL(c.landing_url); if (u.protocol === "https:") { link.href = u.href; link.target = "_blank"; link.rel = "noopener noreferrer"; card.append(link); } } catch {}
+    }
+    const actions = node("div", "card-actions");
+    actions.append(
+      makeAction("اعتماد الحملة", "approve", () => reviewCampaign(c.id, "approved")),
+      makeAction("رفض الحملة", "reject", () => reviewCampaign(c.id, "rejected"))
+    );
+    card.append(actions);
+    return card;
+  }
+  function creativeCard(c) {
+    const card = node("article", "review-card");
+    const top = node("div", "card-top");
+    top.append(node("span", "status-chip amber", "مادة إعلانية بانتظار المراجعة"), node("span", "code", c.advertiser?.advertiser_code || "—"));
+    card.append(top, node("h2", "", c.creative_name));
+    card.append(node("p", "muted", (c.advertiser?.display_name || "معلن") + " · " + (c.campaign?.campaign_name || "حملة غير معروفة")));
+    if (c.asset_url) {
+      try {
+        const u = new URL(c.asset_url);
+        if (u.protocol === "https:") {
+          if (["image"].includes(c.creative_type)) {
+            const img = node("img", "creative-preview");
+            img.src = u.href; img.alt = c.creative_name || "معاينة المادة الإعلانية"; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+            card.append(img);
+          }
+          const link = node("a", "external-link", "فتح ملف المادة الإعلانية");
+          link.href = u.href; link.target = "_blank"; link.rel = "noopener noreferrer"; card.append(link);
+        }
+      } catch {}
+    }
+    const grid = node("div", "detail-grid");
+    field(grid, "النوع", c.creative_type);
+    field(grid, "الأبعاد", c.width_px && c.height_px ? c.width_px + " × " + c.height_px : "—");
+    field(grid, "مدة الفيديو", c.duration_seconds ? c.duration_seconds + " ثانية" : "—");
+    field(grid, "زر الإجراء", c.call_to_action || "—");
+    field(grid, "العنوان", c.headline || "—");
+    field(grid, "النص", c.body_text || "—");
+    field(grid, "رابط النقر", c.click_url || "—");
+    card.append(grid);
+    const actions = node("div", "card-actions");
+    actions.append(
+      makeAction("اعتماد المادة", "approve", () => reviewCreative(c.id, "approved")),
+      makeAction("رفض المادة", "reject", () => reviewCreative(c.id, "rejected")),
+      makeAction("تقييد المادة", "restrict", () => reviewCreative(c.id, "restricted"))
+    );
+    card.append(actions);
+    return card;
+  }
+  function render() {
+    $("campaign-count").textContent = state.campaigns.length;
+    $("creative-count").textContent = state.creatives.length;
+    $("campaign-queue").replaceChildren();
+    $("creative-queue").replaceChildren();
+    if (!state.campaigns.length) $("campaign-queue").append(node("div", "empty", "لا توجد حملات تنتظر المراجعة حاليًا."));
+    else state.campaigns.forEach(c => $("campaign-queue").append(campaignCard(c)));
+    if (!state.creatives.length) $("creative-queue").append(node("div", "empty", "لا توجد مواد إعلانية تنتظر المراجعة حاليًا."));
+    else state.creatives.forEach(c => $("creative-queue").append(creativeCard(c)));
+    $("last-updated").textContent = "آخر تحديث: " + new Date().toLocaleString("ar-EG");
+  }
+  async function load() {
+    if (state.busy) return;
+    state.busy = true; $("refresh").disabled = true; $("refresh").textContent = "جارٍ التحديث…";
+    $("load-error").hidden = true;
+    try {
+      const data = await request("review.queue");
+      state.campaigns = Array.isArray(data?.campaigns) ? data.campaigns : [];
+      state.creatives = Array.isArray(data?.creatives) ? data.creatives : [];
+      render();
+    } catch (e) {
+      $("load-error").textContent = e.message;
+      $("load-error").hidden = false;
+    } finally {
+      state.busy = false; $("refresh").disabled = false; $("refresh").textContent = "تحديث القائمة";
+    }
+  }
+  async function reviewCampaign(id, decision) {
+    let reason = null;
+    if (decision === "rejected") {
+      reason = prompt("اكتب سبب رفض الحملة (مطلوب):");
+      if (!reason || reason.trim().length < 3) return;
+    } else if (!confirm("تأكيد اعتماد الحملة؟ ستنتقل إلى حالة معتمدة ولن تُفعّل تلقائيًا من هذه الخطوة.")) return;
+    try {
+      await request("campaign.review", { campaign_id: id, decision, reason });
+      alert(decision === "approved" ? "تم اعتماد الحملة." : "تم رفض الحملة.");
+      await load();
+    } catch (e) { alert(e.message); }
+  }
+  async function reviewCreative(id, decision) {
+    let reason = null;
+    if (decision !== "approved") {
+      reason = prompt(decision === "restricted" ? "اكتب سبب تقييد المادة (مطلوب):" : "اكتب سبب رفض المادة (مطلوب):");
+      if (!reason || reason.trim().length < 3) return;
+    } else if (!confirm("تأكيد اعتماد المادة الإعلانية؟")) return;
+    try {
+      await request("creative.review", { creative_id: id, decision, reason });
+      alert(decision === "approved" ? "تم اعتماد المادة الإعلانية." : decision === "rejected" ? "تم رفض المادة الإعلانية." : "تم تقييد المادة الإعلانية.");
+      await load();
+    } catch (e) { alert(e.message); }
+  }
+  $("refresh").addEventListener("click", load);
+  window.AQXAdvertisingAdminReady = (async () => {
+    const ready = await window.AQX_PAGE_SESSION_READY;
+    if (ready) await load();
+  })();
+})();
