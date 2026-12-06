@@ -33,6 +33,23 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
   .external-link{display:inline-block;color:#6655a8;font-size:11px;margin-top:6px;text-decoration:underline}
   .creative-preview{display:block;max-width:100%;max-height:180px;object-fit:contain;border:1px solid #e8ebf2;border-radius:10px;margin:10px auto;background:#f8f9fc}
   @media(max-width:900px){.queue-grid{grid-template-columns:1fr}}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+  .stats-card{border:1px solid #e8ebf2;border-radius:13px;background:#fbfcff;padding:13px;min-width:0}
+  .stats-card small{display:block;color:#8792a3;font-size:10px;margin-bottom:7px}
+  .stats-card strong{display:block;color:#33415a;font-size:22px;font-weight:900;overflow-wrap:anywhere}
+  .report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 24px}
+  .report-panel{border:1px solid #e8ebf2;border-radius:13px;background:#fff;padding:14px;min-width:0}
+  .report-panel h3{font-size:13px;margin:0 0 10px}
+  .table-scroll{width:100%;overflow:auto}
+  .report-table{width:100%;border-collapse:collapse;font-size:10px;white-space:nowrap}
+  .report-table th,.report-table td{padding:9px 8px;border-bottom:1px solid #edf0f5;text-align:right}
+  .report-table th{color:#77849a;font-weight:800;background:#fafbfe}
+  .report-table td{color:#3e4b62}
+  .report-table tbody tr:last-child td{border-bottom:0}
+  @media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-grid{grid-template-columns:1fr}}
+  @media(max-width:520px){.stats-card strong{font-size:19px}.report-panel{padding:10px}}
+
 @media(max-width:520px){h1{font-size:25px}.actions a,.actions button{padding:9px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
@@ -44,12 +61,43 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
 <main><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة الإعلانات</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="مراجعة الإعلانات">
     <div class="queue-head"><div><h2>قائمة مراجعة الإعلانات</h2><small id="last-updated">بانتظار تحميل البيانات</small></div><button class="refresh" id="refresh" type="button">تحديث القائمة</button></div>
     <p id="load-error" class="error" hidden role="alert"></p>
+    <div class="queue-head" style="margin-top:18px">
+      <div><h2>إحصائيات مساحة تعليقات AQX 300×250</h2><small id="stats-period">آخر 30 يومًا</small></div>
+      <button class="refresh" id="stats-refresh" type="button">تحديث الإحصائيات</button>
+    </div>
+    <p id="stats-error" class="error" hidden role="alert"></p>
+    <div class="stats-grid">
+      <article class="stats-card"><small>طلبات العرض</small><strong id="stat-requests">0</strong></article>
+      <article class="stats-card"><small>مرات الظهور</small><strong id="stat-impressions">0</strong></article>
+      <article class="stats-card"><small>الظهور المؤهل</small><strong id="stat-qualified">0</strong></article>
+      <article class="stats-card"><small>النقرات</small><strong id="stat-clicks">0</strong></article>
+      <article class="stats-card"><small>الزوار الفريدون</small><strong id="stat-visitors">0</strong></article>
+      <article class="stats-card"><small>الجلسات</small><strong id="stat-sessions">0</strong></article>
+      <article class="stats-card"><small>معدل النقر CTR</small><strong id="stat-ctr">0%</strong></article>
+      <article class="stats-card"><small>نسبة الظهور المؤهل</small><strong id="stat-viewability">0%</strong></article>
+      <article class="stats-card"><small>مرات فوترة المعلنين</small><strong id="stat-billable-impressions">0</strong></article>
+      <article class="stats-card"><small>نقرات فوترة المعلنين</small><strong id="stat-billable-clicks">0</strong></article>
+      <article class="stats-card"><small>قيمة الفوترة بالدولار</small><strong id="stat-spend">0.00 USD</strong></article>
+      <article class="stats-card"><small>أحداث مستبعدة من الفوترة</small><strong id="stat-excluded">0</strong></article>
+    </div>
+    <div class="report-grid">
+      <section class="report-panel"><h3>الأداء اليومي</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>اليوم</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th></tr></thead><tbody id="stats-days"></tbody></table></div></section>
+      <section class="report-panel"><h3>الدول</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>الدولة</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th><th>الزوار</th></tr></thead><tbody id="stats-countries"></tbody></table></div></section>
+      <section class="report-panel"><h3>المحافظات والمناطق</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>الدولة</th><th>المنطقة</th><th>الظهور</th><th>النقرات</th><th>الزوار</th></tr></thead><tbody id="stats-regions"></tbody></table></div></section>
+      <section class="report-panel"><h3>المدن</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>المدينة</th><th>المنطقة</th><th>الظهور</th><th>النقرات</th><th>الزوار</th></tr></thead><tbody id="stats-cities"></tbody></table></div></section>
+      <section class="report-panel"><h3>الأجهزة</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>الجهاز</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th></tr></thead><tbody id="stats-devices"></tbody></table></div></section>
+      <section class="report-panel"><h3>المتصفحات</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>المتصفح</th><th>الظهور</th><th>النقرات</th></tr></thead><tbody id="stats-browsers"></tbody></table></div></section>
+      <section class="report-panel"><h3>أنظمة التشغيل</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>النظام</th><th>الظهور</th><th>النقرات</th></tr></thead><tbody id="stats-os"></tbody></table></div></section>
+      <section class="report-panel"><h3>مصادر الإعلانات</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>المصدر</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th></tr></thead><tbody id="stats-sources"></tbody></table></div></section>
+      <section class="report-panel"><h3>المواقع الناشرة</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>الموقع</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th><th>الزوار</th></tr></thead><tbody id="stats-sites"></tbody></table></div></section>
+      <section class="report-panel"><h3>الحملات والإعلانات</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>الحملة</th><th>الإعلان</th><th>المصدر</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th></tr></thead><tbody id="stats-campaigns"></tbody></table></div></section>
+    </div>
     <div class="queue-head"><h2>الحملات قيد المراجعة <span class="muted" id="campaign-count">0</span></h2></div>
     <div class="queue-grid" id="campaign-queue"><div class="empty">جارٍ تحميل الحملات…</div></div>
     <div class="queue-head" style="margin-top:28px"><h2>المواد الإعلانية المنتظرة <span class="muted" id="creative-count">0</span></h2></div>
     <div class="queue-grid" id="creative-queue"><div class="empty">جارٍ تحميل المواد…</div></div>
   </section>
-  <script src="aqx-advertising-admin.js?v=20261206-1"></script></main>
+  <script src="aqx-advertising-admin.js?v=20261206-2"></script></main>
 <script>
 document.getElementById("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
 </script>
