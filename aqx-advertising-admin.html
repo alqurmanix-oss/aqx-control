@@ -11,7 +11,28 @@ header{height:72px;display:flex;align-items:center;justify-content:space-between
 .brand{font-weight:950;letter-spacing:2px;font-size:22px;color:#6655a8}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#98a2b4}
 .actions{display:flex;gap:9px}.actions a,.actions button{border:1px solid #e2e6ef;background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font-weight:750;text-decoration:none;cursor:pointer}
 main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}h1{font-size:30px;margin:7px 0 4px}.sub{margin:0;color:var(--muted);font-size:13px}
-.blank{margin-top:26px;min-height:calc(100vh - 190px);background:#fff;border:1px solid #edf0f5;border-radius:18px;box-shadow:0 8px 28px #27365308}
+.blank{margin-top:26px;background:#fff;border:1px solid #edf0f5;border-radius:18px;box-shadow:0 8px 28px #27365308;padding:22px}
+  .queue-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .queue-head h2{font-size:17px;margin:0}.queue-head small,.muted{color:#78859a;font-size:12px}
+  .refresh{border:1px solid #ded8f0;background:#f7f5fc;color:#6655a8;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+  .queue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .review-card{border:1px solid #e8ebf2;border-radius:15px;padding:16px;background:linear-gradient(150deg,#fff,#fbfcff);min-width:0}
+  .card-top,.card-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .status-chip{border-radius:20px;background:#fff7e8;color:#9b7029;border:1px solid #f0dfbd;padding:5px 9px;font-size:10px;font-weight:800}
+  .status-chip.amber{background:#f7f1ff;color:#725bb0;border-color:#e4dcf4}.code{font:700 10px ui-monospace,monospace;color:#718096}
+  .review-card h2{font-size:16px;margin:13px 0 3px;overflow-wrap:anywhere}.review-card p{font-size:11px;line-height:1.8;margin:0 0 12px}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+  .detail{border:1px solid #edf0f5;border-radius:9px;padding:9px;min-width:0}
+  .detail small{display:block;color:#8a95a6;font-size:9px;margin-bottom:4px}
+  .detail b{display:block;color:#39465d;font-size:11px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+  .review-btn{border:1px solid #e2e6ef;background:#fff;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer}
+  .review-btn.approve{background:#eef8f3;border-color:#cfe8da;color:#24734e}.review-btn.reject{background:#fff2f1;border-color:#f1d5d2;color:#b64b43}.review-btn.restrict{background:#f6f1ff;border-color:#e0d6f3;color:#7256a8}
+  .card-actions{justify-content:flex-start;margin-top:14px;padding-top:12px;border-top:1px solid #edf0f5}
+  .empty{padding:28px;text-align:center;color:#8792a3;background:#fbfcfe;border:1px dashed #e2e6ee;border-radius:12px;font-size:12px}
+  .error{padding:12px;margin:12px 0;background:#fff3f1;color:#b64b43;border:1px solid #f1d5d2;border-radius:10px;font-size:12px}
+  .external-link{display:inline-block;color:#6655a8;font-size:11px;margin-top:6px;text-decoration:underline}
+  .creative-preview{display:block;max-width:100%;max-height:180px;object-fit:contain;border:1px solid #e8ebf2;border-radius:10px;margin:10px auto;background:#f8f9fc}
+  @media(max-width:900px){.queue-grid{grid-template-columns:1fr}}
 @media(max-width:520px){h1{font-size:25px}.actions a,.actions button{padding:9px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
@@ -20,7 +41,15 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
 </head>
 <body>
 <header><div class="brand">AQX<small>ADMINISTRATION</small></div><div class="actions"><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout">خروج</button></div></header>
-<main><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة الإعلانات</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="إدارة الإعلانات"></section></main>
+<main><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة الإعلانات</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="مراجعة الإعلانات">
+    <div class="queue-head"><div><h2>قائمة مراجعة الإعلانات</h2><small id="last-updated">بانتظار تحميل البيانات</small></div><button class="refresh" id="refresh" type="button">تحديث القائمة</button></div>
+    <p id="load-error" class="error" hidden role="alert"></p>
+    <div class="queue-head"><h2>الحملات قيد المراجعة <span class="muted" id="campaign-count">0</span></h2></div>
+    <div class="queue-grid" id="campaign-queue"><div class="empty">جارٍ تحميل الحملات…</div></div>
+    <div class="queue-head" style="margin-top:28px"><h2>المواد الإعلانية المنتظرة <span class="muted" id="creative-count">0</span></h2></div>
+    <div class="queue-grid" id="creative-queue"><div class="empty">جارٍ تحميل المواد…</div></div>
+  </section>
+  <script src="aqx-advertising-admin.js?v=20261206-1"></script></main>
 <script>
 document.getElementById("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
 </script>
