@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const API="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-admin-console";
-const KEY="sb_publishable_DnPEYfYfdRA44MK3vGjmM4A_0kVu2ouw";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE";
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const n=v=>Number(v||0).toLocaleString("en-US"),date=v=>v?new Date(v).toLocaleString("ar-EG"):"—";
 const views={overview:["نظرة عامة","ملخص المواقع والروابط والزحف والتحليلات."],websites:["إدارة المواقع والمنصات","المواقع المسجلة وحالة الربط ومؤشرات كل موقع."],catalog:["دليل الروابط والمحتوى","بيانات كل رابط وخصائص الصفحة والاستخراج والفهرسة والزيارات."],crawler:["مركز الزحف","قائمة المهام وحالات التنفيذ وإعادة المحاولة."],sitemaps:["مصادر Sitemap","مصادر الخرائط وحالتها وآخر تحديث."],analytics:["تحليلات الزيارات","الزيارات والزوار والتصنيف والدول والأجهزة لكل رابط وموقع."],taxonomy:["الأقسام والتصنيفات","هيكل التصنيف وربطه بأداء المحتوى."],search:["البحث والفهرسة الداخلية","اختبار البحث ومراجعة قابلية الصفحات للفهرسة."]};
