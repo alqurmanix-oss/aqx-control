@@ -230,7 +230,7 @@
       { value: r => number(r.unique_visitors) }
     ]);
     renderTable("stats-campaigns", report?.by_campaign, [
-      { value: r => r.campaign_id || "" }, { value: r => r.ad_id || "" },
+      { value: r => r.campaign_name || r.campaign_id || "" }, { value: r => r.ad_id || "" },
       { key: "ad_source" }, { value: r => number(r.impressions) },
       { value: r => number(r.qualified_impressions) }, { value: r => number(r.clicks) }
     ]);
