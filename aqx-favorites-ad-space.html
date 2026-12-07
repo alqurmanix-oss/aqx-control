@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>AQX | مساحة إعلان المفضلة 300×250</title>
+<style>
+:root{color-scheme:light;--ink:#26334a;--muted:#78859a;--line:#e7ebf2;--purple:#7561bb;--gold:#c6a45a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f7f8fc;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:950;letter-spacing:2px;font-size:22px;color:#6655a8}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#98a2b4}
+.actions{display:flex;gap:9px}.actions a,.actions button{border:1px solid #e2e6ef;background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font-weight:750;text-decoration:none;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}h1{font-size:29px;margin:7px 0 4px}.sub{margin:0;color:var(--muted);font-size:13px}
+.panel{margin-top:24px;background:#fff;border:1px solid #edf0f5;border-radius:18px;padding:24px;box-shadow:0 8px 28px #27365308}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.chip{padding:8px 12px;border-radius:10px;background:#f5f3fc;color:#6655a8;font-size:12px;font-weight:800}
+label{display:block;font-size:14px;font-weight:850;margin:18px 0 8px}textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #dfe4ee;border-radius:13px;padding:14px;direction:ltr;text-align:left;font:13px/1.6 ui-monospace,monospace;color:#26334a;background:#fbfcff;outline:none}textarea:focus{border-color:#8879bd;box-shadow:0 0 0 3px #8879bd1c}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button.primary{border:0;border-radius:12px;padding:12px 20px;background:linear-gradient(110deg,#7561bb,#9a8bd0);color:white;font-weight:850;cursor:pointer}button.secondary{border:1px solid #e2e6ef;border-radius:12px;padding:12px 18px;background:white;color:#47536a;font-weight:800;cursor:pointer}
+.notice{margin-top:18px;padding:14px 16px;border-radius:12px;background:#fff8e9;border:1px solid #f1dfb8;color:#795b20;font-size:13px;line-height:1.8}
+.preview-wrap{margin-top:22px}.preview{width:300px;height:250px;max-width:100%;border:1px dashed #c9c2e4;border-radius:12px;background:repeating-linear-gradient(135deg,#faf9fe,#faf9fe 10px,#f4f1fb 10px,#f4f1fb 20px);display:grid;place-items:center;color:#8175a7;font-size:13px;font-weight:800}
+.status{margin-top:12px;color:var(--muted);font-size:12px}
+@media(max-width:520px){h1{font-size:24px}.panel{padding:17px}.actions a,.actions button{padding:9px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="aqx-admin-session.js"></script>
+<script src="aqx-admin-page-guard.js"></script>
+</head>
+<body>
+<header><div class="brand">AQX<small>ADMINISTRATION</small></div><div class="actions"><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout" type="button">خروج</button></div></header>
+<main>
+<span class="eyebrow">AQX CONTROL CENTER / FAVORITES</span>
+<h1>مساحة إعلان المفضلة</h1>
+<p class="sub">إدارة كود الإعلان داخل الأيقونة العائمة — مقاس ثابت 300 × 250 بكسل</p>
+<section class="panel">
+<div class="meta"><span class="chip">الموضع: بعد المحفوظتين الثانية</span><span class="chip">Placement: aqx_favorites_floating_icon_primary_300x250</span><span class="chip">الحالة الحالية: مساحة فارغة</span></div>
+<label for="adCode">كود الإعلان</label>
+<textarea id="adCode" spellcheck="false" placeholder="الصق كود HTML / embed الخاص بالإعلان هنا..."></textarea>
+<div class="row"><button class="primary" id="activate" type="button">تفعيل الإعلان</button><button class="secondary" id="disable" type="button">إيقاف الإعلان</button><button class="secondary" id="clear" type="button">مسح المربع</button></div>
+<div class="notice" role="status">تنبيه: الصفحة محمية بنظام دخول الإدارة الحالي. واجهة التحكم جاهزة، لكن التفعيل الفوري على الأيقونة يحتاج ربط حفظ الكود بمحرك تسليم الإعلان في مشروع AQX Favorites. لم يتم إرسال الكود أو تفعيله بعد، حتى لا يظهر نجاح غير حقيقي.</div>
+<div class="preview-wrap"><label>معاينة المساحة 300 × 250</label><div class="preview">مساحة الإعلان — 300 × 250</div></div>
+<div class="status" id="status">لم يتم حفظ أو تفعيل أي كود.</div>
+</section>
+</main>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ $("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
+ $("activate").addEventListener("click",()=>{$("status").textContent="لم يتم التفعيل: محرك الحفظ والتسليم غير مربوط بهذه الصفحة بعد."});
+ $("disable").addEventListener("click",()=>{$("status").textContent="لم يتم إرسال أمر الإيقاف إلى محرك التسليم بعد."});
+ $("clear").addEventListener("click",()=>{$("adCode").value="";$("status").textContent="تم مسح النص من المربع فقط؛ لم يتغير الإعلان المنشور."});
+ window.AQX_PAGE_SESSION_READY?.then(ready=>{if(!ready)return;});
+})();
+</script>
+</body></html>
