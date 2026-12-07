@@ -44,13 +44,14 @@ label{display:block;font-size:14px;font-weight:850;margin:18px 0 8px}textarea{wi
 (function(){
  const $=id=>document.getElementById(id);
  const API="https://xbraxyhqniykvgrtcfkh.supabase.co/functions/v1/aqx-favorites-ad-control";
+ const API_KEY="sb_publishable_n9SyjhXYWVPiyl8MDG67Rg_yDN3mcxN";
  async function call(action,payload={}){
   const {data,error}=await window.AQXAdmin.client.auth.getSession();
   const token=data?.session?.access_token;
   if(error||!token)throw new Error("انتهت جلسة الإدارة. سجّل الدخول مجددًا.");
-  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});
+  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":API_KEY,"Authorization":"Bearer "+token},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});
   const result=await response.json().catch(()=>({}));
-  if(!response.ok||result.ok!==true)throw new Error(result.error==="ADMIN_SESSION_INVALID"?"جلسة الإدارة غير صالحة أو منتهية.":result.error==="AD_CODE_REQUIRED"?"الصق كود الإعلان أولًا.":result.error==="AD_CODE_TOO_LARGE"?"حجم الكود أكبر من 50 كيلوبايت.":"تعذر تنفيذ العملية. حاول مرة أخرى.");
+  if(!response.ok||result.ok!==true)throw new Error(result.error==="ADMIN_SESSION_INVALID"?"جلسة الإدارة غير صالحة أو منتهية.":result.error==="AD_CODE_REQUIRED"?"الصق كود الإعلان أولًا.":result.error==="AD_CODE_TOO_LARGE"?"حجم الكود أكبر من 50 كيلوبايت.":("فشل الحفظ: "+(result.error||("HTTP "+response.status))));
   return result;
  }
  function status(text){$("status").textContent=text;}
