@@ -19,7 +19,7 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
 <script src="aqx-admin-page-guard.js"></script>
 </head>
 <body>
-<header><div class="brand">AQX<small>ADMINISTRATION</small></div><div class="actions"><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout">خروج</button></div></header>
+<header><div class="brand">AQX<small>ADMINISTRATION</small></div><div class="actions"><a href="aqx-favorites-ad-space.html">مساحة الإعلان 300×250</a><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout">خروج</button></div></header>
 <main><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة المفضلة</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="إدارة المفضلة"></section></main>
 <script>
 document.getElementById("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
