@@ -35,19 +35,54 @@ label{display:block;font-size:14px;font-weight:850;margin:18px 0 8px}textarea{wi
 <label for="adCode">كود الإعلان</label>
 <textarea id="adCode" spellcheck="false" placeholder="الصق كود HTML / embed الخاص بالإعلان هنا..."></textarea>
 <div class="row"><button class="primary" id="activate" type="button">تفعيل الإعلان</button><button class="secondary" id="disable" type="button">إيقاف الإعلان</button><button class="secondary" id="clear" type="button">مسح المربع</button></div>
-<div class="notice" role="status">تنبيه: الصفحة محمية بنظام دخول الإدارة الحالي. واجهة التحكم جاهزة، لكن التفعيل الفوري على الأيقونة يحتاج ربط حفظ الكود بمحرك تسليم الإعلان في مشروع AQX Favorites. لم يتم إرسال الكود أو تفعيله بعد، حتى لا يظهر نجاح غير حقيقي.</div>
-<div class="preview-wrap"><label>معاينة المساحة 300 × 250</label><div class="preview">مساحة الإعلان — 300 × 250</div></div>
+<div class="notice" role="status">الكود يُحفظ في محرك AQX Favorites، ويُعرض داخل مساحة معزولة 300×250. عند الإيقاف تُفرّغ المساحة فورًا للزوار.</div>
+<div class="preview-wrap"><label>معاينة المساحة 300 × 250</label><div class="preview" id="preview">مساحة الإعلان — 300 × 250</div></div>
 <div class="status" id="status">لم يتم حفظ أو تفعيل أي كود.</div>
 </section>
 </main>
 <script>
 (function(){
  const $=id=>document.getElementById(id);
+ const API="https://xbraxyhqniykvgrtcfkh.supabase.co/functions/v1/aqx-favorites-ad-control";
+ async function call(action,payload={}){
+  const {data,error}=await window.AQXAdmin.client.auth.getSession();
+  const token=data?.session?.access_token;
+  if(error||!token)throw new Error("انتهت جلسة الإدارة. سجّل الدخول مجددًا.");
+  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.ok!==true)throw new Error(result.error==="ADMIN_SESSION_INVALID"?"جلسة الإدارة غير صالحة أو منتهية.":result.error==="AD_CODE_REQUIRED"?"الصق كود الإعلان أولًا.":result.error==="AD_CODE_TOO_LARGE"?"حجم الكود أكبر من 50 كيلوبايت.":"تعذر تنفيذ العملية. حاول مرة أخرى.");
+  return result;
+ }
+ function status(text){$("status").textContent=text;}
+ function preview(html,active){
+  const box=$("preview");box.replaceChildren();
+  if(!active||!html){box.textContent="مساحة الإعلان — 300 × 250";return;}
+  box.style.cssText="width:300px;height:250px;max-width:100%;border:1px solid #e3deef;border-radius:12px;overflow:hidden;background:#fff";
+  const frame=document.createElement("iframe");frame.title="معاينة الإعلان";frame.width="300";frame.height="250";frame.setAttribute("sandbox","allow-scripts allow-popups allow-forms");frame.setAttribute("referrerpolicy","no-referrer");frame.style.cssText="width:300px;height:250px;border:0;display:block";
+  frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:300px;height:250px;overflow:hidden}*{box-sizing:border-box}</style></head><body>'+html+'</body></html>';
+  box.appendChild(frame);
+ }
+ async function load(){
+  try{
+   const result=await call("admin.get"),slot=result.slot||{};
+   $("adCode").value=slot.creative_html||"";
+   const active=!!slot.is_active;
+   preview(slot.creative_html,active);
+   status(active?"الإعلان مفعّل ومحفوظ.":"مساحة الإعلان متوقفة وفارغة.");
+  }catch(error){status(error.message);}
+ }
  $("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
- $("activate").addEventListener("click",()=>{$("status").textContent="لم يتم التفعيل: محرك الحفظ والتسليم غير مربوط بهذه الصفحة بعد."});
- $("disable").addEventListener("click",()=>{$("status").textContent="لم يتم إرسال أمر الإيقاف إلى محرك التسليم بعد."});
- $("clear").addEventListener("click",()=>{$("adCode").value="";$("status").textContent="تم مسح النص من المربع فقط؛ لم يتغير الإعلان المنشور."});
- window.AQX_PAGE_SESSION_READY?.then(ready=>{if(!ready)return;});
+ $("activate").addEventListener("click",async()=>{
+  const code=$("adCode").value;
+  try{status("جارٍ حفظ الإعلان وتفعيله…");await call("admin.activate",{creative_html:code});preview(code,true);status("تم حفظ الإعلان وتفعيله. سيظهر عند فتح الأيقونة العائمة.");}
+  catch(error){status(error.message);}
+ });
+ $("disable").addEventListener("click",async()=>{
+  try{status("جارٍ إيقاف الإعلان…");await call("admin.disable");preview("",false);status("تم إيقاف الإعلان وإفراغ المساحة لدى الزوار.");}
+  catch(error){status(error.message);}
+ });
+ $("clear").addEventListener("click",()=>{$("adCode").value="";status("تم مسح مربع النص فقط. الإعلان المنشور لم يتغير.");});
+ window.AQX_PAGE_SESSION_READY?.then(ready=>{if(ready)load();});
 })();
 </script>
 </body></html>
