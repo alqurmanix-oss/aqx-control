@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>AQX | ذكاء الزيارات ومكافحة البوتات</title>
+<style>
+:root{color-scheme:light;--ink:#26334a;--muted:#78859a;--line:#e7ebf2;--purple:#7561bb;--sky:#8dbfe9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f7f8fc;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:950;letter-spacing:2px;font-size:22px;color:#6655a8}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#98a2b4}
+.actions{display:flex;gap:9px}.actions a,.actions button{border:1px solid #e2e6ef;background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font-weight:750;text-decoration:none;cursor:pointer}
+main{max-width:1500px;margin:auto;padding:30px clamp(16px,4vw,52px)}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}h1{font-size:29px;margin:7px 0 4px}.sub{margin:0;color:var(--muted);font-size:13px}
+.panel{margin-top:20px;background:#fff;border:1px solid #edf0f5;border-radius:18px;box-shadow:0 8px 28px #27365308;padding:20px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+label{display:block;font-size:11px;color:#748198;font-weight:800;margin-bottom:6px}
+input,select{width:100%;height:42px;border:1px solid #e3e7ef;border-radius:10px;padding:8px 10px;background:#fff;color:#33415a;font:inherit}
+button.primary{height:42px;border:1px solid #dcd4f1;background:#f4f1fb;color:#6655a8;border-radius:10px;padding:0 16px;font-weight:850;cursor:pointer}
+button.primary:disabled{opacity:.55;cursor:wait}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:17px}
+.metric{border:1px solid #e9ecf3;border-radius:14px;padding:14px;background:linear-gradient(145deg,#fff,#fbfbff);min-width:0}
+.metric small{display:block;color:#8792a3;font-size:10px;margin-bottom:8px}.metric strong{font-size:25px;font-weight:950;color:#34415a;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.table-panel{border:1px solid #e8ebf2;border-radius:14px;background:#fff;padding:14px;min-width:0}
+.table-panel h2{font-size:14px;margin:0 0 10px}
+.table-scroll{overflow:auto;width:100%}
+table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #edf0f5}
+th{background:#fafbfe;color:#7c8799;font-weight:850}
+td{color:#3d4a61}
+tbody tr:last-child td{border-bottom:0}
+.status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#66748a}
+.dot{width:8px;height:8px;border-radius:50%;background:#d6a24c}
+.dot.ok{background:#38a879}
+.notice{margin-top:14px;border:1px solid #eee5ce;background:#fffcf4;border-radius:12px;padding:12px 14px;color:#806a3f;font-size:12px;line-height:1.8}
+.error{display:none;margin-top:12px;padding:12px;background:#fff3f1;color:#b64b43;border:1px solid #f1d5d2;border-radius:10px;font-size:12px}
+.geoip{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.geoip p{font-size:12px;color:#77849a;margin:6px 0 0}
+.source{font-size:11px;color:#6655a8;text-decoration:underline}
+.empty{padding:16px;text-align:center;color:#8792a3;font-size:11px}
+@media(max-width:850px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:520px){h1{font-size:24px}.panel{padding:14px}.filters{grid-template-columns:1fr}.metric strong{font-size:21px}.actions a,.actions button{padding:9px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="aqx-admin-session.js"></script>
+<script src="aqx-admin-page-guard.js"></script>
+<script defer src="aqx-traffic-intelligence-admin.js"></script>
+</head>
+<body>
+<header><div class="brand">AQX<small>TRAFFIC INTELLIGENCE</small></div><div class="actions"><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout" type="button">خروج</button></div></header>
+<main>
+<span class="eyebrow">AQX CONTROL CENTER</span>
+<h1>ذكاء الزيارات ومكافحة البوتات</h1>
+<p class="sub">تحليل احتمالي للزيارات حسب التصنيف والدولة والموقع والجهاز — دون إرسال عناوين IP إلى مزود API خارجي</p>
+<section class="panel">
+<div class="filters">
+<div><label for="from-date">من تاريخ</label><input id="from-date" type="date"></div>
+<div><label for="to-date">إلى تاريخ</label><input id="to-date" type="date"></div>
+<div><label for="placement">المساحة الإعلانية</label><select id="placement"><option value="">كل المساحات</option><option value="AQX_COMMENTS_300X250">AQX Comments 300×250</option><option value="aqx_favorites_floating_icon_primary_300x250">AQX Favorites 300×250</option></select></div>
+<div><button class="primary" id="refresh" type="button">تحديث التقرير</button></div>
+</div>
+<p class="error" id="error" role="alert"></p>
+<div class="cards">
+<article class="metric"><small>إجمالي تقييمات الزيارات</small><strong id="total">0</strong></article>
+<article class="metric"><small>بشر مرجح</small><strong id="human">0</strong></article>
+<article class="metric"><small>بوت مرجح</small><strong id="bots">0</strong></article>
+<article class="metric"><small>زيارات مشبوهة</small><strong id="suspicious">0</strong></article>
+<article class="metric"><small>غير محسومة</small><strong id="unknown">0</strong></article>
+<article class="metric"><small>متوسط درجة المخاطرة</small><strong id="risk">0 / 100</strong></article>
+<article class="metric"><small>نسبة البوتات المرجحة</small><strong id="bot-rate">0%</strong></article>
+<article class="metric"><small>المساحات التي سجلت زيارات</small><strong id="placements">0</strong></article>
+</div>
+<div class="notice">التصنيف احتمالي وليس إثباتًا لهوية شخص حقيقي. لا تُعتبر الزيارة «بشرية مؤكدة»، ولا يُعتمد التصنيف وحده لإثبات استحقاق مالي. البيانات غير المعروفة تظل ZZ بدل تخمين الدولة.</div>
+</section>
+<section class="panel">
+<div class="geoip">
+<div><div class="status"><span class="dot" id="geo-dot"></span><strong>قاعدة تحديد المواقع المحلية</strong><span id="geo-status">لم تُحمّل بعد</span></div><p id="geo-detail">قاعدة البلد المحلية تدعم IPv4 وIPv6. لا يتم إرسال IP الزائر إلى خدمة تحديد مواقع مباشرة.</p></div>
+<div><button class="primary" id="import-geoip" type="button">تحميل قاعدة المواقع وتفعيلها</button></div>
+</div>
+<p class="error" id="geo-error" role="alert"></p>
+<p><a class="source" href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a> — مصدر البيانات ورابط النسبة المطلوب وفق CC BY 4.0.</p>
+</section>
+<div class="two">
+<section class="table-panel"><h2>تصنيف الزيارات</h2><div class="table-scroll"><table><thead><tr><th>التصنيف</th><th>العدد</th><th>متوسط المخاطرة</th></tr></thead><tbody id="classes"></tbody></table></div></section>
+<section class="table-panel"><h2>الدول</h2><div class="table-scroll"><table><thead><tr><th>الدولة</th><th>عدد التقييمات</th></tr></thead><tbody id="countries"></tbody></table></div></section>
+<section class="table-panel"><h2>المواقع المستضيفة</h2><div class="table-scroll"><table><thead><tr><th>الموقع</th><th>عدد التقييمات</th></tr></thead><tbody id="sites"></tbody></table></div></section>
+<section class="table-panel"><h2>الأجهزة</h2><div class="table-scroll"><table><thead><tr><th>الجهاز</th><th>عدد التقييمات</th></tr></thead><tbody id="devices"></tbody></table></div></section>
+<section class="table-panel"><h2>المساحات الإعلانية</h2><div class="table-scroll"><table><thead><tr><th>المساحة</th><th>الإجمالي</th><th>بشر مرجح</th><th>بوت</th><th>مشبوه</th><th>غير محسوم</th></tr></thead><tbody id="slots"></tbody></table></div></section>
+<section class="table-panel"><h2>الأداء اليومي</h2><div class="table-scroll"><table><thead><tr><th>التاريخ UTC</th><th>الإجمالي</th><th>بشر مرجح</th><th>بوت</th><th>مشبوه</th><th>غير محسوم</th></tr></thead><tbody id="daily"></tbody></table></div></section>
+</div>
+</main>
+</body>
+</html>
