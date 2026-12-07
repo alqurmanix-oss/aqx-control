@@ -51,6 +51,19 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
   @media(max-width:520px){.stats-card strong{font-size:19px}.report-panel{padding:10px}}
 
 @media(max-width:520px){h1{font-size:25px}.actions a,.actions button{padding:9px}}
+
+  .admin-shell{max-width:1600px;margin:0 auto;padding:26px clamp(12px,2.5vw,32px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+  .admin-sidebar{position:sticky;top:18px;background:#fff;border:1px solid #edf0f5;border-radius:16px;padding:13px;box-shadow:0 8px 28px #27365308}
+  .sidebar-title{font-size:11px;font-weight:900;color:#8a80b9;letter-spacing:.5px;padding:8px 10px 12px}
+  .sidebar-nav{display:flex;flex-direction:column;gap:8px}
+  .sidebar-nav a{display:flex;align-items:center;gap:9px;min-height:43px;padding:10px 12px;border:1px solid #e9ecf3;border-radius:10px;background:#fbfcff;color:#46536a;text-decoration:none;font-size:12px;font-weight:800;transition:background .15s,border-color .15s,color .15s}
+  .sidebar-nav a:hover,.sidebar-nav a:focus-visible{background:#f3f0fb;border-color:#dcd4f1;color:#6655a8;outline:none}
+  .sidebar-nav a.active{background:#f3f0fb;border-color:#dcd4f1;color:#6655a8}
+  .sidebar-nav .nav-dot{width:7px;height:7px;border-radius:50%;background:#9c8bd0;flex:0 0 7px}
+  .admin-content{min-width:0}
+  .admin-content main{max-width:none;margin:0;padding:0}
+  @media(max-width:760px){.admin-shell{grid-template-columns:1fr;gap:12px}.admin-sidebar{position:relative;top:auto}.sidebar-nav{gap:7px}.sidebar-nav a{min-height:40px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script src="aqx-admin-session.js"></script>
@@ -58,10 +71,22 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
 </head>
 <body>
 <header><div class="brand">AQX<small>ADMINISTRATION</small></div><div class="actions"><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout">خروج</button></div></header>
-<main><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة الإعلانات</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="مراجعة الإعلانات">
-    <div class="queue-head"><div><h2>قائمة مراجعة الإعلانات</h2><small id="last-updated">بانتظار تحميل البيانات</small></div><button class="refresh" id="refresh" type="button">تحديث القائمة</button></div>
+<div class="admin-shell">
+  <aside class="admin-sidebar" aria-label="القائمة الجانبية لإدارة الإعلانات">
+    <div class="sidebar-title">إدارة الإعلانات</div>
+    <nav class="sidebar-nav">
+      <a class="active" href="#top"><span class="nav-dot"></span>الرئيسية</a>
+      <a href="#placement-stats"><span class="nav-dot"></span>إحصائيات الإعلانات</a>
+      <a href="#campaign-review"><span class="nav-dot"></span>مراجعة الحملات</a>
+      <a href="#creative-review"><span class="nav-dot"></span>مراجعة المواد الإعلانية</a>
+      <a href="aqx-traffic-intelligence-admin.html"><span class="nav-dot"></span>ذكاء الزيارات</a>
+    </nav>
+  </aside>
+  <div class="admin-content">
+  <main id="top"><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة الإعلانات</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="مراجعة الإعلانات">
+    <div class="queue-head" id="campaign-review"><div><h2>قائمة مراجعة الإعلانات</h2><small id="last-updated">بانتظار تحميل البيانات</small></div><button class="refresh" id="refresh" type="button">تحديث القائمة</button></div>
     <p id="load-error" class="error" hidden role="alert"></p>
-    <div class="queue-head" style="margin-top:18px">
+    <div class="queue-head" id="placement-stats" style="margin-top:18px">
       <div><h2>إحصائيات مساحة تعليقات AQX 300×250</h2><small id="stats-period">آخر 30 يومًا</small></div>
       <button class="refresh" id="stats-refresh" type="button">تحديث الإحصائيات</button>
     </div>
@@ -96,10 +121,12 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
     </div>
     <div class="queue-head"><h2>الحملات قيد المراجعة <span class="muted" id="campaign-count">0</span></h2></div>
     <div class="queue-grid" id="campaign-queue"><div class="empty">جارٍ تحميل الحملات…</div></div>
-    <div class="queue-head" style="margin-top:28px"><h2>المواد الإعلانية المنتظرة <span class="muted" id="creative-count">0</span></h2></div>
+    <div class="queue-head" id="creative-review" style="margin-top:28px"><h2>المواد الإعلانية المنتظرة <span class="muted" id="creative-count">0</span></h2></div>
     <div class="queue-grid" id="creative-queue"><div class="empty">جارٍ تحميل المواد…</div></div>
   </section>
   <script src="aqx-advertising-admin.js?v=20261206-2"></script></main>
+  </div>
+</div>
 <script>
 document.getElementById("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
 </script>
