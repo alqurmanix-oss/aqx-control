@@ -86,11 +86,21 @@ main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
       </section>
 
       <section class="view" id="view-campaigns" role="tabpanel">
-        <div class="view-head"><div><h2>الحملات البريدية</h2><p>إعداد الرسائل ومراجعتها ومتابعة نتائج الإرسال.</p></div></div>
-        <div class="notice"><span class="symbol">⛨</span><div><b>الإرسال الجماعي متوقف حالياً</b>لن يتم إرسال أي حملة من هذه اللوحة قبل اكتمال إدارة إلغاء الاشتراك والاستبعادات وسجل الموافقات واختبارات الإرسال والصلاحيات.</div></div>
-        <div class="field"><label for="campaignSubject">عنوان الحملة</label><input id="campaignSubject" type="text" placeholder="سيتم تفعيل إنشاء الحملات بعد ربط الخدمة الآمنة" disabled></div>
-        <div class="field"><label for="campaignBody">محتوى الرسالة</label><textarea id="campaignBody" placeholder="مساحة تجهيز واجهة الحملة — الإرسال غير متاح حالياً." disabled></textarea></div>
-        <div class="tools"><button class="btn primary" type="button" disabled>حفظ مسودة</button><button class="btn" type="button" disabled>معاينة الرسالة</button></div>
+        <div class="view-head"><div><h2>الحملات البريدية</h2><p>إنشاء المسودات وحفظها وإدارتها بأمان.</p></div><div class="tools"><button class="btn" id="campaignNew" type="button">مسودة جديدة</button><button class="btn" id="campaignRefresh" type="button">تحديث القائمة</button></div></div>
+        <div class="notice"><span class="symbol">⛨</span><div><b>وضع المسودات فقط</b>يمكنك إنشاء الحملات وحفظها وتعديلها وأرشفتها. لا يوجد زر إرسال، ولن تُرسل أي رسالة حقيقية من هذه الصفحة.</div></div>
+        <div class="grid-two">
+          <article class="info-card"><h3>مسودات الحملات</h3><p>قائمة الحملات المحفوظة داخل قاعدة بيانات النشرة.</p><div id="campaignList" class="empty" style="margin-top:12px">جارٍ تحميل المسودات…</div></article>
+          <article class="info-card">
+            <h3 id="campaignEditorTitle">إنشاء مسودة</h3>
+            <div class="field"><label for="campaignName">اسم داخلي للمسودة</label><input id="campaignName" type="text" maxlength="160" placeholder="مثال: تحديثات AQX الشهرية"></div>
+            <div class="field"><label for="campaignSubject">عنوان البريد</label><input id="campaignSubject" type="text" maxlength="240" placeholder="عنوان الرسالة الذي سيظهر للمستلم"></div>
+            <div class="field"><label for="campaignPreheader">النص التمهيدي (اختياري)</label><input id="campaignPreheader" type="text" maxlength="300" placeholder="ملخص قصير يظهر بجوار العنوان"></div>
+            <div class="field"><label for="campaignHtml">محتوى HTML</label><textarea id="campaignHtml" placeholder="اكتب محتوى الرسالة بصيغة HTML…"></textarea></div>
+            <div class="field"><label for="campaignText">نسخة نصية بديلة (اختياري)</label><textarea id="campaignText" placeholder="نسخة نصية بسيطة للرسالة…"></textarea></div>
+            <div class="tools"><button class="btn primary" id="campaignSave" type="button">حفظ المسودة</button><button class="btn" id="campaignReset" type="button">مسودة جديدة</button></div>
+            <p class="footer-note" id="campaignEditorMessage">المسودة لا تُرسل تلقائياً.</p>
+          </article>
+        </div>
       </section>
 
       <section class="view" id="view-templates" role="tabpanel">
@@ -179,5 +189,79 @@ document.querySelectorAll("[data-view]").forEach(tab=>tab.addEventListener("clic
 loadStats();
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+const API="https://fqeivzonxsgkkhawzcoa.supabase.co/functions/v1/aqx-newsletter-admin";
+const $=id=>document.getElementById(id);
+let currentId=null, busy=false;
+async function call(action,payload={}){
+ const {data,error}=await window.AQXAdmin.client.auth.getSession();
+ const token=data?.session?.access_token;
+ if(error||!token)throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
+ const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result.ok!==true)throw new Error(result.error||"تعذر تنفيذ العملية.");
+ return result.result;
+}
+function message(text){$("campaignEditorMessage").textContent=text;}
+function reset(){
+ currentId=null;
+ $("campaignEditorTitle").textContent="إنشاء مسودة";
+ $("campaignName").value="";$("campaignSubject").value="";$("campaignPreheader").value="";
+ $("campaignHtml").value="";$("campaignText").value="";
+ $("campaignSave").textContent="حفظ المسودة";message("المسودة لا تُرسل تلقائياً.");
+}
+function fill(c){
+ currentId=c.id;
+ $("campaignEditorTitle").textContent="تعديل المسودة";
+ $("campaignName").value=c.name||"";$("campaignSubject").value=c.subject||"";
+ $("campaignPreheader").value=c.preheader||"";
+ $("campaignHtml").value=c.html_content||"";$("campaignText").value=c.text_content||"";
+ $("campaignSave").textContent="حفظ التعديلات";message("تعديل مسودة محفوظة — لا يوجد إرسال.");
+}
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+async function load(){
+ const list=$("campaignList");list.textContent="جارٍ تحميل المسودات…";
+ try{
+  const data=await call("campaigns.list",{limit:100,offset:0});
+  list.replaceChildren();
+  if(!data.rows?.length){list.className="empty";list.textContent="لا توجد مسودات محفوظة بعد.";return;}
+  list.className="";
+  for(const c of data.rows){
+   const item=node("div","info-card");item.style.marginBottom="9px";
+   const title=node("h3","",c.name||"مسودة بدون اسم");
+   const meta=node("p","",(c.subject||"بدون عنوان")+" · "+(c.status==="archived"?"مؤرشفة":"مسودة"));
+   const actions=node("div","tools");actions.style.marginTop="10px";
+   const edit=node("button","btn","فتح وتعديل");edit.type="button";edit.disabled=c.status==="archived";
+   edit.addEventListener("click",()=>fill(c));
+   const archive=node("button","btn","أرشفة");archive.type="button";archive.disabled=c.status==="archived";
+   archive.addEventListener("click",async()=>{if(!confirm("أرشفة هذه المسودة؟"))return;archive.disabled=true;try{await call("campaigns.archive",{id:c.id});if(currentId===c.id)reset();await load();}catch(e){alert(e.message);archive.disabled=false;}});
+   actions.append(edit,archive);item.append(title,meta,actions);list.append(item);
+  }
+ }catch(e){list.className="empty";list.textContent="تعذر تحميل المسودات: "+e.message;}
+}
+async function save(){
+ if(busy)return;
+ const payload={name:$("campaignName").value.trim()||"مسودة جديدة",subject:$("campaignSubject").value.trim(),preheader:$("campaignPreheader").value.trim(),html_content:$("campaignHtml").value,text_content:$("campaignText").value};
+ if(payload.html_content.length>1048576||payload.text_content.length>262144){message("حجم المحتوى أكبر من الحد المسموح.");return;}
+ busy=true;$("campaignSave").disabled=true;message("جارٍ حفظ المسودة…");
+ try{
+  const result=currentId?await call("campaigns.update",{id:currentId,...payload}):await call("campaigns.create",payload);
+  if(result.campaign){fill(result.campaign);message("تم حفظ المسودة بنجاح. لم يتم إرسال أي بريد.");}
+  await load();
+ }catch(e){message("تعذر الحفظ: "+e.message);}
+ finally{busy=false;$("campaignSave").disabled=false;}
+}
+$("campaignSave").addEventListener("click",save);
+$("campaignNew").addEventListener("click",reset);
+$("campaignReset").addEventListener("click",reset);
+$("campaignRefresh").addEventListener("click",load);
+document.querySelectorAll("[data-view]").forEach(tab=>tab.addEventListener("click",()=>{if(tab.dataset.view==="campaigns")load();}));
+load();
+})();
+</script>
+
 </body>
 </html>
