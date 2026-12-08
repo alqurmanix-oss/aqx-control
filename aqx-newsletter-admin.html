@@ -236,9 +236,19 @@ async function load(){
    const actions=node("div","tools");actions.style.marginTop="10px";
    const edit=node("button","btn","فتح وتعديل");edit.type="button";edit.disabled=c.status==="archived";
    edit.addEventListener("click",()=>fill(c));
+   const prepare=node("button","btn","تجهيز قائمة الإرسال");prepare.type="button";prepare.disabled=c.status==="archived";
+   prepare.addEventListener("click",async()=>{
+    if(!confirm("تجهيز قائمة المشتركين النشطين لهذه الحملة؟\nسيتم حفظ قائمة انتظار داخلية فقط. لن يتم إرسال أي بريد."))return;
+    prepare.disabled=true;
+    try{
+     const result=await call("campaigns.queue.prepare",{id:c.id});
+     alert("تم تجهيز القائمة دون إرسال.\nالمؤهلون: "+result.eligible_count+"\nأضيفوا إلى قائمة الانتظار: "+result.inserted_count+"\nكانوا مجهزين سابقاً: "+result.already_queued_count);
+    }catch(e){alert(e.message==="CAMPAIGN_NOT_READY"?"أكمل عنوان الحملة ومحتوى HTML أولاً.":e.message);}
+    finally{prepare.disabled=false;}
+   });
    const archive=node("button","btn","أرشفة");archive.type="button";archive.disabled=c.status==="archived";
    archive.addEventListener("click",async()=>{if(!confirm("أرشفة هذه المسودة؟"))return;archive.disabled=true;try{await call("campaigns.archive",{id:c.id});if(currentId===c.id)reset();await load();}catch(e){alert(e.message);archive.disabled=false;}});
-   actions.append(edit,archive);item.append(title,meta,actions);list.append(item);
+   actions.append(edit,prepare,archive);item.append(title,meta,actions);list.append(item);
   }
  }catch(e){list.className="empty";list.textContent="تعذر تحميل المسودات: "+e.message;}
 }
