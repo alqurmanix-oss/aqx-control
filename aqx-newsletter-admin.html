@@ -87,7 +87,7 @@ main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
 
       <section class="view" id="view-campaigns" role="tabpanel">
         <div class="view-head"><div><h2>الحملات البريدية</h2><p>إنشاء المسودات وحفظها وإدارتها بأمان.</p></div><div class="tools"><button class="btn" id="campaignNew" type="button">مسودة جديدة</button><button class="btn" id="campaignRefresh" type="button">تحديث القائمة</button></div></div>
-        <div class="notice"><span class="symbol">⛨</span><div><b>وضع المسودات فقط</b>يمكنك إنشاء الحملات وحفظها وتعديلها وأرشفتها. لا يوجد زر إرسال، ولن تُرسل أي رسالة حقيقية من هذه الصفحة.</div></div>
+        <div class="notice"><span class="symbol">⛨</span><div><b>وضع المسودات فقط</b>يمكنك إنشاء الحملات وحفظها وتعديلها وأرشفتها. لا يوجد زر إرسال، ولن تُرسل أي رسالة حقيقية من هذه الصفحة.</div></div><div class="info-card" style="margin-bottom:14px"><div class="tools" style="justify-content:space-between"><div><h3 style="margin:0 0 5px">معاينة جمهور الإرسال</h3><p>حساب عدد المشتركين النشطين واستبعاد من ألغى اشتراكه — دون كشف عناوين البريد.</p></div><button class="btn" id="audiencePreview" type="button">معاينة المستلمين</button></div><p id="audiencePreviewResult" class="footer-note">لم يتم إجراء المعاينة بعد. لا يوجد إرسال.</p></div>
         <div class="grid-two">
           <article class="info-card"><h3>مسودات الحملات</h3><p>قائمة الحملات المحفوظة داخل قاعدة بيانات النشرة.</p><div id="campaignList" class="empty" style="margin-top:12px">جارٍ تحميل المسودات…</div></article>
           <article class="info-card">
@@ -258,6 +258,15 @@ $("campaignSave").addEventListener("click",save);
 $("campaignNew").addEventListener("click",reset);
 $("campaignReset").addEventListener("click",reset);
 $("campaignRefresh").addEventListener("click",load);
+$("audiencePreview").addEventListener("click",async()=>{
+ const button=$("audiencePreview"),out=$("audiencePreviewResult");
+ button.disabled=true;out.textContent="جارٍ حساب الجمهور المؤهل…";
+ try{
+  const data=await call("campaigns.recipients.preview");
+  out.textContent="المؤهلون للإرسال: "+new Intl.NumberFormat("en-US").format(data.eligible)+" · المستبعدون لإلغاء الاشتراك: "+new Intl.NumberFormat("en-US").format(data.excluded_unsubscribed)+". "+data.note+" لا توجد عملية إرسال.";
+ }catch(e){out.textContent="تعذرت المعاينة: "+e.message;}
+ finally{button.disabled=false;}
+});
 document.querySelectorAll("[data-view]").forEach(tab=>tab.addEventListener("click",()=>{if(tab.dataset.view==="campaigns")load();}));
 load();
 })();
