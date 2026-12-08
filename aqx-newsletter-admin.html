@@ -44,19 +44,19 @@ main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
 <main>
   <section class="heading">
     <div><span class="eyebrow">AQX CONTROL CENTER / COMMUNICATION</span><h1>إدارة النشرة البريدية</h1><p>مركز إدارة المشتركين والحملات والرسائل البريدية لمنظومة AQX.</p></div>
-    <span class="status"><i></i> واجهة الإدارة — بانتظار الربط الآمن</span>
+    <span class="status" id="connectionStatus"><i></i> جارٍ التحقق من الاتصال</span>
   </section>
 
   <div class="notice" role="status">
     <span class="symbol">ⓘ</span>
-    <div><b>حالة الربط</b>تم تجهيز واجهة الإدارة وربط الدخول بحماية جلسة لوحة AQX المركزية. قاعدة بيانات النشرة لا تتيح حالياً قراءة بيانات المشتركين من المتصفح، ولا توجد بعد واجهة إدارية خلفية مخصصة؛ لذلك لن تظهر أرقام افتراضية أو تُتاح عمليات إرسال قبل تجهيز الربط الآمن.</div>
+    <div><b>حالة الربط</b>تم ربط اللوحة بخدمة إدارية خلفية تتحقق من جلسة AQX المركزية قبل قراءة البيانات. عمليات الإرسال الجماعي وتعديل السجلات ما زالت متوقفة لحين استكمال ضوابطها.</div>
   </div>
 
   <section class="stats" aria-label="ملخص النشرة البريدية">
-    <article class="stat"><div class="stat-top"><span>إجمالي المشتركين</span><span class="stat-icon">♙</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
-    <article class="stat"><div class="stat-top"><span>الاشتراكات النشطة</span><span class="stat-icon">✓</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
-    <article class="stat"><div class="stat-top"><span>رسائل الترحيب المرسلة</span><span class="stat-icon">✉</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
-    <article class="stat"><div class="stat-top"><span>الرسائل المتعثرة</span><span class="stat-icon">!</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
+    <article class="stat"><div class="stat-top"><span>إجمالي المشتركين</span><span class="stat-icon">♙</span></div><strong id="statTotal">—</strong><small>إجمالي السجلات المسجلة</small></article>
+    <article class="stat"><div class="stat-top"><span>الاشتراكات النشطة</span><span class="stat-icon">✓</span></div><strong id="statActive">—</strong><small>حالة الاشتراك النشطة</small></article>
+    <article class="stat"><div class="stat-top"><span>رسائل الترحيب المرسلة</span><span class="stat-icon">✉</span></div><strong id="statWelcome">—</strong><small>حالة الإرسال المسجلة</small></article>
+    <article class="stat"><div class="stat-top"><span>الرسائل المتعثرة</span><span class="stat-icon">!</span></div><strong id="statFailed">—</strong><small>رسائل ترحيب متعثرة</small></article>
   </section>
 
   <section class="panel">
@@ -79,8 +79,10 @@ main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
       </section>
 
       <section class="view" id="view-subscribers" role="tabpanel">
-        <div class="view-head"><div><h2>إدارة المشتركين</h2><p>البحث والتصفية ومراجعة حالة الاشتراك ورسالة الترحيب.</p></div><div class="tools"><input class="search" type="search" placeholder="بحث بالبريد أو الاسم" disabled aria-label="بحث المشتركين"><button class="btn" type="button" disabled>تصدير CSV</button></div></div>
-        <div class="empty"><strong>قائمة المشتركين غير موصولة بعد</strong>ستظهر هنا السجلات الفعلية بعد إضافة واجهة API إدارية تتحقق من جلسة AQX المركزية وتنفّذ القراءة بصلاحيات الخادم فقط.</div>
+        <div class="view-head"><div><h2>إدارة المشتركين</h2><p>عرض السجلات الفعلية والبحث فيها — القراءة فقط حالياً.</p></div><div class="tools"><input class="search" id="subscriberSearch" type="search" placeholder="بحث بالبريد أو الاسم" aria-label="بحث المشتركين"><button class="btn" id="subscriberRefresh" type="button">تحديث</button><button class="btn" id="subscriberExport" type="button">تصدير CSV</button></div></div>
+        <div id="subscriberMessage" class="empty"><strong>جارٍ تحميل بيانات المشتركين</strong>يتم التحقق من صلاحية جلسة الإدارة.</div>
+        <div class="table-wrap" id="subscriberTableWrap" hidden><table><thead><tr><th>البريد الإلكتروني</th><th>الاسم</th><th>الحالة</th><th>التسجيل</th><th>رسالة الترحيب</th></tr></thead><tbody id="subscriberRows"></tbody></table></div>
+        <div class="tools" style="justify-content:space-between;margin-top:12px"><small id="subscriberCount" class="footer-note">—</small><div class="tools"><button class="btn" id="subscriberPrev" type="button">السابق</button><button class="btn" id="subscriberNext" type="button">التالي</button></div></div>
       </section>
 
       <section class="view" id="view-campaigns" role="tabpanel">
@@ -124,6 +126,57 @@ main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
     try{await window.AQXAdmin.logout();}catch{await window.AQXAdmin.clear();}
     location.replace("aqx-admin-login.html");
   });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const API="https://fqeivzonxsgkkhawzcoa.supabase.co/functions/v1/aqx-newsletter-admin";
+const $=id=>document.getElementById(id);
+const state={offset:0,limit:25,total:0,search:"",rows:[]};
+const number=n=>new Intl.NumberFormat("en-US").format(Number(n)||0);
+async function request(action,payload={}){
+ const {data,error}=await window.AQXAdmin.client.auth.getSession();
+ const token=data?.session?.access_token;
+ if(error||!token)throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
+ const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...payload}),cache:"no-store",credentials:"omit"});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||result.ok!==true)throw new Error(result.error==="ADMIN_AUTH_REQUIRED"?"تعذر التحقق من صلاحية المدير عبر بوابة AQX المركزية.":result.error||"تعذر تنفيذ الطلب.");
+ return result.result;
+}
+async function loadStats(){
+ try{const s=await request("dashboard.stats");$("statTotal").textContent=number(s.total);$("statActive").textContent=number(s.active);$("statWelcome").textContent=number(s.welcome_sent);$("statFailed").textContent=number(s.welcome_failed);$("connectionStatus").innerHTML="<i></i> متصلة وآمنة";$("connectionStatus").style.cssText="background:#f0faf5;color:#267451;border-color:#d4ecdf";}
+ catch(e){$("connectionStatus").textContent="تعذر الاتصال بالخدمة";$("connectionStatus").title=e.message;}
+}
+function addCell(tr,value){const td=document.createElement("td");td.textContent=value??"—";tr.append(td);}
+async function loadSubscribers(){
+ $("subscriberRefresh").disabled=true;$("subscriberMessage").hidden=false;$("subscriberMessage").textContent="جارٍ تحميل السجلات…";
+ try{
+  const data=await request("subscribers.list",{limit:state.limit,offset:state.offset,search:state.search});
+  state.rows=Array.isArray(data.rows)?data.rows:[];state.total=Number(data.total)||0;
+  const body=$("subscriberRows");body.replaceChildren();
+  for(const item of state.rows){const tr=document.createElement("tr");addCell(tr,item.email);addCell(tr,item.full_name||"—");addCell(tr,item.status==="active"?"نشط":item.status==="unsubscribed"?"ألغى الاشتراك":item.status);addCell(tr,item.created_at?new Date(item.created_at).toLocaleString("ar-EG"):"—");addCell(tr,item.welcome_email_status==="sent"?"تم الإرسال":item.welcome_email_status==="failed"?"متعذرة":item.welcome_email_status==="pending"?"قيد الانتظار":item.welcome_email_status);body.append(tr);}
+  $("subscriberMessage").hidden=state.rows.length>0;$("subscriberMessage").textContent=state.search?"لا توجد نتائج مطابقة.":"لا يوجد مشتركون حتى الآن.";
+  $("subscriberTableWrap").hidden=state.rows.length===0;
+  $("subscriberCount").textContent="عرض "+number(state.total?state.offset+1:0)+"–"+number(Math.min(state.offset+state.rows.length,state.total))+" من "+number(state.total);
+  $("subscriberPrev").disabled=state.offset===0;$("subscriberNext").disabled=state.offset+state.limit>=state.total;
+ }catch(e){$("subscriberMessage").textContent="تعذر تحميل السجلات: "+e.message;$("subscriberTableWrap").hidden=true;}
+ finally{$("subscriberRefresh").disabled=false;}
+}
+$("subscriberRefresh").addEventListener("click",loadSubscribers);
+$("subscriberPrev").addEventListener("click",()=>{state.offset=Math.max(0,state.offset-state.limit);loadSubscribers();});
+$("subscriberNext").addEventListener("click",()=>{state.offset+=state.limit;loadSubscribers();});
+let searchTimer;
+$("subscriberSearch").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{state.search=$("subscriberSearch").value.trim();state.offset=0;loadSubscribers();},350);});
+$("subscriberExport").addEventListener("click",()=>{
+ if(!state.rows.length)return;
+ const keys=["email","full_name","status","created_at","welcome_email_status"];
+ const csv=[keys.join(","),...state.rows.map(row=>keys.map(k=>'"'+String(row[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
+ const blob=new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aqx-newsletter-subscribers.csv";a.click();URL.revokeObjectURL(url);
+});
+document.querySelectorAll("[data-view]").forEach(tab=>tab.addEventListener("click",()=>{if(tab.dataset.view==="subscribers"&&!state.rows.length)loadSubscribers();}));
+loadStats();
 })();
 </script>
 </body>
