@@ -1,27 +1,130 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <title>AQX | إدارة النشرة البريدية</title>
 <style>
-:root{color-scheme:light;--ink:#26334a;--muted:#78859a;--line:#e7ebf2;--purple:#7561bb}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f7f8fc;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#fff;border-bottom:1px solid var(--line)}
+:root{color-scheme:light;--ink:#26334a;--muted:#78859a;--line:#e7ebf2;--purple:#7561bb;--gold:#b99a5d;--paper:#fff;--bg:#f7f8fc;--green:#2f9b72;--amber:#b88332}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .brand{font-weight:950;letter-spacing:2px;font-size:22px;color:#6655a8}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#98a2b4}
-.actions{display:flex;gap:9px}.actions a,.actions button{border:1px solid #e2e6ef;background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font-weight:750;text-decoration:none;cursor:pointer}
-main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}h1{font-size:30px;margin:7px 0 4px}.sub{margin:0;color:var(--muted);font-size:13px}
-.blank{margin-top:26px;min-height:calc(100vh - 190px);background:#fff;border:1px solid #edf0f5;border-radius:18px;box-shadow:0 8px 28px #27365308}
-@media(max-width:520px){h1{font-size:25px}.actions a,.actions button{padding:9px}}
+.top-actions{display:flex;align-items:center;gap:9px}.top-actions a,.top-actions button{border:1px solid #e2e6ef;background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font-weight:750;text-decoration:none;cursor:pointer}.top-actions a:hover,.top-actions button:hover{border-color:#cfc5e8;color:#6655a8}
+main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:23px}.heading h1{font-size:30px;margin:7px 0 4px}.heading p{margin:0;color:var(--muted);font-size:13px}.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #f0e5cf;background:#fffaf0;color:#8c6b34;padding:9px 12px;border-radius:99px;font-size:12px;font-weight:750;white-space:nowrap}.status i{width:7px;height:7px;border-radius:50%;background:#d5a54d}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:15px 17px;border:1px solid #efe5d2;background:#fffdf8;border-radius:14px;color:#776342;margin-bottom:20px;font-size:13px;line-height:1.8}.notice b{display:block;color:#685333;margin-bottom:2px}.notice .symbol{font-size:20px;color:#b18a49}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:19px}.stat{background:#fff;border:1px solid #e9ecf3;border-radius:16px;padding:17px;box-shadow:0 7px 22px #26365307}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#748097;font-size:12px}.stat-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:12px;background:#f1effa;color:#7260b4;font-size:17px}.stat strong{display:block;font-size:28px;letter-spacing:-.5px;margin:12px 0 3px;color:#39465e}.stat small{font-size:11px;color:#98a1b1}
+.panel{background:#fff;border:1px solid #e8ebf2;border-radius:17px;box-shadow:0 8px 25px #26365307;margin-bottom:18px;overflow:hidden}
+.tabs{display:flex;gap:7px;padding:14px 15px;border-bottom:1px solid #edf0f5;overflow-x:auto}.tab{border:1px solid transparent;background:transparent;color:#718097;padding:10px 14px;border-radius:10px;white-space:nowrap;font-size:12px;font-weight:800;cursor:pointer}.tab:hover{background:#f8f7fc;color:#6655a8}.tab.active{background:#f1edfb;border-color:#e1daf3;color:#6553a8}
+.panel-body{padding:19px}.view{display:none}.view.active{display:block}.view-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.view-head h2{font-size:16px;margin:0}.view-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{min-width:220px;max-width:320px;width:100%;border:1px solid #e2e6ef;border-radius:10px;padding:10px 12px;outline:none}.search:focus{border-color:#b9addd;box-shadow:0 0 0 3px #7561bb12}
+.btn{border:1px solid #e2e6ef;background:#fff;color:#536078;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:800}.btn.primary{background:#6e5bb2;color:#fff;border-color:#6e5bb2}.btn:disabled{opacity:.48;cursor:not-allowed}
+.empty{border:1px dashed #e1e5ee;border-radius:13px;background:#fbfcfe;padding:28px 18px;text-align:center;color:#8792a5;font-size:13px;line-height:1.9}.empty strong{display:block;color:#58657d;font-size:14px;margin-bottom:4px}
+.table-wrap{overflow:auto;border:1px solid #edf0f5;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:650px;text-align:right}th,td{padding:12px 14px;border-bottom:1px solid #edf0f5;font-size:12px}th{background:#fafbfe;color:#718097;font-weight:800}td{color:#536078}tbody tr:last-child td{border-bottom:0}
+.grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.info-card{border:1px solid #edf0f5;border-radius:13px;padding:16px}.info-card h3{font-size:14px;margin:0 0 7px}.info-card p{font-size:12px;color:#7b879a;line-height:1.8;margin:0}.tag{display:inline-block;margin-top:12px;padding:6px 9px;border-radius:8px;background:#f4f1fb;color:#6b59aa;font-size:11px;font-weight:800}
+.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:12px;font-weight:750;color:#5d6980}.field input,.field textarea,.field select{width:100%;border:1px solid #e2e6ef;border-radius:10px;padding:11px 12px;background:#fff;color:#4d5a71;outline:none}.field textarea{min-height:125px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#b9addd}
+.footer-note{font-size:11px;color:#929bad;line-height:1.8;margin-top:15px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.topbar{height:64px}.heading{display:block}.heading h1{font-size:25px}.heading .status{margin-top:14px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.panel-body{padding:14px}.view-head{align-items:flex-start;flex-direction:column}.grid-two{grid-template-columns:1fr}.search{min-width:0;max-width:none}.top-actions a,.top-actions button{padding:9px 10px;font-size:11px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script src="aqx-admin-session.js"></script>
 <script src="aqx-admin-page-guard.js"></script>
 </head>
 <body>
-<header><div class="brand">AQX<small>ADMINISTRATION</small></div><div class="actions"><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout">خروج</button></div></header>
-<main><span class="eyebrow">AQX CONTROL CENTER</span><h1>إدارة النشرة البريدية</h1><p class="sub">مساحة الإدارة</p><section class="blank" aria-label="إدارة النشرة البريدية"></section></main>
+<header class="topbar">
+  <div class="brand">AQX<small>NEWSLETTER ADMINISTRATION</small></div>
+  <div class="top-actions"><a href="aqx-central-dashboard.html">لوحة التحكم المركزية</a><button id="logout" type="button">خروج</button></div>
+</header>
+<main>
+  <section class="heading">
+    <div><span class="eyebrow">AQX CONTROL CENTER / COMMUNICATION</span><h1>إدارة النشرة البريدية</h1><p>مركز إدارة المشتركين والحملات والرسائل البريدية لمنظومة AQX.</p></div>
+    <span class="status"><i></i> واجهة الإدارة — بانتظار الربط الآمن</span>
+  </section>
+
+  <div class="notice" role="status">
+    <span class="symbol">ⓘ</span>
+    <div><b>حالة الربط</b>تم تجهيز واجهة الإدارة وربط الدخول بحماية جلسة لوحة AQX المركزية. قاعدة بيانات النشرة لا تتيح حالياً قراءة بيانات المشتركين من المتصفح، ولا توجد بعد واجهة إدارية خلفية مخصصة؛ لذلك لن تظهر أرقام افتراضية أو تُتاح عمليات إرسال قبل تجهيز الربط الآمن.</div>
+  </div>
+
+  <section class="stats" aria-label="ملخص النشرة البريدية">
+    <article class="stat"><div class="stat-top"><span>إجمالي المشتركين</span><span class="stat-icon">♙</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
+    <article class="stat"><div class="stat-top"><span>الاشتراكات النشطة</span><span class="stat-icon">✓</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
+    <article class="stat"><div class="stat-top"><span>رسائل الترحيب المرسلة</span><span class="stat-icon">✉</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
+    <article class="stat"><div class="stat-top"><span>الرسائل المتعثرة</span><span class="stat-icon">!</span></div><strong>—</strong><small>بانتظار مصدر البيانات الآمن</small></article>
+  </section>
+
+  <section class="panel">
+    <nav class="tabs" role="tablist" aria-label="أقسام إدارة النشرة">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-view="overview">نظرة عامة</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="subscribers">المشتركون</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="campaigns">الحملات البريدية</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="templates">قوالب الرسائل</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="providers">مزودو الإرسال</button>
+    </nav>
+    <div class="panel-body">
+      <section class="view active" id="view-overview" role="tabpanel">
+        <div class="view-head"><div><h2>ملخص منظومة النشرة</h2><p>نظرة موحدة على المكونات الأساسية وحالة جاهزيتها.</p></div></div>
+        <div class="grid-two">
+          <article class="info-card"><h3>قاعدة المشتركين</h3><p>جدول التسجيلات موجود في مشروع AQX-Newsletter مع حماية RLS. يلزم مسار إداري موثّق ومصرّح به لعرض السجلات وإدارتها.</p><span class="tag">قاعدة البيانات موجودة</span></article>
+          <article class="info-card"><h3>الاشتراك ورسالة الترحيب</h3><p>مسار الاشتراك العام ودالة رسالة الترحيب منشوران. عرض حالات الإرسال التفصيلية من لوحة الإدارة يحتاج واجهة خلفية آمنة.</p><span class="tag">مسار الاشتراك منشور</span></article>
+          <article class="info-card"><h3>الحملات الجماعية</h3><p>لن يتم تفعيل إرسال جماعي قبل تجهيز إلغاء الاشتراك وقوائم الاستبعاد والتحقق من صلاحيات الإدارة وحدود الإرسال.</p><span class="tag">غير مفعّل</span></article>
+          <article class="info-card"><h3>سجل العمليات</h3><p>يجب توفير سجل مركزي للعمليات ونتائج الإرسال وإعادة المحاولة قبل إتاحة أدوات الإرسال من هذه اللوحة.</p><span class="tag">بانتظار الربط</span></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-subscribers" role="tabpanel">
+        <div class="view-head"><div><h2>إدارة المشتركين</h2><p>البحث والتصفية ومراجعة حالة الاشتراك ورسالة الترحيب.</p></div><div class="tools"><input class="search" type="search" placeholder="بحث بالبريد أو الاسم" disabled aria-label="بحث المشتركين"><button class="btn" type="button" disabled>تصدير CSV</button></div></div>
+        <div class="empty"><strong>قائمة المشتركين غير موصولة بعد</strong>ستظهر هنا السجلات الفعلية بعد إضافة واجهة API إدارية تتحقق من جلسة AQX المركزية وتنفّذ القراءة بصلاحيات الخادم فقط.</div>
+      </section>
+
+      <section class="view" id="view-campaigns" role="tabpanel">
+        <div class="view-head"><div><h2>الحملات البريدية</h2><p>إعداد الرسائل ومراجعتها ومتابعة نتائج الإرسال.</p></div></div>
+        <div class="notice"><span class="symbol">⛨</span><div><b>الإرسال الجماعي متوقف حالياً</b>لن يتم إرسال أي حملة من هذه اللوحة قبل اكتمال إدارة إلغاء الاشتراك والاستبعادات وسجل الموافقات واختبارات الإرسال والصلاحيات.</div></div>
+        <div class="field"><label for="campaignSubject">عنوان الحملة</label><input id="campaignSubject" type="text" placeholder="سيتم تفعيل إنشاء الحملات بعد ربط الخدمة الآمنة" disabled></div>
+        <div class="field"><label for="campaignBody">محتوى الرسالة</label><textarea id="campaignBody" placeholder="مساحة تجهيز واجهة الحملة — الإرسال غير متاح حالياً." disabled></textarea></div>
+        <div class="tools"><button class="btn primary" type="button" disabled>حفظ مسودة</button><button class="btn" type="button" disabled>معاينة الرسالة</button></div>
+      </section>
+
+      <section class="view" id="view-templates" role="tabpanel">
+        <div class="view-head"><div><h2>قوالب الرسائل</h2><p>القوالب المعتمدة للنشرة ورسائل الترحيب والتنبيهات.</p></div></div>
+        <div class="grid-two">
+          <article class="info-card"><h3>رسالة الترحيب</h3><p>قالب الترحيب المرسل بعد نجاح الاشتراك في النشرة البريدية.</p><span class="tag">مستخدمة في مسار الاشتراك</span></article>
+          <article class="info-card"><h3>النشرة الدورية</h3><p>قالب الحملات البريدية العامة — سيُضاف بعد تجهيز آلية الإرسال والمراجعة.</p><span class="tag">قيد التجهيز</span></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-providers" role="tabpanel">
+        <div class="view-head"><div><h2>مزودو الإرسال</h2><p>متابعة تكاملات البريد وحدودها وحالة الاتصال.</p></div></div>
+        <div class="grid-two">
+          <article class="info-card"><h3>Resend — المزود الأساسي</h3><p>مرتبط حالياً بمسار رسالة الترحيب. حالة الحساب والحصة المتبقية والفحص الحي لا تُعرض حتى ربط واجهة مراقبة آمنة.</p><span class="tag">تكامل رسالة الترحيب</span></article>
+          <article class="info-card"><h3>المزود الاحتياطي</h3><p>لا يتم تحويل الإرسال إلى مزود آخر تلقائياً قبل إكمال التحقق من الحسابات والحدود وسياسة التبديل.</p><span class="tag">غير مفعّل للإرسال</span></article>
+        </div>
+      </section>
+      <p class="footer-note">AQX Newsletter · لوحة إدارة داخلية · لا تعرض هذه الصفحة مفاتيح API أو مفاتيح الخدمة، ولا تنفّذ إرسالاً أو تعديلاً على بيانات المشتركين.</p>
+    </div>
+  </section>
+</main>
 <script>
-document.getElementById("logout").addEventListener("click",async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")});
+(function(){
+  "use strict";
+  const tabs=[...document.querySelectorAll("[data-view]")];
+  const views=[...document.querySelectorAll(".view")];
+  tabs.forEach(tab=>tab.addEventListener("click",()=>{
+    const key=tab.dataset.view;
+    tabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));});
+    views.forEach(view=>view.classList.toggle("active",view.id==="view-"+key));
+  }));
+  document.getElementById("logout").addEventListener("click",async()=>{
+    try{await window.AQXAdmin.logout();}catch{await window.AQXAdmin.clear();}
+    location.replace("aqx-admin-login.html");
+  });
+})();
 </script>
-</body></html>
+</body>
+</html>
