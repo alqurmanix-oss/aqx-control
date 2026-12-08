@@ -87,7 +87,7 @@ main{max-width:1500px;margin:auto;padding:32px clamp(16px,4vw,52px) 60px}
 
       <section class="view" id="view-campaigns" role="tabpanel">
         <div class="view-head"><div><h2>الحملات البريدية</h2><p>إنشاء المسودات وحفظها وإدارتها بأمان.</p></div><div class="tools"><button class="btn" id="campaignNew" type="button">مسودة جديدة</button><button class="btn" id="campaignRefresh" type="button">تحديث القائمة</button></div></div>
-        <div class="notice"><span class="symbol">⛨</span><div><b>وضع المسودات فقط</b>يمكنك إنشاء الحملات وحفظها وتعديلها وأرشفتها. لا يوجد زر إرسال، ولن تُرسل أي رسالة حقيقية من هذه الصفحة.</div></div><div class="info-card" style="margin-bottom:14px"><div class="tools" style="justify-content:space-between"><div><h3 style="margin:0 0 5px">معاينة جمهور الإرسال</h3><p>حساب عدد المشتركين النشطين واستبعاد من ألغى اشتراكه — دون كشف عناوين البريد.</p></div><button class="btn" id="audiencePreview" type="button">معاينة المستلمين</button></div><p id="audiencePreviewResult" class="footer-note">لم يتم إجراء المعاينة بعد. لا يوجد إرسال.</p></div>
+        <div class="notice"><span class="symbol">⛨</span><div><b>الإرسال محكوم بموافقة مستقلة لكل حملة</b>يمكنك تجهيز قائمة المستلمين ثم اعتماد الحملة. الاعتماد وحده لا يرسل رسائل؛ يبدأ التسليم فقط من محرك الإرسال بعد اكتمال ضوابطه.</div></div><div class="info-card" style="margin-bottom:14px"><div class="tools" style="justify-content:space-between"><div><h3 style="margin:0 0 5px">معاينة جمهور الإرسال</h3><p>حساب عدد المشتركين النشطين واستبعاد من ألغى اشتراكه — دون كشف عناوين البريد.</p></div><button class="btn" id="audiencePreview" type="button">معاينة المستلمين</button></div><p id="audiencePreviewResult" class="footer-note">لم يتم إجراء المعاينة بعد. لا يوجد إرسال.</p></div>
         <div class="grid-two">
           <article class="info-card"><h3>مسودات الحملات</h3><p>قائمة الحملات المحفوظة داخل قاعدة بيانات النشرة.</p><div id="campaignList" class="empty" style="margin-top:12px">جارٍ تحميل المسودات…</div></article>
           <article class="info-card">
@@ -246,9 +246,21 @@ async function load(){
     }catch(e){alert(e.message==="CAMPAIGN_NOT_READY"?"أكمل عنوان الحملة ومحتوى HTML أولاً.":e.message);}
     finally{prepare.disabled=false;}
    });
+   const authorize=node("button","btn","اعتماد الإرسال");authorize.type="button";authorize.disabled=c.status==="archived";
+   authorize.addEventListener("click",async()=>{
+    if(!confirm("اعتماد هذه الحملة لتصبح مؤهلة للإرسال بعد تشغيل محرك التسليم؟\\nلن تُرسل أي رسالة بمجرد الاعتماد."))return;
+    authorize.disabled=true;
+    try{
+     const result=await call("campaigns.dispatch.authorize",{id:c.id});
+     alert("تم اعتماد الحملة.\\nالمستلمون النشطون حالياً: "+(result.active_count||0)+"\\nلم يبدأ إرسال أي رسالة.");
+    }catch(e){
+     const messages={QUEUE_NOT_PREPARED:"جهّز قائمة الإرسال أولاً.",NO_ACTIVE_RECIPIENTS:"لا يوجد مستلمون نشطون في القائمة.",CAMPAIGN_NOT_READY:"أكمل عنوان الحملة ومحتوى HTML أولاً."};
+     alert(messages[e.message]||e.message);
+    }finally{authorize.disabled=false;}
+   });
    const archive=node("button","btn","أرشفة");archive.type="button";archive.disabled=c.status==="archived";
    archive.addEventListener("click",async()=>{if(!confirm("أرشفة هذه المسودة؟"))return;archive.disabled=true;try{await call("campaigns.archive",{id:c.id});if(currentId===c.id)reset();await load();}catch(e){alert(e.message);archive.disabled=false;}});
-   actions.append(edit,prepare,archive);item.append(title,meta,actions);list.append(item);
+   actions.append(edit,prepare,authorize,archive);item.append(title,meta,actions);list.append(item);
   }
  }catch(e){list.className="empty";list.textContent="تعذر تحميل المسودات: "+e.message;}
 }
