@@ -96,7 +96,7 @@ button,input{font:inherit}.layout{min-height:100vh;display:grid;grid-template-co
     </div>
     <div class="actions"><button class="btn primary" id="createRuleBtn" type="button">حفظ قاعدة الاكتساب</button></div>
    </div>
-   <div class="rules">
+   <div class="rules" id="earningRulesList">
     <div class="rule"><div><b>الإجراءات الموثقة</b><small>استحقاقات ناتجة عن إجراء تم التحقق منه من مصدر معتمد.</small></div><input type="number" min="0" placeholder="عدد Credits" disabled></div>
     <div class="rule"><div><b>الإحالات والدعوات</b><small>مكافآت الإحالة بعد تحقق شروط الإحالة ومنع التكرار.</small></div><input type="number" min="0" placeholder="عدد Credits" disabled></div>
     <div class="rule"><div><b>المشتريات</b><small>مكافآت مرتبطة بعملية شراء مؤكدة من مصدر موثوق.</small></div><input type="number" min="0" placeholder="عدد Credits" disabled></div>
@@ -163,7 +163,7 @@ button,input{font:inherit}.layout{min-height:100vh;display:grid;grid-template-co
   });
  }
  function renderRules(rules){
-  const host=document.querySelector(".rules");host.replaceChildren();
+  const host=$("earningRulesList");host.replaceChildren();
   if(!rules?.length){const empty=document.createElement("div");empty.className="table-empty";empty.textContent="لا توجد قواعد اكتساب مسجلة بعد. أضف قاعدة بعد إنشاء ميزانية إصدار.";host.append(empty);return;}
   rules.forEach(r=>{
    const card=document.createElement("div");card.className="rule";card.style.gridTemplateColumns="minmax(0,1fr)";
