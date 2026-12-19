@@ -83,13 +83,121 @@ button,input{font:inherit}.layout{min-height:100vh;display:grid;grid-template-co
 <script>
 (function(){
  "use strict";
+ const API_URL="https://alygqabirvtmjhofhkqi.supabase.co/functions/v1/aqx-credits-admin-api";
+ const API_KEY="sb_publishable_lqAmkEfjP2b-CDLIOJ3zxg_7RMdVttF";
+ const $=id=>document.getElementById(id);
+ const fmt=n=>new Intl.NumberFormat("en-US").format(Number(n||0));
+ const esc=s=>String(s??"");
  const buttons=[...document.querySelectorAll("[data-section]")];
  function show(name){buttons.forEach(b=>b.classList.toggle("active",b.dataset.section===name));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="section-"+name));}
  buttons.forEach(b=>b.addEventListener("click",()=>show(b.dataset.section)));
- const date=new Date();document.getElementById("updatedAt").textContent=date.toLocaleDateString("ar-EG");
- if(window.AQXAdmin&&typeof window.AQXAdmin.requireSession==="function"){
-  window.AQXAdmin.requireSession().then(ok=>{if(ok)document.getElementById("connectionLabel").textContent="جلسة الإدارة موثقة · البيانات بانتظار ربط API";});
+ $("updatedAt").textContent=new Date().toLocaleString("ar-EG");
+ function setStatus(message,good=false){$("connectionLabel").textContent=message;const dot=document.querySelector(".status i");if(dot)dot.style.background=good?"#38a889":"#d6a64f";}
+ async function api(action,payload={}){
+  const {data:{session}}=await window.AQXAdmin.client.auth.getSession();
+  if(!session?.access_token)throw new Error("انتهت جلسة الإدارة. سجّل الدخول من جديد.");
+  const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":API_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
+  const out=await res.json().catch(()=>({ok:false,error:"INVALID_RESPONSE"}));
+  if(!res.ok||out.ok!==true)throw new Error(out.error==="ADMIN_SESSION_INVALID"?"جلسة الإدارة غير صالحة؛ أعد تسجيل الدخول.":out.error==="ORIGIN_DENIED"?"مصدر الصفحة غير مسموح به.":out.details||out.error||"تعذر الاتصال بمحرك النقاط.");
+  return out.data;
  }
+ function setMetric(id,value){const el=$(id);el.textContent=value;el.classList.remove("empty");}
+ function renderRecent(rows){
+  const host=document.querySelector("#section-overview .table-empty");
+  if(!host)return;
+  host.replaceChildren();
+  if(!rows?.length){host.textContent="لا توجد عمليات مسجلة حتى الآن.";return;}
+  const table=document.createElement("div");table.style.display="grid";table.style.gap="8px";
+  rows.forEach(row=>{
+   const item=document.createElement("div");item.style.cssText="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #edf0f5;text-align:right";
+   const left=document.createElement("span");left.textContent=esc(row.description||row.operation_type||"عملية نقاط");
+   const right=document.createElement("small");right.style.color="#8994a6";right.textContent=esc(row.status||"")+" · "+new Date(row.created_at).toLocaleString("ar-EG");
+   item.append(left,right);table.append(item);
+  });host.append(table);
+ }
+ function renderOverview(data){
+  const m=data.metrics||{},c=data.config||{};
+  setMetric("accountsTotal",fmt(m.accounts));
+  setMetric("creditsTotal",fmt(m.credits_balance));
+  setMetric("issuedTotal",fmt(m.issued_credits));
+  setMetric("claimsTotal",fmt(m.claims_pending)+" معلّق");
+  $("rateSummary").textContent=fmt(c.credits_per_usd||10000)+" Credits / USD";
+  $("activeRules").textContent=fmt(m.active_rules);
+  $("activeBudgets").textContent=fmt(m.active_budgets);
+  $("redemptions").textContent=fmt(m.redemptions);
+  $("updatedAt").textContent=new Date().toLocaleString("ar-EG");
+  renderRecent(data.recent||[]);
+  const chart=document.querySelector(".chart-area");
+  if(chart){chart.textContent=(data.recent||[]).length?"تم تحميل سجل العمليات.":"لا توجد حركة إصدار مسجلة حتى الآن.";}
+ }
+ function renderRules(rules){
+  const host=document.querySelector(".rules");host.replaceChildren();
+  if(!rules?.length){const empty=document.createElement("div");empty.className="table-empty";empty.textContent="لا توجد قواعد اكتساب مسجلة بعد. لم يتم إنشاء أو تفعيل أي قاعدة تلقائيًا.";host.append(empty);return;}
+  rules.forEach(rule=>{
+   const card=document.createElement("div");card.className="rule";card.style.gridTemplateColumns="minmax(0,1fr)";
+   const heading=document.createElement("div");
+   const name=document.createElement("b");name.textContent=rule.rule_code+" · "+rule.trigger_type;
+   const desc=document.createElement("small");desc.textContent="حد الحدث: "+fmt(rule.max_per_event)+" · مراجعة مطلوبة: "+(rule.requires_review?"نعم":"لا")+" · "+(rule.enabled?"مفعّلة":"متوقفة");
+   heading.append(name,desc);
+   const fields=document.createElement("div");fields.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-top:10px";
+   const makeField=(label,type,value)=>{
+    const wrap=document.createElement("label");wrap.style.cssText="display:grid;gap:5px;font-size:10px;color:#68768d";
+    const title=document.createElement("span");title.textContent=label;
+    const input=document.createElement("input");input.type=type;input.value=value??"";input.style.cssText="min-width:0;border:1px solid #e2e7ef;border-radius:9px;padding:9px;background:#fbfcfe";
+    wrap.append(title,input);fields.append(wrap);return input;
+   };
+   const award=makeField("Credits لكل استحقاق","number",rule.award_credits);
+   const max=makeField("الحد الأقصى لكل حدث","number",rule.max_per_event);
+   const life=makeField("سقف الحساب مدى الحياة","number",rule.account_lifetime_cap??"");
+   const period=makeField("سقف الفترة","number",rule.account_period_cap??"");
+   const seconds=makeField("طول الفترة بالثواني","number",rule.period_seconds??"");
+   const toggles=document.createElement("div");toggles.style.cssText="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#68768d";
+   const review=document.createElement("input");review.type="checkbox";review.checked=!!rule.requires_review;
+   const enabled=document.createElement("input");enabled.type="checkbox";enabled.checked=!!rule.enabled;
+   const rl=document.createElement("label"),el=document.createElement("label");rl.append(review,document.createTextNode(" تتطلب مراجعة"));el.append(enabled,document.createTextNode(" مفعّلة"));toggles.append(rl,el);
+   const save=document.createElement("button");save.type="button";save.className="btn primary";save.textContent="حفظ القاعدة";save.style.marginTop="10px";
+   save.addEventListener("click",async()=>{
+    save.disabled=true;save.textContent="جارٍ الحفظ…";
+    try{
+     await api("save_rule",{rule_code:rule.rule_code,trigger_type:rule.trigger_type,budget_id:rule.budget_id||null,award_credits:Number(award.value),max_per_event:Number(max.value),account_lifetime_cap:life.value?Number(life.value):null,account_period_cap:period.value?Number(period.value):null,period_seconds:seconds.value?Number(seconds.value):null,requires_review:review.checked,enabled:enabled.checked,metadata:rule.metadata||{}});
+     setStatus("تم حفظ قاعدة الاكتساب",true);await loadPolicy();await loadOverview();
+    }catch(e){alert(e.message);save.disabled=false;save.textContent="حفظ القاعدة";}
+   });
+   card.append(heading,fields,toggles,save);host.append(card);
+  });
+ }
+ async function loadOverview(){const data=await api("overview");renderOverview(data);}
+ async function loadPolicy(){
+  const data=await api("policy"),config=data.config||{};
+  $("currentRate").textContent=fmt(config.credits_per_usd||10000)+" Credits";
+  $("creditsPerUsd").value=config.credits_per_usd||10000;
+  $("creditsPerUsd").disabled=false;
+  const rateSave=document.querySelector("#section-policy .actions button");
+  rateSave.disabled=false;rateSave.textContent="حفظ القيمة المرجعية";
+  rateSave.onclick=async()=>{
+   const value=Number($("creditsPerUsd").value);
+   if(!Number.isSafeInteger(value)||value<1){alert("أدخل عدد Credits صحيحًا أكبر من صفر.");return;}
+   rateSave.disabled=true;rateSave.textContent="جارٍ الحفظ…";
+   try{await api("save_rate",{credits_per_usd:value});setStatus("تم تحديث القيمة المرجعية",true);await loadPolicy();await loadOverview();}
+   catch(e){alert(e.message);rateSave.disabled=false;rateSave.textContent="حفظ القيمة المرجعية";}
+  };
+  renderRules(data.rules||[]);
+ }
+ async function start(){
+  try{
+   await window.AQX_PAGE_SESSION_READY;
+   if(!window.AQXAdmin)throw new Error("نظام جلسة الإدارة غير متاح.");
+   setStatus("التحقق من جلسة الإدارة…");
+   await loadOverview();
+   await loadPolicy();
+   setStatus("متصل بمحرك AQX Credits · الجلسة موثقة",true);
+  }catch(error){
+   setStatus("تعذر تحميل بيانات المحرك");
+   const note=document.querySelector("#section-overview .table-empty");
+   if(note)note.textContent=error.message||"تعذر تحميل البيانات.";
+  }
+ }
+ start();
 })();
 </script>
-</body></html>
+</body>
