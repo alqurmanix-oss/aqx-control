@@ -95,9 +95,8 @@ main{max-width:1500px;margin:auto;padding:30px clamp(16px,4vw,48px) 50px}.eyebro
   btn.type="button";btn.disabled=busy;
   btn.addEventListener("click",async()=>{
    const next=active?"paused":"active";
-   const prompt=active?"إيقاف المجتمع مؤقتًا؟":"تفعيل المجتمع "+item.display_name+"؟";
-   if(!window.confirm(prompt))return;
    btn.disabled=true;
+   btn.textContent=active?"جارٍ الإيقاف…":"جارٍ التفعيل…";
    try{
     await api("set_status",{community_code:item.community_code,status:next});
     showNotice(active?"تم إيقاف المجتمع مؤقتًا.":"تم تفعيل المجتمع بنجاح.", "ok");
