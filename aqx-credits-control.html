@@ -64,7 +64,38 @@ button,input{font:inherit}.layout{min-height:100vh;display:grid;grid-template-co
    <div class="form-grid"><div class="field"><label for="creditsPerUsd">عدد Credits مقابل 1 USD</label><input id="creditsPerUsd" type="number" min="1" step="1" value="10000" disabled><small>يتم حفظ القيمة الجديدة في إعدادات الاقتصاد بعد اعتماد الربط الآمن.</small></div><div class="field"><label for="effectivePolicy">نطاق تطبيق التغيير</label><input id="effectivePolicy" value="العمليات والاستحقاقات المستقبلية فقط" disabled><small>تغيير السعر لا يعيد تقييم أرصدة المستخدمين أو المعاملات السابقة.</small></div></div>
    <div class="info">تنبيه: رصيد Credits غير قابل للسحب النقدي المباشر. القيمة مرجع داخلي للشراء والترقية والاستبدال داخل منظومة AQX، وأي مكافأة نقدية قابلة للصرف تكون مكافأة مستقلة وفق شروطها.</div>
   </section>
+  <section class="panel" id="budgetPanel">
+   <div class="panel-head"><div><h2>ميزانيات الإصدار والاستبدال</h2><p>إنشاء حدود مالية داخلية قبل ربط أي قاعدة اكتساب أو مكافأة.</p></div><span class="tag">ميزانيات محكومة</span></div>
+   <div id="budgetList" class="rules"><div class="table-empty">جارٍ تحميل الميزانيات…</div></div>
+   <div class="divider" style="height:1px;background:#edf0f5;margin:18px 0"></div>
+   <h3 style="font-size:13px;margin:0 0 12px">إنشاء ميزانية جديدة</h3>
+   <div class="form-grid" id="budgetCreateForm">
+    <div class="field"><label for="budgetCode">رمز الميزانية</label><input id="budgetCode" placeholder="مثال: referral_2027"></div>
+    <div class="field"><label for="budgetType">نوع الميزانية</label><select id="budgetType"><option value="issuance">إصدار Credits</option><option value="rewards">المكافآت والاستبدال</option></select></div>
+    <div class="field"><label for="budgetCap">السقف الإجمالي (Credits)</label><input id="budgetCap" type="number" min="1" step="1" placeholder="100000"></div>
+    <div class="field"><label for="budgetStart">بداية الميزانية (اختياري)</label><input id="budgetStart" type="datetime-local"></div>
+    <div class="field"><label for="budgetEnd">نهاية الميزانية (اختياري)</label><input id="budgetEnd" type="datetime-local"></div>
+    <div class="field"><label><input id="budgetActive" type="checkbox"> تفعيل الميزانية فور إنشائها</label><small>اتركها غير مفعّلة حتى تنتهي من إعداد القواعد ومراجعتها.</small></div>
+   </div>
+   <div class="actions"><button class="btn primary" id="createBudgetBtn" type="button">إنشاء الميزانية</button></div>
+  </section>
   <section class="panel"><div class="panel-head"><div><h2>قواعد اكتساب Credits</h2><p>تحديد عدد النقاط لكل نوع استحقاق، مع حدود الإصدار ومراجعة المطالبات.</p></div><span class="tag">قواعد الكسب</span></div>
+   <div class="panel" style="background:#fcfcff;border-style:dashed;margin-bottom:14px">
+    <h3 style="font-size:13px;margin:0 0 12px">إضافة قاعدة اكتساب جديدة</h3>
+    <div class="form-grid" id="newRuleForm">
+     <div class="field"><label for="newRuleCode">رمز القاعدة</label><input id="newRuleCode" placeholder="مثال: verified_profile"></div>
+     <div class="field"><label for="newRuleType">نوع الاستحقاق</label><select id="newRuleType"><option value="verified_action">إجراء موثق</option><option value="referral">إحالة</option><option value="purchase">شراء</option><option value="campaign">حملة</option><option value="daily_activity">نشاط يومي</option><option value="admin_grant">منح إداري</option><option value="other">أخرى</option></select></div>
+     <div class="field"><label for="newRuleBudget">ميزانية الإصدار</label><select id="newRuleBudget"><option value="">اختر ميزانية إصدار مفعّلة أو غير مفعّلة</option></select></div>
+     <div class="field"><label for="newRuleAward">Credits لكل استحقاق</label><input id="newRuleAward" type="number" min="1" step="1" placeholder="100"></div>
+     <div class="field"><label for="newRuleMax">الحد الأقصى لكل حدث</label><input id="newRuleMax" type="number" min="1" step="1" placeholder="100"></div>
+     <div class="field"><label for="newRuleLife">سقف الحساب مدى الحياة (اختياري)</label><input id="newRuleLife" type="number" min="1" step="1"></div>
+     <div class="field"><label for="newRulePeriodCap">سقف الفترة (اختياري)</label><input id="newRulePeriodCap" type="number" min="1" step="1"></div>
+     <div class="field"><label for="newRulePeriodSeconds">طول الفترة بالثواني</label><input id="newRulePeriodSeconds" type="number" min="60" step="1" placeholder="86400"></div>
+     <div class="field"><label><input id="newRuleReview" type="checkbox" checked> تتطلب مراجعة قبل الإصدار</label><small>الإعداد الافتراضي آمن ويمنع الإصدار الآلي حتى الاعتماد.</small></div>
+     <div class="field"><label><input id="newRuleEnabled" type="checkbox"> تفعيل القاعدة</label><small>لا تفعّلها قبل ربط مصدر موثوق ومراجعة حدود الميزانية.</small></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="createRuleBtn" type="button">حفظ قاعدة الاكتساب</button></div>
+   </div>
    <div class="rules">
     <div class="rule"><div><b>الإجراءات الموثقة</b><small>استحقاقات ناتجة عن إجراء تم التحقق منه من مصدر معتمد.</small></div><input type="number" min="0" placeholder="عدد Credits" disabled></div>
     <div class="rule"><div><b>الإحالات والدعوات</b><small>مكافآت الإحالة بعد تحقق شروط الإحالة ومنع التكرار.</small></div><input type="number" min="0" placeholder="عدد Credits" disabled></div>
@@ -85,9 +116,7 @@ button,input{font:inherit}.layout{min-height:100vh;display:grid;grid-template-co
  "use strict";
  const API_URL="https://alygqabirvtmjhofhkqi.supabase.co/functions/v1/aqx-credits-admin-api";
  const API_KEY="sb_publishable_lqAmkEfjP2b-CDLIOJ3zxg_7RMdVttF";
- const $=id=>document.getElementById(id);
- const fmt=n=>new Intl.NumberFormat("en-US").format(Number(n||0));
- const esc=s=>String(s??"");
+ const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat("en-US").format(Number(n||0));
  const buttons=[...document.querySelectorAll("[data-section]")];
  function show(name){buttons.forEach(b=>b.classList.toggle("active",b.dataset.section===name));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="section-"+name));}
  buttons.forEach(b=>b.addEventListener("click",()=>show(b.dataset.section)));
@@ -101,101 +130,81 @@ button,input{font:inherit}.layout{min-height:100vh;display:grid;grid-template-co
   if(!res.ok||out.ok!==true)throw new Error(out.error==="ADMIN_SESSION_INVALID"?"جلسة الإدارة غير صالحة؛ أعد تسجيل الدخول.":out.error==="ORIGIN_DENIED"?"مصدر الصفحة غير مسموح به.":out.details||out.error||"تعذر الاتصال بمحرك النقاط.");
   return out.data;
  }
- function setMetric(id,value){const el=$(id);el.textContent=value;el.classList.remove("empty");}
+ function metric(id,value){const el=$(id);el.textContent=value;el.classList.remove("empty");}
  function renderRecent(rows){
-  const host=document.querySelector("#section-overview .table-empty");
-  if(!host)return;
-  host.replaceChildren();
+  const host=document.querySelector("#section-overview .table-empty");if(!host)return;host.replaceChildren();
   if(!rows?.length){host.textContent="لا توجد عمليات مسجلة حتى الآن.";return;}
-  const table=document.createElement("div");table.style.display="grid";table.style.gap="8px";
-  rows.forEach(row=>{
-   const item=document.createElement("div");item.style.cssText="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #edf0f5;text-align:right";
-   const left=document.createElement("span");left.textContent=esc(row.description||row.operation_type||"عملية نقاط");
-   const right=document.createElement("small");right.style.color="#8994a6";right.textContent=esc(row.status||"")+" · "+new Date(row.created_at).toLocaleString("ar-EG");
-   item.append(left,right);table.append(item);
-  });host.append(table);
+  const list=document.createElement("div");list.style.display="grid";list.style.gap="8px";
+  rows.forEach(r=>{const item=document.createElement("div");item.style.cssText="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #edf0f5;text-align:right";const a=document.createElement("span"),b=document.createElement("small");a.textContent=r.description||r.operation_type||"عملية نقاط";b.style.color="#8994a6";b.textContent=(r.status||"")+" · "+new Date(r.created_at).toLocaleString("ar-EG");item.append(a,b);list.append(item);});host.append(list);
  }
- function renderOverview(data){
-  const m=data.metrics||{},c=data.config||{};
-  setMetric("accountsTotal",fmt(m.accounts));
-  setMetric("creditsTotal",fmt(m.credits_balance));
-  setMetric("issuedTotal",fmt(m.issued_credits));
-  setMetric("claimsTotal",fmt(m.claims_pending)+" معلّق");
-  $("rateSummary").textContent=fmt(c.credits_per_usd||10000)+" Credits / USD";
-  $("activeRules").textContent=fmt(m.active_rules);
-  $("activeBudgets").textContent=fmt(m.active_budgets);
-  $("redemptions").textContent=fmt(m.redemptions);
-  $("updatedAt").textContent=new Date().toLocaleString("ar-EG");
-  renderRecent(data.recent||[]);
-  const chart=document.querySelector(".chart-area");
-  if(chart){chart.textContent=(data.recent||[]).length?"تم تحميل سجل العمليات.":"لا توجد حركة إصدار مسجلة حتى الآن.";}
+ function renderOverview(d){
+  const m=d.metrics||{},c=d.config||{};
+  metric("accountsTotal",fmt(m.accounts));metric("creditsTotal",fmt(m.credits_balance));metric("issuedTotal",fmt(m.issued_credits));metric("claimsTotal",fmt(m.claims_pending)+" معلّق");
+  $("rateSummary").textContent=fmt(c.credits_per_usd||10000)+" Credits / USD";$("activeRules").textContent=fmt(m.active_rules);$("activeBudgets").textContent=fmt(m.active_budgets);$("redemptions").textContent=fmt(m.redemptions);
+  $("updatedAt").textContent=new Date().toLocaleString("ar-EG");renderRecent(d.recent||[]);
+  const chart=document.querySelector(".chart-area");if(chart)chart.textContent=(d.recent||[]).length?"تم تحميل سجل العمليات.":"لا توجد حركة إصدار مسجلة حتى الآن.";
+ }
+ let currentBudgets=[];
+ function renderBudgets(budgets){
+  currentBudgets=budgets||[];const host=$("budgetList");host.replaceChildren();
+  const select=$("newRuleBudget");select.replaceChildren();const opt=document.createElement("option");opt.value="";opt.textContent="اختر ميزانية إصدار";select.append(opt);
+  currentBudgets.filter(b=>b.budget_type==="issuance").forEach(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=b.budget_code+" · "+fmt(b.cap_credits)+" Credits";select.append(o);});
+  if(!currentBudgets.length){const empty=document.createElement("div");empty.className="table-empty";empty.textContent="لا توجد ميزانيات حتى الآن. أنشئ ميزانية قبل إضافة قواعد اكتساب.";host.append(empty);return;}
+  currentBudgets.forEach(b=>{
+   const card=document.createElement("div");card.className="rule";card.style.gridTemplateColumns="minmax(0,1fr)";
+   const title=document.createElement("b");title.textContent=b.budget_code+" · "+(b.budget_type==="issuance"?"إصدار Credits":"المكافآت");
+   const desc=document.createElement("small");desc.textContent="المستهلك: "+fmt(b.consumed_credits)+" · المحجوز: "+fmt(b.reserved_credits)+" · المتاح: "+fmt(Number(b.cap_credits)-Number(b.consumed_credits)-Number(b.reserved_credits));
+   const cap=document.createElement("input");cap.type="number";cap.min=String(Number(b.consumed_credits)+Number(b.reserved_credits));cap.value=b.cap_credits;cap.style.cssText="max-width:220px;border:1px solid #e2e7ef;border-radius:9px;padding:9px;margin-top:9px";
+   const active=document.createElement("input");active.type="checkbox";active.checked=!!b.active;
+   const label=document.createElement("label");label.style.cssText="display:block;font-size:11px;color:#68768d;margin-top:8px";label.append(active,document.createTextNode(" ميزانية مفعّلة"));
+   const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="حفظ الميزانية";save.style.marginTop="9px";
+   save.onclick=async()=>{save.disabled=true;try{await api("update_budget",{budget_id:b.id,cap_credits:Number(cap.value),active:active.checked,starts_at:b.starts_at,ends_at:b.ends_at,metadata:b.metadata||{}});setStatus("تم تحديث الميزانية",true);await loadPolicy();await loadOverview();}catch(e){alert(e.message);save.disabled=false;}};
+   card.append(title,desc,cap,label,save);host.append(card);
+  });
  }
  function renderRules(rules){
   const host=document.querySelector(".rules");host.replaceChildren();
-  if(!rules?.length){const empty=document.createElement("div");empty.className="table-empty";empty.textContent="لا توجد قواعد اكتساب مسجلة بعد. لم يتم إنشاء أو تفعيل أي قاعدة تلقائيًا.";host.append(empty);return;}
-  rules.forEach(rule=>{
+  if(!rules?.length){const empty=document.createElement("div");empty.className="table-empty";empty.textContent="لا توجد قواعد اكتساب مسجلة بعد. أضف قاعدة بعد إنشاء ميزانية إصدار.";host.append(empty);return;}
+  rules.forEach(r=>{
    const card=document.createElement("div");card.className="rule";card.style.gridTemplateColumns="minmax(0,1fr)";
-   const heading=document.createElement("div");
-   const name=document.createElement("b");name.textContent=rule.rule_code+" · "+rule.trigger_type;
-   const desc=document.createElement("small");desc.textContent="حد الحدث: "+fmt(rule.max_per_event)+" · مراجعة مطلوبة: "+(rule.requires_review?"نعم":"لا")+" · "+(rule.enabled?"مفعّلة":"متوقفة");
-   heading.append(name,desc);
+   const title=document.createElement("b");title.textContent=r.rule_code+" · "+r.trigger_type;
+   const desc=document.createElement("small");desc.textContent="الميزانية: "+(currentBudgets.find(b=>b.id===r.budget_id)?.budget_code||"غير معروفة");
    const fields=document.createElement("div");fields.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-top:10px";
-   const makeField=(label,type,value)=>{
-    const wrap=document.createElement("label");wrap.style.cssText="display:grid;gap:5px;font-size:10px;color:#68768d";
-    const title=document.createElement("span");title.textContent=label;
-    const input=document.createElement("input");input.type=type;input.value=value??"";input.style.cssText="min-width:0;border:1px solid #e2e7ef;border-radius:9px;padding:9px;background:#fbfcfe";
-    wrap.append(title,input);fields.append(wrap);return input;
-   };
-   const award=makeField("Credits لكل استحقاق","number",rule.award_credits);
-   const max=makeField("الحد الأقصى لكل حدث","number",rule.max_per_event);
-   const life=makeField("سقف الحساب مدى الحياة","number",rule.account_lifetime_cap??"");
-   const period=makeField("سقف الفترة","number",rule.account_period_cap??"");
-   const seconds=makeField("طول الفترة بالثواني","number",rule.period_seconds??"");
+   const field=(label,value)=>{const wrap=document.createElement("label");wrap.style.cssText="display:grid;gap:5px;font-size:10px;color:#68768d";const t=document.createElement("span");t.textContent=label;const i=document.createElement("input");i.type="number";i.min="1";i.value=value??"";i.style.cssText="min-width:0;border:1px solid #e2e7ef;border-radius:9px;padding:9px;background:#fbfcfe";wrap.append(t,i);fields.append(wrap);return i;};
+   const award=field("Credits لكل استحقاق",r.award_credits),max=field("الحد الأقصى لكل حدث",r.max_per_event),life=field("سقف الحساب مدى الحياة",r.account_lifetime_cap),periodCap=field("سقف الفترة",r.account_period_cap),period=field("طول الفترة بالثواني",r.period_seconds);
    const toggles=document.createElement("div");toggles.style.cssText="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#68768d";
-   const review=document.createElement("input");review.type="checkbox";review.checked=!!rule.requires_review;
-   const enabled=document.createElement("input");enabled.type="checkbox";enabled.checked=!!rule.enabled;
+   const review=document.createElement("input");review.type="checkbox";review.checked=!!r.requires_review;const enabled=document.createElement("input");enabled.type="checkbox";enabled.checked=!!r.enabled;
    const rl=document.createElement("label"),el=document.createElement("label");rl.append(review,document.createTextNode(" تتطلب مراجعة"));el.append(enabled,document.createTextNode(" مفعّلة"));toggles.append(rl,el);
    const save=document.createElement("button");save.type="button";save.className="btn primary";save.textContent="حفظ القاعدة";save.style.marginTop="10px";
-   save.addEventListener("click",async()=>{
-    save.disabled=true;save.textContent="جارٍ الحفظ…";
-    try{
-     await api("save_rule",{rule_code:rule.rule_code,trigger_type:rule.trigger_type,budget_id:rule.budget_id||null,award_credits:Number(award.value),max_per_event:Number(max.value),account_lifetime_cap:life.value?Number(life.value):null,account_period_cap:period.value?Number(period.value):null,period_seconds:seconds.value?Number(seconds.value):null,requires_review:review.checked,enabled:enabled.checked,metadata:rule.metadata||{}});
-     setStatus("تم حفظ قاعدة الاكتساب",true);await loadPolicy();await loadOverview();
-    }catch(e){alert(e.message);save.disabled=false;save.textContent="حفظ القاعدة";}
-   });
-   card.append(heading,fields,toggles,save);host.append(card);
+   save.onclick=async()=>{save.disabled=true;try{await api("save_rule",{rule_code:r.rule_code,trigger_type:r.trigger_type,budget_id:r.budget_id,award_credits:Number(award.value),max_per_event:Number(max.value),account_lifetime_cap:life.value?Number(life.value):null,account_period_cap:periodCap.value?Number(periodCap.value):null,period_seconds:period.value?Number(period.value):null,requires_review:review.checked,enabled:enabled.checked,metadata:r.metadata||{}});setStatus("تم حفظ قاعدة الاكتساب",true);await loadPolicy();await loadOverview();}catch(e){alert(e.message);save.disabled=false;}};
+   card.append(title,desc,fields,toggles,save);host.append(card);
   });
  }
- async function loadOverview(){const data=await api("overview");renderOverview(data);}
+ async function loadOverview(){renderOverview(await api("overview"));}
  async function loadPolicy(){
-  const data=await api("policy"),config=data.config||{};
-  $("currentRate").textContent=fmt(config.credits_per_usd||10000)+" Credits";
-  $("creditsPerUsd").value=config.credits_per_usd||10000;
-  $("creditsPerUsd").disabled=false;
-  const rateSave=document.querySelector("#section-policy .actions button");
-  rateSave.disabled=false;rateSave.textContent="حفظ القيمة المرجعية";
-  rateSave.onclick=async()=>{
-   const value=Number($("creditsPerUsd").value);
-   if(!Number.isSafeInteger(value)||value<1){alert("أدخل عدد Credits صحيحًا أكبر من صفر.");return;}
-   rateSave.disabled=true;rateSave.textContent="جارٍ الحفظ…";
-   try{await api("save_rate",{credits_per_usd:value});setStatus("تم تحديث القيمة المرجعية",true);await loadPolicy();await loadOverview();}
-   catch(e){alert(e.message);rateSave.disabled=false;rateSave.textContent="حفظ القيمة المرجعية";}
-  };
-  renderRules(data.rules||[]);
+  const d=await api("policy"),c=d.config||{};$("currentRate").textContent=fmt(c.credits_per_usd||10000)+" Credits";$("creditsPerUsd").value=c.credits_per_usd||10000;$("creditsPerUsd").disabled=true;
+  const rateSave=document.querySelector("#section-policy .actions button");rateSave.disabled=true;rateSave.textContent="تغيير القيمة متوقف لحماية توافق المحرك الحالي";
+  const info=document.querySelector("#section-policy .info");if(info)info.textContent="رصيد Credits غير قابل للسحب النقدي المباشر. القيمة مرجع داخلي. تغيير سعر التحويل متوقف حاليًا لأن دالة التحويل القديمة تستخدم 10,000 بصورة ثابتة؛ ولن نغيرها أو نسمح بقيمة متعارضة دون ترقية محرك معتمدة.";
+  renderBudgets(d.budgets||[]);renderRules(d.rules||[]);
  }
+ $("createBudgetBtn").onclick=async()=>{
+  const code=$("budgetCode").value.trim(),type=$("budgetType").value,cap=Number($("budgetCap").value);
+  if(code.length<2||!Number.isSafeInteger(cap)||cap<1){alert("أدخل رمز ميزانية صحيحًا وسقفًا موجبًا.");return;}
+  const btn=$("createBudgetBtn");btn.disabled=true;
+  try{await api("create_budget",{budget_code:code,budget_type:type,cap_credits:cap,starts_at:$("budgetStart").value?new Date($("budgetStart").value).toISOString():null,ends_at:$("budgetEnd").value?new Date($("budgetEnd").value).toISOString():null,active:$("budgetActive").checked,metadata:{created_from:"aqx_credits_control"}});$("budgetCode").value="";$("budgetCap").value="";$("budgetActive").checked=false;setStatus("تم إنشاء الميزانية",true);await loadPolicy();await loadOverview();}
+  catch(e){alert(e.message);}finally{btn.disabled=false;}
+ };
+ $("createRuleBtn").onclick=async()=>{
+  const code=$("newRuleCode").value.trim(),budget=$("newRuleBudget").value,award=Number($("newRuleAward").value),max=Number($("newRuleMax").value);
+  if(code.length<2||!budget||!Number.isSafeInteger(award)||award<1||!Number.isSafeInteger(max)||max<award){alert("أكمل رمز القاعدة والميزانية وقيم Credits صحيحة؛ يجب ألا يقل الحد الأقصى عن قيمة الاستحقاق.");return;}
+  if($("newRulePeriodCap").value&&!$("newRulePeriodSeconds").value){alert("حدد طول الفترة بالثواني عند استخدام سقف الفترة.");return;}
+  const btn=$("createRuleBtn");btn.disabled=true;
+  try{await api("save_rule",{rule_code:code,trigger_type:$("newRuleType").value,budget_id:budget,award_credits:award,max_per_event:max,account_lifetime_cap:$("newRuleLife").value?Number($("newRuleLife").value):null,account_period_cap:$("newRulePeriodCap").value?Number($("newRulePeriodCap").value):null,period_seconds:$("newRulePeriodSeconds").value?Number($("newRulePeriodSeconds").value):null,requires_review:$("newRuleReview").checked,enabled:$("newRuleEnabled").checked,metadata:{created_from:"aqx_credits_control"}});$("newRuleCode").value="";setStatus("تم حفظ قاعدة الاكتساب",true);await loadPolicy();await loadOverview();}
+  catch(e){alert(e.message);}finally{btn.disabled=false;}
+ };
  async function start(){
-  try{
-   await window.AQX_PAGE_SESSION_READY;
-   if(!window.AQXAdmin)throw new Error("نظام جلسة الإدارة غير متاح.");
-   setStatus("التحقق من جلسة الإدارة…");
-   await loadOverview();
-   await loadPolicy();
-   setStatus("متصل بمحرك AQX Credits · الجلسة موثقة",true);
-  }catch(error){
-   setStatus("تعذر تحميل بيانات المحرك");
-   const note=document.querySelector("#section-overview .table-empty");
-   if(note)note.textContent=error.message||"تعذر تحميل البيانات.";
-  }
+  try{await window.AQX_PAGE_SESSION_READY;if(!window.AQXAdmin)throw new Error("نظام جلسة الإدارة غير متاح.");setStatus("التحقق من جلسة الإدارة…");await loadOverview();await loadPolicy();setStatus("متصل بمحرك AQX Credits · الجلسة موثقة",true);}
+  catch(e){setStatus("تعذر تحميل بيانات المحرك");const note=document.querySelector("#section-overview .table-empty");if(note)note.textContent=e.message||"تعذر تحميل البيانات.";}
  }
  start();
 })();
