@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>AQX | إضافة مصدر للزحف</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="aqx-admin-session.js"></script><script src="aqx-admin-page-guard.js"></script>
+<style>
+:root{color-scheme:light;--ink:#26334a;--muted:#78859a;--line:#e7ebf2;--purple:#7561bb;--paper:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f6f8fc;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:950;letter-spacing:2px;font-size:22px;color:#6655a8}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#98a2b4}
+.actions{display:flex;gap:8px}.actions a,.actions button{border:1px solid var(--line);background:#fff;color:#47536a;border-radius:11px;padding:10px 14px;font:700 12px system-ui;text-decoration:none;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:32px clamp(14px,3vw,34px) 60px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#8879bd;font-weight:850}h1{font-size:clamp(25px,4vw,34px);margin:7px 0}.intro{color:var(--muted);font-size:14px;margin:0 0 24px;line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;align-items:center;gap:10px;color:#66738a;font-size:12px;font-weight:750}.step b{width:28px;height:28px;border-radius:9px;background:#f0edfa;color:#6957ad;display:grid;place-items:center}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 10px 30px #26365308;margin-bottom:17px}.panel h2{font-size:17px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:800;color:#536078}input,select,textarea{width:100%;border:1px solid #e0e5ee;border-radius:11px;padding:12px 13px;background:#fff;color:#33415a;font:13px system-ui;outline:none}input:focus,select:focus,textarea:focus{border-color:#9b8bd0;box-shadow:0 0 0 3px #7561bb12}textarea{min-height:82px;resize:vertical}.muted{font-size:11px;color:#929bad}
+.actions-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}.primary{border:0;border-radius:12px;padding:13px 21px;background:linear-gradient(135deg,#7662bd,#8b78cd);color:#fff;font:800 13px system-ui;cursor:pointer;box-shadow:0 8px 18px #7561bb30}.primary:disabled{opacity:.55;cursor:wait}
+.notice{display:none;padding:12px 14px;border-radius:11px;margin:0 0 16px;font-size:13px;line-height:1.7}.notice.show{display:block}.notice.error{background:#fff1f1;color:#a83b48;border:1px solid #f4d6d9}.notice.success{background:#effaf5;color:#267b58;border:1px solid #d2efdf}
+.result{display:none}.result.show{display:block}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.source-id{font:12px ui-monospace,monospace;color:#66738a;direction:ltr;word-break:break-all}.codebox{background:#172033;color:#e5eaf5;border-radius:13px;padding:16px;overflow:auto;direction:ltr;text-align:left;font:12px/1.8 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;margin:14px 0}.copy{border:1px solid #ded8f0;background:#f7f5fc;color:#6655a8;border-radius:10px;padding:10px 13px;font:750 12px system-ui;cursor:pointer}.warning{font-size:12px;color:#7b879a;line-height:1.8;margin:10px 0 0}.statusline{display:flex;align-items:center;gap:8px;color:#398263;font-size:12px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:#35b981}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.field.full{grid-column:auto}header{height:62px}.actions a,.actions button{padding:9px 10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AQX<small>LINKS & CRAWLER ADMIN</small></div><div class="actions"><a href="aqx-links-admin.html">مركز الزحف</a><a href="aqx-central-dashboard.html">لوحة التحكم</a><button id="logout" type="button">خروج</button></div></header>
+<main>
+<span class="eyebrow">AQX GLOBAL DISCOVERY</span>
+<h1>إضافة مدونة أو موقع أو منصة للزحف</h1>
+<p class="intro">سجّل مصدر المحتوى مرة واحدة. سيُضاف إلى دليل المواقع، ويُسجّل مصدر خريطة الموقع، وتُنشأ مهمة زحف أولية تلقائيًا.</p>
+<div class="steps"><div class="step"><b>1</b> بيانات المصدر</div><div class="step"><b>2</b> تسجيل المصدر وجدولة الزحف</div><div class="step"><b>3</b> إصدار كود تعريف Sitemap</div></div>
+<div id="notice" class="notice" role="status"></div>
+<section class="panel">
+<h2>بيانات الموقع أو المنصة</h2><p class="hint">اكتب رابط الموقع الأساسي، وليس رابط مقال منفرد. الحقول التي تختلف حسب المنصة يمكن تركها فارغة إذا لم تكن متاحة.</p>
+<form id="sourceForm">
+<div class="grid">
+<div class="field"><label for="name">اسم المصدر *</label><input id="name" name="name" required maxlength="160" placeholder="مثال: مدونة AQX"></div>
+<div class="field"><label for="website_type">نوع المصدر *</label><select id="website_type" name="website_type"><option value="blog">مدونة</option><option value="website" selected>موقع إلكتروني</option><option value="platform">منصة / مستودع محتوى</option></select></div>
+<div class="field full"><label for="site_url">الرابط الأساسي للمصدر *</label><input id="site_url" name="site_url" type="url" required placeholder="https://example.com"></div>
+<div class="field"><label for="platform_type">المنصة / التقنية</label><select id="platform_type" name="platform_type"><option value="blogger">Blogger</option><option value="wordpress">WordPress</option><option value="github">GitHub Pages / Repository</option><option value="custom">موقع مخصص</option><option value="other" selected>أخرى / غير محدد</option></select></div>
+<div class="field"><label for="default_language">اللغة الافتراضية</label><select id="default_language" name="default_language"><option value="">غير محدد</option><option value="ar">العربية</option><option value="en">English</option><option value="multi">متعدد اللغات</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select></div>
+<div class="field"><label for="sitemap_url">رابط Sitemap</label><input id="sitemap_url" name="sitemap_url" type="url" placeholder="اتركه فارغًا لاستخدام /sitemap.xml"><span class="muted">لو Blogger أو WordPress لديه رابط خريطة مختلف، اكتبه هنا.</span></div>
+<div class="field"><label for="country_code">رمز الدولة (اختياري)</label><input id="country_code" name="country_code" maxlength="2" placeholder="EG"></div>
+<div class="field full"><label for="description">وصف المصدر</label><textarea id="description" name="description" maxlength="1000" placeholder="نبذة قصيرة عن نوع المحتوى الذي ينشره المصدر"></textarea></div>
+</div>
+<div class="actions-row"><span class="muted">سيتم إنشاء مهمة زحف أولية بعد نجاح التسجيل.</span><button class="primary" id="submitBtn" type="submit">تسجيل المصدر وبدء الزحف ←</button></div>
+</form>
+</section>
+<section class="panel result" id="resultPanel">
+<div class="result-head"><div><div class="statusline"><span class="dot"></span> تم تسجيل المصدر وإنشاء مهمة الزحف</div><h2 style="margin-top:9px">كود تعريف Sitemap</h2></div><button class="copy" id="copyCode" type="button">نسخ الكود</button></div>
+<p class="hint">ضع هذا السطر داخل قسم <b>head</b> في الصفحة الرئيسية للموقع. إنه رابط Sitemap قياسي يساعد أدوات الزحف التي تدعم اكتشاف الخرائط؛ أما AQX فقد سجّل الخريطة وجدول مهمة الزحف بالفعل.</p>
+<div class="source-id" id="sourceId"></div><pre class="codebox" id="embedCode"></pre>
+<p class="warning">ملاحظة: هذا الكود لا يمنح صلاحية وصول خاصة ولا يتجاوز robots.txt أو إعدادات منع الزحف. إذا كان رابط Sitemap غير صحيح، حدّثه من إعدادات مصدر الموقع قبل الاعتماد عليه.</p>
+</section>
+</main>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),API="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-admin-console",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyb2xlIjoiYW5vbiJ9";
+const notice=(msg,type)=>{$("notice").textContent=msg;$("notice").className="notice show "+type};
+async function api(action,payload={}){const {data:{session}}=await window.AQXAdmin.client.auth.getSession();if(!session?.access_token)throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({action,...payload}),cache:"no-store"});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.message||d.error||"تعذر تنفيذ العملية.");return d}
+$("sourceForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("submitBtn");b.disabled=true;b.textContent="جارٍ التسجيل وجدولة الزحف…";$("resultPanel").classList.remove("show");try{const payload=Object.fromEntries(new FormData(e.currentTarget).entries());const d=await api("websites.create",payload);const w=d.data.website;const sitemap=d.data.sitemap_url;const code='<link rel="sitemap" type="application/xml" title="AQX Sitemap" href="'+sitemap.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">';$("sourceId").textContent="AQX SOURCE ID: "+w.id+" · "+w.canonical_domain;$("embedCode").textContent=code;$("resultPanel").classList.add("show");notice("تمت إضافة "+w.name+" إلى قاعدة المصادر، وإضافة Sitemap، وإنشاء مهمة الزحف رقم "+d.data.job_id+".","success");$("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});}catch(err){notice(err.message,"error")}finally{b.disabled=false;b.textContent="تسجيل مصدر آخر وبدء الزحف ←"}});
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText($("embedCode").textContent);$("copyCode").textContent="تم النسخ ✓"}catch{$("copyCode").textContent="انسخ الكود يدويًا"}};
+$("logout").onclick=async()=>{try{await window.AQXAdmin.logout()}catch{await window.AQXAdmin.clear()}location.replace("aqx-admin-login.html")};
+})();
+</script>
+</body></html>
