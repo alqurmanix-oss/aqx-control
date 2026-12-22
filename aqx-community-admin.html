@@ -52,7 +52,7 @@ main{max-width:1500px;margin:auto;padding:30px clamp(16px,4vw,48px) 50px}.eyebro
    <button class="btn primary" id="searchBtn" type="button">بحث</button>
    <button class="btn" id="refreshBtn" type="button">تحديث</button>
   </div>
-  <div class="results-head"><h2>سجل المجتمعات</h2><span id="resultHint">يتم تحميل السجلات على دفعات لتقليل الضغط.</span></div>
+  <div class="results-head"><h2>سجل المجتمعات</h2><button class="btn primary" id="registerLightningBtn" type="button">+ إضافة تحدي البرق</button><span id="resultHint">يتم تحميل السجلات على دفعات لتقليل الضغط.</span></div>
   <div class="table-wrap">
    <table>
     <thead><tr><th>المجتمع</th><th>الرمز</th><th>المنصة</th><th>الحالة</th><th>الحد الأدنى للاستبدال</th><th>رابط المجتمع</th><th>الإجراء</th></tr></thead>
@@ -134,6 +134,23 @@ main{max-width:1500px;margin:auto;padding:30px clamp(16px,4vw,48px) 50px}.eyebro
   }catch(error){setConnection("تعذر الاتصال بمحرك المجتمعات",false);showNotice(error.message||"تعذر تحميل البيانات.","error");}
   finally{busy=false;$("refreshBtn").disabled=false;$("searchBtn").disabled=false;}
  }
+ $("registerLightningBtn").addEventListener("click",async()=>{
+  const btn=$("registerLightningBtn");btn.disabled=true;btn.textContent="جارٍ إضافة تحدي البرق…";
+  try{
+   const result=await api("register_community",{
+    community_code:"lightning",
+    display_name:"تحدي البرق",
+    source_project_ref:"uwsqbpwukkbcmtedamwc",
+    source_function:"aqx-lightning-challenge",
+    source_publishable_key:"sb_publishable_PYvbVR-wbqEVXorD0dc-EA_NQyaeN1_",
+    article_reference:"https://alqurmanix-oss.github.io/-AQX-Content-Lab-TEST/aqx-ask/true-false.html",
+    canonical_origin:"https://alqurmanix-oss.github.io/-AQX-Content-Lab-TEST/aqx-ask/true-false.html"
+   });
+   showNotice("تمت إضافة تحدي البرق إلى سجل المجتمعات. حالته الآن: بانتظار التفعيل.", "ok");
+   await loadPage(true);
+  }catch(error){showNotice(error.message||"تعذرت إضافة تحدي البرق.","error");}
+  finally{btn.disabled=false;btn.textContent="+ إضافة تحدي البرق";}
+ });
  $("searchBtn").addEventListener("click",()=>loadPage(true));
  $("refreshBtn").addEventListener("click",()=>loadPage(true));
  $("nextBtn").addEventListener("click",()=>loadPage(false));
