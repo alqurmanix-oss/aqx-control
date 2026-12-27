@@ -237,19 +237,12 @@ $('back').onclick=()=>{sound(true);if(history.length>1)history.back();else if(do
 // عداد الزيارات مرتبط بسجل الصفحة داخل قاعدة AQX-Global-Core
 (async()=>{
  const endpoint='https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-discount-visitors';
- const makeId=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
- const getId=(key,storage)=>{try{let value=storage.getItem(key);if(!value){value=makeId();storage.setItem(key,value)}return value}catch(e){return makeId()}};
- const visitorId=getId('aqx_discount_visitor_v1',localStorage);
- const sessionId=getId('aqx_discount_session_v1',sessionStorage);
  const number=$('visits'),status=$('visitorStatus');
  const showCount=value=>{number.textContent=Number(value||0).toLocaleString('en-US')};
  async function refresh(){
   try{const response=await fetch(endpoint,{method:'GET',mode:'cors',cache:'no-store'});if(!response.ok)throw new Error('counter_read_failed');const data=await response.json();showCount(data.total);status.textContent='مباشر · آخر مزامنة '+new Date().toLocaleTimeString('ar-EG')}
   catch(e){status.textContent='تعذر الاتصال مؤقتاً'}
  }
- try{
-  await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor_id:visitorId,session_id:sessionId}),keepalive:true});
- }catch(e){}
  await refresh();
  setInterval(refresh,15000);
 })();
