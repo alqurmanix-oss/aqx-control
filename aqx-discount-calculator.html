@@ -9,13 +9,14 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#5b2be0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob:;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob: https:;frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://googleads.g.doubleclick.net;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net;base-uri 'none';form-action 'none'">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="حاسبة الخصم AQX">
 <meta property="og:description" content="اعرف توفيرك الحقيقي قبل ما تدفع.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%235b2be0'/><text x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffd76a'>%25</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2824609624742379" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة الخصم AQX","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 :root{--v:#5b2be0;--p:#ff3d9a;--c:#00b8d9;--g:#f5b301;--t:#24104f;--grad:linear-gradient(110deg,var(--v),var(--p),var(--g),var(--c),var(--v))}
@@ -59,6 +60,12 @@ nav a:hover{transform:translateX(-6px) scale(1.03);box-shadow:0 8px 26px #ff3d9a
 .gate b{font-size:1.5rem;background:#fff;padding:12px 22px;border-radius:30px;z-index:1;animation:jump 1.3s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes jump{0%{transform:translate(40vw,-30vh) scale(.2)}55%{transform:none}100%{transform:scale(0) rotate(720deg)}}
 .ad{text-align:center;border:3px dashed var(--g);background:linear-gradient(120deg,#fff6d5,#ffe3f2,#e0f7ff)}
+/* لا تُحجز أي مساحة لإعلان أدسنس إلا بعد تأكيد ظهوره */
+.adsense-slot{display:none;width:100%;max-width:100%;min-height:0;margin:0 auto;overflow:hidden;text-align:center;contain:layout style}
+.adsense-slot.is-filled{display:block;margin:4px auto 8px}
+.adsense-slot ins.adsbygoogle{display:block;width:100%;min-height:0}
+.adsense-slot[data-ad-state="unfilled"]{display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important}
+@media(min-width:700px){.adsense-slot{max-width:970px}}
 .ad strong{display:block;font-size:1.7rem;font-weight:900;color:var(--v)}
 #pop{position:fixed;inset:0;z-index:50;background:#3b1b7acc;display:none;place-items:center;padding:20px}
 #pop .card{max-width:420px;width:100%;background:#fff}
@@ -101,6 +108,10 @@ footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0
 
 <main>
  <header><h1>حاسبة الخصم AQX</h1><p style="text-align:center">اعرف توفيرك الحقيقي قبل ما تدفع</p></header>
+
+ <div class="adsense-slot" data-ad-state="pending" aria-label="إعلان أعلى الصفحة">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="8368402887" data-ad-format="auto" data-full-width-responsive="true"></ins>
+ </div>
  <section class="card">
   <div class="grid">
    <label>السعر الأصلي<input id="price" type="number" min="0" value="1000"></label>
@@ -113,6 +124,10 @@ footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0
   </div>
   <div class="row" id="chips"></div>
  </section>
+
+ <div class="adsense-slot" data-ad-state="pending" aria-label="إعلان بين الحاسبة والنتيجة">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="8368402887" data-ad-format="auto" data-full-width-responsive="true"></ins>
+ </div>
  <section class="card result" aria-live="polite">
   <div class="ring" id="ring"><div><span>تدفع</span><b id="final"></b></div></div>
   <p id="info"></p>
@@ -123,6 +138,10 @@ footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0
   <section class="card"><h2>اكتشف نسبة الخصم</h2><label>قبل<input id="a" type="number"></label><label>بعد<input id="b" type="number"></label><p id="rate"></p></section>
   <section class="card"><h2>استرجع السعر الأصلي</h2><label>السعر بعد الخصم<input id="after" type="number"></label><label>نسبة الخصم %<input id="pc" type="number"></label><p id="orig"></p></section>
   <section class="card"><h2>عرض اشترِ وخذ مجاناً</h2><label>تشتري<input id="buy" type="number" value="2"></label><label>تأخذ مجاناً<input id="free" type="number" value="1"></label><p id="bogo"></p></section>
+ </div>
+
+ <div class="adsense-slot" data-ad-state="pending" aria-label="إعلان بين الأدوات وسجل النتائج">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="8368402887" data-ad-format="auto" data-full-width-responsive="true"></ins>
  </div>
  <section class="card"><h2>سجل نتائجك (اضغط حفظ للمقارنة)</h2><ol id="hist" style="padding-inline-start:22px"></ol><div class="row"><button id="clear">مسح السجل</button></div></section>
  <section class="card"><h2>أسئلة شائعة</h2>
@@ -220,6 +239,26 @@ $('back').onclick=()=>{sound(true);if(history.length>1)history.back();else if(do
  setInterval(refresh,15000);
 })();
 
+// تفعيل وحدات أدسنس ومراقبة حالتها: المساحة لا تظهر إلا عند وجود إعلان فعلي.
+(function(){
+ const slots=[...document.querySelectorAll('.adsense-slot')];
+ const reveal=slot=>{
+  const ins=slot.querySelector('ins.adsbygoogle');
+  const state=ins&&ins.getAttribute('data-ad-status');
+  if(state==='filled'){slot.dataset.adState='filled';slot.classList.add('is-filled')}
+  else if(state==='unfilled'){slot.dataset.adState='unfilled';slot.classList.remove('is-filled')}
+ };
+ const observer=new MutationObserver(records=>{
+  for(const record of records){const slot=record.target.closest('.adsense-slot');if(slot)reveal(slot)}
+ });
+ slots.forEach(slot=>{
+  const ins=slot.querySelector('ins.adsbygoogle');
+  if(!ins)return;
+  observer.observe(ins,{attributes:true,attributeFilter:['data-ad-status']});
+  try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+  reveal(slot);
+ });
+})();
 function popup(){let seen;try{seen=sessionStorage.getItem('aqxAd');sessionStorage.setItem('aqxAd','1')}catch(e){}if(seen)return;
  const p=$('pop'),rest=document.querySelectorAll('main,footer,aside,#menuBtn,.fab');menu(false);p.style.display='grid';rest.forEach(e=>e.inert=true);p.firstChild.focus();
  setTimeout(()=>{p.style.display='none';rest.forEach(e=>e.inert=false)},10000)}
