@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#5b2be0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob: https:;frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://bicea.org https://*.bicea.org;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob: https:;frame-src https:;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co https:;base-uri 'none';form-action 'none'">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="حاسبة الخصم AQX">
 <meta property="og:description" content="اعرف توفيرك الحقيقي قبل ما تدفع.">
@@ -67,10 +67,16 @@ nav a:hover{transform:translateX(-6px) scale(1.03);box-shadow:0 8px 26px #ff3d9a
 .adsense-slot[data-ad-state="unfilled"]{visibility:hidden!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important;overflow:hidden!important}
 @media(min-width:700px){.adsense-slot{max-width:970px}}
 .ad strong{display:block;font-size:1.7rem;font-weight:900;color:var(--v)}
-#pop{position:fixed;inset:0;z-index:50;background:#3b1b7acc;display:none;place-items:center;padding:20px}
-#pop .card{max-width:420px;width:100%;background:#fff}
-.bar{height:10px;border-radius:9px;background:#eee;margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grad);animation:fill 10s linear both}
-@keyframes fill{from{width:0}to{width:100%}}
+#pop{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 15% 10%,#ff7ac6aa,transparent 35%),radial-gradient(circle at 90% 85%,#25c9eaaa,transparent 38%),#24104feF;display:none;place-items:center;padding:18px;backdrop-filter:blur(12px)}
+#pop .bicea-popup-card{position:relative;max-width:440px;width:100%;padding:22px 16px 18px;text-align:center;border:2px solid #fff;border-radius:30px;background:linear-gradient(145deg,#fff,#f5edff 55%,#fff0f7);box-shadow:0 28px 90px #10052d88;overflow:hidden}
+.bicea-popup-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--grad);background-size:300%;animation:flow 7s linear infinite}
+.bicea-popup-title{font-size:1.25rem;font-weight:900;color:var(--v);margin:3px 0 5px}
+.bicea-popup-sub{font-size:.82rem;color:#76658f;margin-bottom:13px}
+.bicea-popup-ad{width:min(300px,100%);height:250px;margin:0 auto;display:grid;place-items:center;border-radius:17px;background:#fff;overflow:hidden}
+.bicea-popup-ad iframe{max-width:100%;border:0}
+.bar{height:9px;border-radius:9px;background:#e7def5;margin:17px 2px 0;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--grad);transform-origin:right;animation:fill 10s linear both}
+body.popup-open{overflow:hidden}
+@keyframes fill{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 #toast{position:fixed;bottom:18px;right:50%;translate:50% 160%;visibility:hidden;z-index:55;background:#fff;border:2px solid var(--g);border-radius:40px;padding:10px 22px;font-weight:700;width:max-content;max-width:90vw;box-shadow:0 10px 30px #5b2be044;transition:.5s}
 #toast.on{translate:50% 0;visibility:visible}
 .fab{position:fixed;bottom:80px;width:54px;height:54px;border-radius:50%;z-index:15;font-size:1.5rem;padding:0}
@@ -133,6 +139,15 @@ footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0
   <p id="info"></p>
   <div class="row"><button id="share">مشاركة</button><button id="copy">نسخ</button><button id="down">تنزيل صورة</button><button id="save">حفظ</button></div>
  </section>
+
+ <section class="bicea-feature" aria-label="إعلان مميز">
+  <div class="bicea-feature-head"><span>مساحة إعلانية مميزة</span><small>إعلان AQX</small></div>
+  <div class="bicea-ad-frame">
+   <script>window.atOptions={'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{}};</script>
+   <script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+  </div>
+ </section>
+
  <aside class="card ad"><strong>أعلن لدينا</strong><p>مساحتك الملكية أمام المتسوقين</p><div class="row"><a class="btn" href="https://alqurmanix.com" target="_blank" rel="noopener">احجز المساحة</a></div></aside>
  <div class="grid">
   <section class="card"><h2>اكتشف نسبة الخصم</h2><label>قبل<input id="a" type="number"></label><label>بعد<input id="b" type="number"></label><p id="rate"></p></section>
@@ -160,7 +175,7 @@ footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0
 <button class="fab" id="back" aria-label="رجوع للصفحة السابقة">↩</button>
 <div id="toast" role="status"></div>
 <div class="gate" id="gate"><i style="--s:90vmin"></i><i style="--s:65vmin;animation-direction:reverse"></i><i style="--s:42vmin"></i><b id="go"></b></div>
-<div id="pop" role="dialog" aria-modal="true" aria-label="إعلان"><div class="card ad" tabindex="-1"><strong>✨ أعلن لدينا ✨</strong><p>إعلانك هنا يراه كل زائر في أول لحظة</p><div class="bar"><i></i></div></div></div>
+<div id="pop" role="dialog" aria-modal="true" aria-label="إعلان"><div class="bicea-popup-card" tabindex="-1"><div class="bicea-popup-title">✨ مساحة إعلانية مميزة ✨</div><p class="bicea-popup-sub">يسعدنا وجودك في عالم AQX</p><div class="bicea-popup-ad" id="biceaPopupAd"></div><div class="bar" aria-label="ينتهي الإعلان تلقائياً بعد عشر ثوانٍ"><i></i></div></div></div>
 
 <script>
 "use strict";
@@ -260,8 +275,16 @@ $('back').onclick=()=>{sound(true);if(history.length>1)history.back();else if(do
  });
 })();
 function popup(){let seen;try{seen=sessionStorage.getItem('aqxAd');sessionStorage.setItem('aqxAd','1')}catch(e){}if(seen)return;
- const p=$('pop'),rest=document.querySelectorAll('main,footer,aside,#menuBtn,.fab');menu(false);p.style.display='grid';rest.forEach(e=>e.inert=true);p.firstChild.focus();
- setTimeout(()=>{p.style.display='none';rest.forEach(e=>e.inert=false)},10000)}
+ const p=$('pop'),rest=document.querySelectorAll('main,footer,aside,#menuBtn,.fab');
+ menu(false);p.style.display='grid';document.body.classList.add('popup-open');rest.forEach(e=>e.inert=true);p.querySelector('.bicea-popup-card').focus();
+ // تحميل نسخة النافذة عند فتحها حتى يتعرف مزود الإعلان على موضع iframe الصحيح.
+ const host=$('biceaPopupAd');
+ if(!host.dataset.loaded){
+  host.dataset.loaded='1';
+  window.atOptions={'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{}};
+  const script=document.createElement('script');script.src='https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c';script.setAttribute('data-cfasync','false');host.appendChild(script);
+ }
+ setTimeout(()=>{p.style.display='none';document.body.classList.remove('popup-open');rest.forEach(e=>e.inert=false)},10000)}
 setTimeout(popup,4000);
 setTimeout(()=>toast('📣 مساحتك الإعلانية هنا: أعلن لدينا'),18000);
 calc();hist();
