@@ -126,7 +126,7 @@
   const URLS_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE";
   let urlCache=null,urlCacheAt=0,urlLoadPromise=null,searchTimer=null;
   const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const normalizeText=v=>String(v??"").normalize("NFKC").replace(/[\\u064B-\\u065F\\u0670]/g,"").replace(/[أإآ]/g,"ا").toLocaleLowerCase("ar");
+  const normalizeText=v=>String(v??"").normalize("NFKC").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا").toLocaleLowerCase("ar");
   function decodedUrl(v){try{return decodeURIComponent(String(v||""))}catch{return String(v||"")}}
   async function loadUrlCatalog(){
     if(urlCache&&Date.now()-urlCacheAt<30000)return urlCache;
