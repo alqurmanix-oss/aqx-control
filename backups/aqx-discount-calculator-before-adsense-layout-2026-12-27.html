@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة الخصم AQX | احسب السعر بعد الخصم والتوفير فوراً</title>
+<meta name="description" content="حاسبة خصم عربية مجانية: السعر بعد الخصم، الخصم الإضافي، الضريبة، نسبة التخفيض، السعر الأصلي ومقارنة العروض، مع مشاركة ونسخ وتنزيل النتيجة.">
+<meta name="keywords" content="حاسبة الخصم, حساب نسبة الخصم, السعر بعد الخصم, حاسبة التخفيضات, AQX">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#5b2be0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob:;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co;base-uri 'none';form-action 'none'">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة الخصم AQX">
+<meta property="og:description" content="اعرف توفيرك الحقيقي قبل ما تدفع.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%235b2be0'/><text x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffd76a'>%25</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة الخصم AQX","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--v:#5b2be0;--p:#ff3d9a;--c:#00b8d9;--g:#f5b301;--t:#24104f;--grad:linear-gradient(110deg,var(--v),var(--p),var(--g),var(--c),var(--v))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;color:var(--t);min-height:100vh;overflow-x:hidden;background:radial-gradient(at 0 0,#ffd6ec,transparent 45%),radial-gradient(at 100% 15%,#cfeaff,transparent 45%),radial-gradient(at 50% 100%,#ffe9ad,transparent 50%),#fbf8ff;background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}button,.btn{cursor:pointer;border:0;border-radius:14px;padding:10px 16px;font-weight:700;background:var(--grad) 0/300%;color:#fff;text-shadow:0 1px 3px #0006;animation:flow 8s linear infinite;text-decoration:none}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@keyframes flow{to{background-position:300%}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes hue{to{filter:hue-rotate(360deg)}}
+main{max-width:980px;margin:auto;padding:80px 14px 30px;display:grid;gap:18px}
+.card{background:#ffffffc9;border:2px solid #fff;border-radius:28px;padding:20px;box-shadow:0 20px 50px #5b2be022;backdrop-filter:blur(12px)}
+h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:900;text-align:center;background:var(--grad) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite;line-height:1.5}
+h2{font-size:1.2rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label{font-weight:700;font-size:.9rem;display:block}
+input,select{width:100%;padding:11px;border-radius:14px;border:2px solid #e4d8ff;background:#fff;margin-top:4px}
+input[type=range]{padding:0;accent-color:var(--p)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.result{display:grid;place-items:center;text-align:center;gap:8px}
+.ring{width:210px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--p) calc(var(--x,0)*1%),#e9e0ff 0);transition:.4s;box-shadow:0 0 40px #ff3d9a44}
+.ring div{width:170px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-content:center}
+.ring b{font-size:1.9rem;direction:ltr}
+#menuBtn{position:fixed;top:14px;left:14px;width:58px;height:58px;padding:0;border-radius:50%;background:#fff;z-index:20;animation:none;box-shadow:0 8px 24px #5b2be055}
+.orb i,.gate i{position:absolute;border-radius:50%;border:4px solid transparent;border-top-color:var(--v);border-bottom-color:var(--p);animation:spin 2s linear infinite,hue 5s linear infinite}
+.orb{position:absolute;inset:0}.orb i:nth-child(1){inset:4px}.orb i:nth-child(2){inset:12px;animation-direction:reverse}.orb i:nth-child(3){inset:20px}
+#shade{position:fixed;inset:0;background:#3b1b7a55;z-index:30;opacity:0;pointer-events:none;transition:.4s}
+#side{position:fixed;top:0;bottom:0;right:0;width:min(330px,90vw);z-index:31;overflow-y:auto;padding:16px;background:linear-gradient(160deg,#fff,#f3e9ff 40%,#ffe6f3 70%,#e3f8ff);box-shadow:0 0 50px #5b2be066;transform:translateX(-100vw);visibility:hidden;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility .8s}
+.open #side{transform:none;visibility:visible}.open #shade{opacity:1;pointer-events:auto}
+.logo{font:900 3rem Cairo;text-align:center;direction:ltr;letter-spacing:5px;color:#fff;text-shadow:0 0 4px var(--v),0 0 10px var(--v),0 0 22px var(--p),0 0 40px var(--p);animation:hue 8s linear infinite}
+#clock{text-align:center;font-weight:700;font-size:.9rem;margin-bottom:12px}
+.search{position:relative;margin:6px 0 10px;padding:9px}
+.water{position:relative;overflow:hidden;border-radius:30px;background:#e2f8ff}
+.water:before,.water:after{content:"";position:absolute;width:420px;height:420px;left:-60px;top:24px;border-radius:43%;background:#00b8d955;animation:spin 6s linear infinite}
+.water:after{border-radius:39%;background:#5b2be033;animation-duration:9s}
+.water input{position:relative;z-index:1;background:transparent;border:0;margin:0;text-align:center;font-weight:700}
+.snake{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:hue 4s linear infinite}
+#sug{list-style:none}#sug li{padding:8px;background:#fff;border-radius:10px;margin-bottom:4px;cursor:pointer;font-weight:700}
+nav a{display:flex;align-items:center;gap:10px;margin:9px 0;padding:11px 14px;border-radius:18px;background:#fffc;color:var(--t);text-decoration:none;font-weight:700;border:2px solid #fff;box-shadow:0 6px 16px #5b2be022;transition:.3s}
+nav a:hover{transform:translateX(-6px) scale(1.03);box-shadow:0 8px 26px #ff3d9a66}
+.gate{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:radial-gradient(#fff,#d9c6ff 40%,#5b2be0)}
+.gate.on{display:grid}.gate i{width:var(--s);height:var(--s);border-width:10px;top:calc(50% - var(--s)/2);left:calc(50% - var(--s)/2)}
+.gate b{font-size:1.5rem;background:#fff;padding:12px 22px;border-radius:30px;z-index:1;animation:jump 1.3s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes jump{0%{transform:translate(40vw,-30vh) scale(.2)}55%{transform:none}100%{transform:scale(0) rotate(720deg)}}
+.ad{text-align:center;border:3px dashed var(--g);background:linear-gradient(120deg,#fff6d5,#ffe3f2,#e0f7ff)}
+.ad strong{display:block;font-size:1.7rem;font-weight:900;color:var(--v)}
+#pop{position:fixed;inset:0;z-index:50;background:#3b1b7acc;display:none;place-items:center;padding:20px}
+#pop .card{max-width:420px;width:100%;background:#fff}
+.bar{height:10px;border-radius:9px;background:#eee;margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grad);animation:fill 10s linear both}
+@keyframes fill{from{width:0}to{width:100%}}
+#toast{position:fixed;bottom:18px;right:50%;translate:50% 160%;visibility:hidden;z-index:55;background:#fff;border:2px solid var(--g);border-radius:40px;padding:10px 22px;font-weight:700;width:max-content;max-width:90vw;box-shadow:0 10px 30px #5b2be044;transition:.5s}
+#toast.on{translate:50% 0;visibility:visible}
+.fab{position:fixed;bottom:80px;width:54px;height:54px;border-radius:50%;z-index:15;font-size:1.5rem;padding:0}
+#up{left:14px;scale:0;transition:scale .3s,rotate .8s}#up.on{scale:1}#back{right:14px}
+details{border-bottom:1px solid #e4d8ff;padding:8px 0}summary{font-weight:700;cursor:pointer}
+footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0,#eadcff)}
+.visitor-hall{width:min(100%,520px);margin:24px auto 20px;padding:17px 19px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px 13px;text-align:right;background:linear-gradient(135deg,#fff,#f8f5ff);border:1px solid #e6ddf7;border-radius:19px;box-shadow:0 12px 35px #4c328512}
+.visitor-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e8ff,#e5d5ff);color:#7040a8;font-size:25px}
+.visitor-copy strong{display:block;color:#30234a;font-size:15px;margin-bottom:5px}
+.visitor-copy span{display:block;color:#817792;font-size:11px}
+.visitor-number{direction:ltr;text-align:left;font-size:clamp(22px,5vw,29px);font-weight:900;color:#7040a8;font-variant-numeric:tabular-nums}
+.visitor-live{grid-column:2/4;display:flex;align-items:center;gap:7px;color:#817792;font-size:10px}
+.visitor-live i{width:7px;height:7px;border-radius:50%;background:#19ad75;box-shadow:0 0 0 4px #19ad7518;animation:pulseLive 1.8s infinite}
+@keyframes pulseLive{50%{box-shadow:0 0 0 7px #19ad7508;opacity:.65}}
+@media(max-width:420px){.visitor-hall{padding:14px;gap:7px 10px}.visitor-copy span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.bar i{animation-duration:10s!important}}
+</style>
+</head>
+<body>
+<button id="menuBtn" aria-label="فتح القائمة"><span class="orb"><i></i><i></i><i></i></span></button>
+<div id="shade"></div>
+<aside id="side" aria-label="أدوات AQX">
+ <button id="x" aria-label="إغلاق">✕</button>
+ <div class="logo">AQX</div><div id="clock"></div>
+ <div class="search">
+  <div class="water"><input id="q" placeholder="ابحث في AQX" autocomplete="off" aria-label="ابحث في AQX"></div>
+  <svg class="snake" viewBox="0 0 300 66" preserveAspectRatio="none">
+   <path id="way" d="M33 4H267A29 29 0 01267 62H33A29 29 0 0133 4Z" fill="none"/>
+   <path d="M33 4H267A29 29 0 01267 62H33A29 29 0 0133 4Z" pathLength="100" stroke="#12b76a" stroke-width="7" stroke-linecap="round" stroke-dasharray="32 68" fill="none"><animate attributeName="stroke-dashoffset" from="32" to="-68" dur="4s" repeatCount="indefinite"/></path>
+   <g><ellipse rx="8" ry="6" fill="#079455"/><circle cx="3" cy="-2" r="1.6" fill="#fff"/><path d="M8 0h6l3-2m-3 2l3 2" stroke="#e11" fill="none"/><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#way"/></animateMotion></g>
+  </svg>
+ </div>
+ <ul id="sug"></ul><nav id="nav"></nav>
+</aside>
+
+<main>
+ <header><h1>حاسبة الخصم AQX</h1><p style="text-align:center">اعرف توفيرك الحقيقي قبل ما تدفع</p></header>
+ <section class="card">
+  <div class="grid">
+   <label>السعر الأصلي<input id="price" type="number" min="0" value="1000"></label>
+   <label>الخصم %<input id="off" type="number" min="0" max="100" value="25"><input id="range" type="range" max="100" value="25" aria-label="شريط الخصم"></label>
+   <label>خصم إضافي %<input id="extra" type="number" min="0" max="100" value="0"></label>
+   <label>الضريبة %<input id="tax" type="number" min="0" value="0"></label>
+   <label>الكمية<input id="qty" type="number" min="1" value="1"></label>
+   <label>العملة<select id="cur"><option>ج.م</option><option>ر.س</option><option>د.إ</option><option>د.ك</option><option>$</option><option>€</option></select></label>
+   <label>ميزانيتك (اختياري)<input id="budget" type="number" min="0"></label>
+  </div>
+  <div class="row" id="chips"></div>
+ </section>
+ <section class="card result" aria-live="polite">
+  <div class="ring" id="ring"><div><span>تدفع</span><b id="final"></b></div></div>
+  <p id="info"></p>
+  <div class="row"><button id="share">مشاركة</button><button id="copy">نسخ</button><button id="down">تنزيل صورة</button><button id="save">حفظ</button></div>
+ </section>
+ <aside class="card ad"><strong>أعلن لدينا</strong><p>مساحتك الملكية أمام المتسوقين</p><div class="row"><a class="btn" href="https://alqurmanix.com" target="_blank" rel="noopener">احجز المساحة</a></div></aside>
+ <div class="grid">
+  <section class="card"><h2>اكتشف نسبة الخصم</h2><label>قبل<input id="a" type="number"></label><label>بعد<input id="b" type="number"></label><p id="rate"></p></section>
+  <section class="card"><h2>استرجع السعر الأصلي</h2><label>السعر بعد الخصم<input id="after" type="number"></label><label>نسبة الخصم %<input id="pc" type="number"></label><p id="orig"></p></section>
+  <section class="card"><h2>عرض اشترِ وخذ مجاناً</h2><label>تشتري<input id="buy" type="number" value="2"></label><label>تأخذ مجاناً<input id="free" type="number" value="1"></label><p id="bogo"></p></section>
+ </div>
+ <section class="card"><h2>سجل نتائجك (اضغط حفظ للمقارنة)</h2><ol id="hist" style="padding-inline-start:22px"></ol><div class="row"><button id="clear">مسح السجل</button></div></section>
+ <section class="card"><h2>أسئلة شائعة</h2>
+  <details><summary>كيف أحسب السعر بعد الخصم؟</summary>السعر × (100 − نسبة الخصم) ÷ 100.</details>
+  <details><summary>هل خصم 50% ثم 20% يساوي 70%؟</summary>لا، يساوي 60%، لأن الخصم الثاني يُحسب على السعر المخفض.</details>
+ </section>
+</main>
+<footer><div class="logo">AQX</div><p><b>وفّر بذكاء، واشترِ بثقة.</b></p><section class="visitor-hall" aria-label="إحصائيات زوار الصفحة">
+ <div class="visitor-icon" aria-hidden="true">◉</div>
+ <div class="visitor-copy"><strong>نبض الحضور</strong><span>إجمالي زيارات حاسبة الخصم</span></div>
+ <div class="visitor-number" id="visits" aria-live="polite">جارٍ الاتصال…</div>
+ <div class="visitor-live"><i></i><span id="visitorStatus">مزامنة مباشرة</span></div>
+</section><p>© <span id="year"></span> AQX</p></footer>
+
+<button class="fab" id="up" aria-label="للأعلى">↑</button>
+<button class="fab" id="back" aria-label="رجوع للصفحة السابقة">↩</button>
+<div id="toast" role="status"></div>
+<div class="gate" id="gate"><i style="--s:90vmin"></i><i style="--s:65vmin;animation-direction:reverse"></i><i style="--s:42vmin"></i><b id="go"></b></div>
+<div id="pop" role="dialog" aria-modal="true" aria-label="إعلان"><div class="card ad" tabindex="-1"><strong>✨ أعلن لدينا ✨</strong><p>إعلانك هنا يراه كل زائر في أول لحظة</p><div class="bar"><i></i></div></div></div>
+
+<script>
+"use strict";
+if(top!==self)try{top.location=self.location.href}catch(e){document.documentElement.hidden=true}
+const $=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),f=v=>v.toLocaleString('en',{maximumFractionDigits:2});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const B='https://aqx-alqurmani.blogspot.com/2026/12/';
+const links=[['💼','حاسبة الراتب','salary-calculator-aqx'],['🧾','تقسيم الفاتورة','invoice-splitter-aqx'],['📐','محول الوحدات','unit-converter-aqx'],['🌍','الساعة العالمية','world-clock-aqx'],['📅','محول التاريخ','date-converter-aqx'],['🧮','الحاسبة','aqx-calculator'],['🏦','حاسبة القروض','loan-calculator-aqx'],['🐷','مخطط الادخار','savings-planner-aqx'],['🎂','حاسبة العمر','age-calculator-aqx'],['🌙','حاسبة الزكاة','zakat-calculator-aqx'],['₿','العملات الرقمية','cryptocurrency-market-aqx'],['🥇','أسعار الذهب','gold-prices-today-aqx'],['💱','محول العملات','currency-converter-aqx']].map(([i,t,s])=>[i,t,B+s+'.html']);
+links.push(['⚙️','محول المعادن','https://alqurmanix.com/metals-price.html']);
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+
+let ac;
+function sound(cloud){try{ac=ac||new AudioContext();ac.resume();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.2);g.gain.exponentialRampToValueAtTime(.001,t+1.1);
+ if(cloud){const s=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*1.2,ac.sampleRate),d=buf.getChannelData(0),fl=ac.createBiquadFilter();for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;s.buffer=buf;fl.type='bandpass';fl.frequency.setValueAtTime(300,t);fl.frequency.exponentialRampToValueAtTime(3000,t+1);s.connect(fl).connect(g);s.start()}
+ else[1,1.5,2.02].forEach(m=>{const o=ac.createOscillator();o.frequency.setValueAtTime(90*m,t);o.frequency.exponentialRampToValueAtTime(900*m,t+1);o.connect(g);o.start();o.stop(t+1.1)})}catch(e){}}
+function travel(e){e.preventDefault();const a=e.currentTarget;$('go').textContent=a.textContent;$('gate').classList.add('on');sound();setTimeout(()=>location.assign(a.href),1350)}
+links.forEach(([i,t,u])=>{const a=el('a',i+' '+t,$('nav'));a.href=u;a.onclick=travel});
+addEventListener('pageshow',()=>$('gate').classList.remove('on'));
+
+const menu=o=>{document.body.classList.toggle('open',o);(o?$('x'):$('menuBtn')).focus()};
+$('menuBtn').onclick=()=>menu(true);$('x').onclick=$('shade').onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))menu(false)});
+
+const norm=s=>s.trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+$('q').oninput=()=>{const q=norm($('q').value),u=$('sug');u.textContent='';if(!q)return;
+ const m=links.filter(l=>norm(l[1]).includes(q));m.forEach(l=>{const li=el('li',l[0]+' '+l[1],u);li.tabIndex=0;li.href=l[2];li.onclick=travel;li.onkeydown=e=>{if(e.key==='Enter')travel(e)}});if(!m.length)el('li','لا توجد أداة بهذا الاسم',u)};
+
+let text='';
+function calc(){const p=n('price'),o=Math.min(100,n('off')),x=Math.min(100,n('extra')),q=n('qty')||1,c=$('cur').value;
+ const base=p*q,net=base*(1-o/100)*(1-x/100),total=net*(1+n('tax')/100),saved=base-net,real=base?saved/base*100:0;
+ $('final').textContent=f(total)+' '+c;$('ring').style.setProperty('--x',real);
+ let s=`وفّرت ${f(saved)} ${c} (خصم فعلي ${f(real)}%)`;
+ if(n('budget'))s+=total<=n('budget')?` ✅ ضمن ميزانيتك ويتبقى ${f(n('budget')-total)}`:` ⚠️ فوق ميزانيتك بمقدار ${f(total-n('budget'))}`;
+ $('info').textContent=s;text=`حاسبة الخصم AQX\nالسعر: ${f(base)} ${c}\nتدفع: ${f(total)} ${c}\nوفّرت: ${f(saved)} ${c} (${f(real)}%)`;
+ $('rate').textContent=n('a')&&$('b').value!==''?'الخصم: '+f((n('a')-n('b'))/n('a')*100)+'%':'';
+ $('orig').textContent=$('after').value!==''&&n('pc')<100?'الأصلي: '+f(n('after')/(1-n('pc')/100)):'';
+ const t=n('buy')+n('free');$('bogo').textContent=t?'يعادل خصم '+f(n('free')/t*100)+'% على كل قطعة':''}
+document.querySelector('main').addEventListener('input',e=>{if(e.target.id==='range')$('off').value=$('range').value;if(e.target.id==='off')$('range').value=$('off').value;calc()});
+[5,10,25,50,70].forEach(v=>el('button',v+'%',$('chips')).onclick=()=>{$('off').value=$('range').value=v;calc()});
+
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)};
+const copy=()=>navigator.clipboard.writeText(text).then(()=>toast('تم النسخ ✨'),()=>toast('تعذر النسخ'));
+$('copy').onclick=copy;
+$('share').onclick=()=>navigator.share?navigator.share({title:'حاسبة الخصم AQX',text,url:location.href}).catch(()=>{}):copy();
+$('down').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=900;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,900,900);g.addColorStop(0,'#5b2be0');g.addColorStop(1,'#ff3d9a');x.fillStyle=g;x.fillRect(0,0,900,900);x.fillStyle='#fff';x.fillRect(50,50,800,800);x.fillStyle='#24104f';x.textAlign='center';x.direction='rtl';x.font='bold 42px Cairo,Tahoma';text.split('\n').forEach((l,i)=>x.fillText(l,450,260+i*120,740));const a=document.createElement('a');a.download='aqx-discount.png';a.href=c.toDataURL();a.click()};
+const hist=()=>{$('hist').textContent='';store.get('aqxH',[]).forEach(h=>el('li',String(h),$('hist')))};
+$('save').onclick=()=>{store.set('aqxH',[text.split('\n').slice(1).join(' | '),...store.get('aqxH',[])].slice(0,6));hist();toast('تم الحفظ في السجل')};
+$('clear').onclick=()=>{store.set('aqxH',[]);hist()};
+
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const tick=()=>{const d=new Date();$('clock').textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — '+d.toLocaleTimeString('ar-EG')+' ('+tz+')'};
+tick();setInterval(tick,1000);$('year').textContent=new Date().getFullYear();
+
+addEventListener('scroll',()=>$('up').classList.toggle('on',scrollY>300),{passive:true});
+let turn=0;$('up').onclick=()=>{sound(true);$('up').style.rotate=(turn+=360)+'deg';scrollTo({top:0,behavior:'smooth'})};
+// الرجوع للصفحة التي جاء منها الزائر فقط
+$('back').onclick=()=>{sound(true);if(history.length>1)history.back();else if(document.referrer)location.assign(document.referrer);else toast('لا توجد صفحة سابقة: فتحت الحاسبة مباشرة')};
+
+// عداد الزيارات مرتبط بسجل الصفحة داخل قاعدة AQX-Global-Core
+(async()=>{
+ const endpoint='https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-discount-visitors';
+ const makeId=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
+ const getId=(key,storage)=>{try{let value=storage.getItem(key);if(!value){value=makeId();storage.setItem(key,value)}return value}catch(e){return makeId()}};
+ const visitorId=getId('aqx_discount_visitor_v1',localStorage);
+ const sessionId=getId('aqx_discount_session_v1',sessionStorage);
+ const number=$('visits'),status=$('visitorStatus');
+ const showCount=value=>{number.textContent=Number(value||0).toLocaleString('en-US')};
+ async function refresh(){
+  try{const response=await fetch(endpoint,{method:'GET',mode:'cors',cache:'no-store'});if(!response.ok)throw new Error('counter_read_failed');const data=await response.json();showCount(data.total);status.textContent='مباشر · آخر مزامنة '+new Date().toLocaleTimeString('ar-EG')}
+  catch(e){status.textContent='تعذر الاتصال مؤقتاً'}
+ }
+ try{
+  await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor_id:visitorId,session_id:sessionId}),keepalive:true});
+ }catch(e){}
+ await refresh();
+ setInterval(refresh,15000);
+})();
+
+function popup(){let seen;try{seen=sessionStorage.getItem('aqxAd');sessionStorage.setItem('aqxAd','1')}catch(e){}if(seen)return;
+ const p=$('pop'),rest=document.querySelectorAll('main,footer,aside,#menuBtn,.fab');menu(false);p.style.display='grid';rest.forEach(e=>e.inert=true);p.firstChild.focus();
+ setTimeout(()=>{p.style.display='none';rest.forEach(e=>e.inert=false)},10000)}
+setTimeout(popup,4000);
+setTimeout(()=>toast('📣 مساحتك الإعلانية هنا: أعلن لدينا'),18000);
+calc();hist();
+</script>
+</body>
+</html>
