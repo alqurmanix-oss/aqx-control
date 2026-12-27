@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#5b2be0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob: https:;frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://googleads.g.doubleclick.net;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob: https:;frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com;connect-src https://xzwbfnkwvxqgwctlfyvw.supabase.co https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com;base-uri 'none';form-action 'none'">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="حاسبة الخصم AQX">
 <meta property="og:description" content="اعرف توفيرك الحقيقي قبل ما تدفع.">
@@ -61,10 +61,10 @@ nav a:hover{transform:translateX(-6px) scale(1.03);box-shadow:0 8px 26px #ff3d9a
 @keyframes jump{0%{transform:translate(40vw,-30vh) scale(.2)}55%{transform:none}100%{transform:scale(0) rotate(720deg)}}
 .ad{text-align:center;border:3px dashed var(--g);background:linear-gradient(120deg,#fff6d5,#ffe3f2,#e0f7ff)}
 /* لا تُحجز أي مساحة لإعلان أدسنس إلا بعد تأكيد ظهوره */
-.adsense-slot{display:none;width:100%;max-width:100%;min-height:0;margin:0 auto;overflow:hidden;text-align:center;contain:layout style}
-.adsense-slot.is-filled{display:block;margin:4px auto 8px}
+.adsense-slot{visibility:hidden;width:100%;height:0;max-width:100%;min-height:0;margin:0 auto;overflow:hidden;text-align:center;contain:layout style}
+.adsense-slot.is-filled{visibility:visible;height:auto;overflow:visible;margin:4px auto 8px}
 .adsense-slot ins.adsbygoogle{display:block;width:100%;min-height:0}
-.adsense-slot[data-ad-state="unfilled"]{display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important}
+.adsense-slot[data-ad-state="unfilled"]{visibility:hidden!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important;overflow:hidden!important}
 @media(min-width:700px){.adsense-slot{max-width:970px}}
 .ad strong{display:block;font-size:1.7rem;font-weight:900;color:var(--v)}
 #pop{position:fixed;inset:0;z-index:50;background:#3b1b7acc;display:none;place-items:center;padding:20px}
