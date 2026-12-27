@@ -70,6 +70,15 @@ nav a:hover{transform:translateX(-6px) scale(1.03);box-shadow:0 8px 26px #ff3d9a
 #up{left:14px;scale:0;transition:scale .3s,rotate .8s}#up.on{scale:1}#back{right:14px}
 details{border-bottom:1px solid #e4d8ff;padding:8px 0}summary{font-weight:700;cursor:pointer}
 footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0,#eadcff)}
+.visitor-hall{width:min(100%,520px);margin:24px auto 20px;padding:17px 19px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px 13px;text-align:right;background:linear-gradient(135deg,#fff,#f8f5ff);border:1px solid #e6ddf7;border-radius:19px;box-shadow:0 12px 35px #4c328512}
+.visitor-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#f4e8ff,#e5d5ff);color:#7040a8;font-size:25px}
+.visitor-copy strong{display:block;color:#30234a;font-size:15px;margin-bottom:5px}
+.visitor-copy span{display:block;color:#817792;font-size:11px}
+.visitor-number{direction:ltr;text-align:left;font-size:clamp(22px,5vw,29px);font-weight:900;color:#7040a8;font-variant-numeric:tabular-nums}
+.visitor-live{grid-column:2/4;display:flex;align-items:center;gap:7px;color:#817792;font-size:10px}
+.visitor-live i{width:7px;height:7px;border-radius:50%;background:#19ad75;box-shadow:0 0 0 4px #19ad7518;animation:pulseLive 1.8s infinite}
+@keyframes pulseLive{50%{box-shadow:0 0 0 7px #19ad7508;opacity:.65}}
+@media(max-width:420px){.visitor-hall{padding:14px;gap:7px 10px}.visitor-copy span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.bar i{animation-duration:10s!important}}
 </style>
 </head>
@@ -121,7 +130,12 @@ footer{text-align:center;padding:30px 14px 90px;background:linear-gradient(#fff0
   <details><summary>هل خصم 50% ثم 20% يساوي 70%؟</summary>لا، يساوي 60%، لأن الخصم الثاني يُحسب على السعر المخفض.</details>
  </section>
 </main>
-<footer><div class="logo">AQX</div><p><b>وفّر بذكاء، واشترِ بثقة.</b></p><p>زوار الصفحة (تجريبي): <b id="visits">0</b></p><p>© <span id="year"></span> AQX</p></footer>
+<footer><div class="logo">AQX</div><p><b>وفّر بذكاء، واشترِ بثقة.</b></p><section class="visitor-hall" aria-label="إحصائيات زوار الصفحة">
+ <div class="visitor-icon" aria-hidden="true">◉</div>
+ <div class="visitor-copy"><strong>نبض الحضور</strong><span>إجمالي زيارات حاسبة الخصم</span></div>
+ <div class="visitor-number" id="visits" aria-live="polite">جارٍ الاتصال…</div>
+ <div class="visitor-live"><i></i><span id="visitorStatus">مزامنة مباشرة</span></div>
+</section><p>© <span id="year"></span> AQX</p></footer>
 
 <button class="fab" id="up" aria-label="للأعلى">↑</button>
 <button class="fab" id="back" aria-label="رجوع للصفحة السابقة">↩</button>
@@ -186,7 +200,25 @@ let turn=0;$('up').onclick=()=>{sound(true);$('up').style.rotate=(turn+=360)+'de
 // الرجوع للصفحة التي جاء منها الزائر فقط
 $('back').onclick=()=>{sound(true);if(history.length>1)history.back();else if(document.referrer)location.assign(document.referrer);else toast('لا توجد صفحة سابقة: فتحت الحاسبة مباشرة')};
 
-const v=store.get('aqxV',0)+1;store.set('aqxV',v);$('visits').textContent=f(v); // اربطه بقاعدة البيانات لاحقاً
+// عداد الزيارات مرتبط بسجل الصفحة داخل قاعدة AQX-Global-Core
+(async()=>{
+ const endpoint='https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-discount-visitors';
+ const makeId=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
+ const getId=(key,storage)=>{try{let value=storage.getItem(key);if(!value){value=makeId();storage.setItem(key,value)}return value}catch(e){return makeId()}};
+ const visitorId=getId('aqx_discount_visitor_v1',localStorage);
+ const sessionId=getId('aqx_discount_session_v1',sessionStorage);
+ const number=$('visits'),status=$('visitorStatus');
+ const showCount=value=>{number.textContent=Number(value||0).toLocaleString('en-US')};
+ async function refresh(){
+  try{const response=await fetch(endpoint,{method:'GET',mode:'cors',cache:'no-store'});if(!response.ok)throw new Error('counter_read_failed');const data=await response.json();showCount(data.total);status.textContent='مباشر · آخر مزامنة '+new Date().toLocaleTimeString('ar-EG')}
+  catch(e){status.textContent='تعذر الاتصال مؤقتاً'}
+ }
+ try{
+  await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor_id:visitorId,session_id:sessionId}),keepalive:true});
+ }catch(e){}
+ await refresh();
+ setInterval(refresh,15000);
+})();
 
 function popup(){let seen;try{seen=sessionStorage.getItem('aqxAd');sessionStorage.setItem('aqxAd','1')}catch(e){}if(seen)return;
  const p=$('pop'),rest=document.querySelectorAll('main,footer,aside,#menuBtn,.fab');menu(false);p.style.display='grid';rest.forEach(e=>e.inert=true);p.firstChild.focus();
