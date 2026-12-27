@@ -455,6 +455,10 @@ async function runOne() {
                 if (existingPostError || !existingPost) continue;
                 postId = existingPost.id;
               }
+              const {error: classifyPostError} = await db.from("urls").update({
+                page_type:"article",page_role:"content",classification_source:"blogger_label_feed",is_displayable:true
+              }).eq("id",postId);
+              if (classifyPostError) console.warn("Blogger feed article classification failed",classifyPostError.message);
               const itemTitle = cleanXmlText(itemXml.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
               const {error: relationError} = await db.from("url_relationships").upsert({
                 source_url_id:urlId,target_url_id:postId,relation_type:"category_member",anchor_text:itemTitle || label
