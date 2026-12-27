@@ -239,12 +239,16 @@ $('back').onclick=()=>{sound(true);if(history.length>1)history.back();else if(do
  const endpoint='https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-discount-visitors';
  const number=$('visits'),status=$('visitorStatus');
  const showCount=value=>{number.textContent=Number(value||0).toLocaleString('en-US')};
+ let reading=false;
  async function refresh(){
+  if(reading)return;
+  reading=true;
   try{const response=await fetch(endpoint,{method:'GET',mode:'cors',cache:'no-store'});if(!response.ok)throw new Error('counter_read_failed');const data=await response.json();showCount(data.total);status.textContent='مباشر · آخر مزامنة '+new Date().toLocaleTimeString('ar-EG')}
   catch(e){status.textContent='تعذر الاتصال مؤقتاً'}
+  finally{reading=false}
  }
  await refresh();
- setInterval(refresh,15000);
+ setInterval(refresh,1000);
 })();
 
 // تفعيل وحدات أدسنس ومراقبة حالتها: المساحة لا تظهر إلا عند وجود إعلان فعلي.
