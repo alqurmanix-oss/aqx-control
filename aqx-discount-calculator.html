@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="حاسبة خصم AQX — احسب قيمة الخصم والسعر النهائي والتوفير بسهولة.">
+  <title>حاسبة الخصم | AQX</title>
+  <style>
+    :root{--ink:#172033;--muted:#718096;--gold:#b58a2a;--gold2:#e6c66f;--line:#e7eaf0;--surface:#fff;--bg:#f5f7fb;--green:#16865d;--shadow:0 18px 55px rgba(26,39,68,.09)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0%,#fff8e8 0,transparent 32%),var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;padding:28px 16px 40px}
+    .wrap{width:min(100%,760px);margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px}
+    .mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f8e8b5,#b58a2a);display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;box-shadow:0 7px 18px #b58a2a35}
+    .brand strong{display:block;font-size:17px;letter-spacing:1px}
+    .brand small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+    .tag{border:1px solid #eadcb8;background:#fffaf0;color:#8b6b24;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+    .hero{text-align:center;margin:25px 0 24px}
+    .hero .symbol{font-size:30px;margin-bottom:7px}
+    h1{font-size:clamp(25px,5vw,34px);margin:0 0 9px;letter-spacing:-.7px}
+    .sub{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);overflow:hidden}
+    .panel-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .panel-head h2{font-size:16px;margin:0}
+    .panel-head span{font-size:12px;color:var(--muted)}
+    .content{padding:24px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:9px}
+    .input-wrap{position:relative}
+    input,select{width:100%;height:51px;border:1px solid #dfe4ed;border-radius:13px;background:#fff;padding:0 14px;color:var(--ink);font:inherit;font-size:16px;outline:none;transition:.2s}
+    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4af3720}
+    input[type=number]{direction:ltr;text-align:right}
+    .hint{font-size:11px;color:var(--muted);margin-top:7px}
+    .discount-row{display:flex;align-items:center;gap:12px}
+    .discount-row input{flex:1}
+    .percent{font-weight:800;color:var(--gold);font-size:18px;min-width:50px;text-align:center}
+    input[type=range]{height:6px;padding:0;margin-top:16px;accent-color:var(--gold);cursor:pointer}
+    .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .preset{border:1px solid #e8dfc9;background:#fffaf0;color:#86651e;padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+    .preset:hover{background:#f7edcf}
+    .result{margin-top:24px;border-radius:19px;background:linear-gradient(135deg,#19253b,#263b5a);color:white;padding:22px;position:relative;overflow:hidden}
+    .result:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff12;border-radius:50%;left:-55px;top:-100px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05}
+    .result-label{color:#d8dfeb;font-size:13px;position:relative;z-index:1}
+    .final-price{font-size:clamp(32px,7vw,46px);font-weight:900;letter-spacing:-1px;margin:8px 0 17px;direction:ltr;text-align:right;position:relative;z-index:1}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+    .stat{background:#ffffff12;border:1px solid #ffffff18;border-radius:13px;padding:13px}
+    .stat small{display:block;color:#c4cede;font-size:11px;margin-bottom:7px}
+    .stat strong{font-size:17px;direction:ltr;display:block;text-align:right}
+    .saved{color:#8ce0b9!important}
+    .actions{display:flex;gap:10px;margin-top:17px}
+    button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 17px;font-weight:700}
+    .primary{background:linear-gradient(135deg,#d9b85d,#ad8124);color:#fff;flex:1;box-shadow:0 7px 15px #b58a2a25}
+    .secondary{background:#f1f3f7;color:#354156}
+    .foot{text-align:center;color:#9aa3b2;font-size:11px;margin-top:20px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#172033;color:white;padding:11px 18px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:560px){body{padding:18px 12px 30px}.fields{grid-template-columns:1fr;gap:15px}.content{padding:18px}.panel-head{padding:17px 18px}.top{margin-bottom:12px}.tag{font-size:10px}.actions button{padding:12px 10px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="mark">AQX</div><div><strong>القرماني X</strong><small>أدوات ذكية لحسابات أدق</small></div></div>
+      <div class="tag">أداة مجانية</div>
+    </header>
+    <section class="hero">
+      <div class="symbol">％</div>
+      <h1>حاسبة الخصم</h1>
+      <p class="sub">اعرف السعر بعد الخصم وقيمة التوفير في ثوانٍ.</p>
+    </section>
+    <section class="panel" aria-label="حاسبة الخصم">
+      <div class="panel-head"><h2>أدخل تفاصيل السعر</h2><span>النتيجة تتحدث تلقائياً</span></div>
+      <div class="content">
+        <div class="fields">
+          <div>
+            <label for="price">السعر الأصلي</label>
+            <div class="input-wrap"><input id="price" type="number" min="0" step="0.01" value="1000" inputmode="decimal" placeholder="مثال: 1000"></div>
+            <div class="hint">أدخل السعر قبل الخصم</div>
+          </div>
+          <div>
+            <label for="currency">العملة</label>
+            <select id="currency">
+              <option value="EGP">جنيه مصري (EGP)</option>
+              <option value="SAR">ريال سعودي (SAR)</option>
+              <option value="AED">درهم إماراتي (AED)</option>
+              <option value="USD">دولار أمريكي (USD)</option>
+              <option value="EUR">يورو (EUR)</option>
+              <option value="GBP">جنيه إسترليني (GBP)</option>
+            </select>
+            <div class="hint">اختر عملة عرض النتائج</div>
+          </div>
+          <div>
+            <label for="discount">نسبة الخصم</label>
+            <div class="discount-row"><input id="discount" type="number" min="0" max="100" step="0.1" value="20" inputmode="decimal"><span class="percent" id="percentLabel">20%</span></div>
+            <input id="range" type="range" min="0" max="100" step="1" value="20" aria-label="تحريك نسبة الخصم">
+            <div class="presets">
+              <button class="preset" type="button" data-value="5">5%</button>
+              <button class="preset" type="button" data-value="10">10%</button>
+              <button class="preset" type="button" data-value="15">15%</button>
+              <button class="preset" type="button" data-value="20">20%</button>
+              <button class="preset" type="button" data-value="25">25%</button>
+              <button class="preset" type="button" data-value="50">50%</button>
+            </div>
+          </div>
+          <div>
+            <label for="quantity">الكمية</label>
+            <input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <div class="hint">لحساب إجمالي أكثر من قطعة</div>
+          </div>
+        </div>
+        <section class="result" aria-live="polite">
+          <div class="result-label">السعر النهائي بعد الخصم</div>
+          <div class="final-price" id="finalPrice">800.00 EGP</div>
+          <div class="stats">
+            <div class="stat"><small>قيمة التوفير</small><strong class="saved" id="saving">200.00 EGP</strong></div>
+            <div class="stat"><small>الإجمالي قبل الخصم</small><strong id="beforeTotal">1,000.00 EGP</strong></div>
+            <div class="stat"><small>سعر القطعة بعد الخصم</small><strong id="unitPrice">800.00 EGP</strong></div>
+            <div class="stat"><small>عدد القطع</small><strong id="qtyResult">1</strong></div>
+          </div>
+        </section>
+        <div class="actions">
+          <button class="primary" id="copyBtn" type="button">نسخ ملخص الحساب</button>
+          <button class="secondary" id="resetBtn" type="button">إعادة ضبط</button>
+        </div>
+      </div>
+    </section>
+    <footer class="foot">AQX · نقود الرؤية. نصنع التأثير.</footer>
+  </main>
+  <div class="toast" id="toast" role="status">تم نسخ ملخص الحساب</div>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const price = $('price'), discount = $('discount'), range = $('range'), quantity = $('quantity'), currency = $('currency');
+      let summary = '';
+      const number = value => Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      function money(value){return number(value)+' '+currency.value;}
+      function calculate(){
+        let p = Math.max(0,Number(price.value)||0);
+        let d = Math.min(100,Math.max(0,Number(discount.value)||0));
+        let q = Math.max(1,Math.floor(Number(quantity.value)||1));
+        discount.value = d; range.value = d; $('percentLabel').textContent = d+'%';
+        const unit = p*(1-d/100), savedUnit=p-unit, total=unit*q, saved=savedUnit*q, before=p*q;
+        $('finalPrice').textContent=money(total);
+        $('saving').textContent=money(saved);
+        $('beforeTotal').textContent=money(before);
+        $('unitPrice').textContent=money(unit);
+        $('qtyResult').textContent=q.toLocaleString('en-US');
+        summary='ملخص حاسبة الخصم AQX\nالسعر الأصلي للقطعة: '+money(p)+'\nنسبة الخصم: '+d+'%\nالكمية: '+q+'\nالإجمالي قبل الخصم: '+money(before)+'\nقيمة التوفير: '+money(saved)+'\nالسعر النهائي: '+money(total);
+      }
+      [price,discount,quantity,currency].forEach(el=>el.addEventListener('input',calculate));
+      range.addEventListener('input',()=>{discount.value=range.value;calculate()});
+      document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{discount.value=btn.dataset.value;calculate()}));
+      $('resetBtn').addEventListener('click',()=>{price.value=1000;discount.value=20;quantity.value=1;currency.value='EGP';calculate()});
+      $('copyBtn').addEventListener('click',async()=>{
+        try{await navigator.clipboard.writeText(summary);showToast('تم نسخ ملخص الحساب')}
+        catch(e){const area=document.createElement('textarea');area.value=summary;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();showToast('تم نسخ ملخص الحساب')}
+      });
+      let toastTimer;
+      function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+      calculate();
+    })();
+  </script>
+</body>
+</html>
