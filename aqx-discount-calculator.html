@@ -52,7 +52,7 @@ input[type=range]{padding:0;accent-color:var(--p)}
 .water:after{border-radius:39%;background:#5b2be033;animation-duration:9s}
 .water input{position:relative;z-index:1;background:transparent;border:0;margin:0;text-align:center;font-weight:700}
 .snake{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:hue 4s linear infinite}
-#sug{list-style:none}#sug li{padding:8px;background:#fff;border-radius:10px;margin-bottom:4px;cursor:pointer;font-weight:700}
+#sug{list-style:none;display:grid;gap:9px;margin-top:10px}#sug li{list-style:none;padding:12px 13px;background:linear-gradient(135deg,#fff,#f7f0ff 58%,#eefbff);border:1px solid #e6d8ff;border-radius:17px;margin:0;cursor:pointer;font-weight:700;box-shadow:0 8px 22px #5b2be018;transition:transform .2s,box-shadow .2s}#sug li:hover{transform:translateY(-2px);box-shadow:0 12px 26px #5b2be033}#sug li .sug-title{display:flex;align-items:center;gap:8px;color:#35156f;font-size:.94rem}#sug li .sug-desc{display:block;margin:5px 0 0 27px;color:#786b91;font-size:.75rem;font-weight:400;line-height:1.6}#sug li .sug-meta{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 0 27px}#sug li .sug-meta span{font-size:.65rem;padding:2px 7px;border-radius:20px;background:#eee5ff;color:#6940a4}
 nav a{display:flex;align-items:center;gap:10px;margin:9px 0;padding:11px 14px;border-radius:18px;background:#fffc;color:var(--t);text-decoration:none;font-weight:700;border:2px solid #fff;box-shadow:0 6px 16px #5b2be022;transition:.3s}
 nav a:hover{transform:translateX(-6px) scale(1.03);box-shadow:0 8px 26px #ff3d9a66}
 .gate{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:radial-gradient(#fff,#d9c6ff 40%,#5b2be0)}
@@ -200,8 +200,44 @@ $('menuBtn').onclick=()=>menu(true);$('x').onclick=$('shade').onclick=()=>menu(f
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))menu(false)});
 
 const norm=s=>s.trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-$('q').oninput=()=>{const q=norm($('q').value),u=$('sug');u.textContent='';if(!q)return;
- const m=links.filter(l=>norm(l[1]).includes(q));m.forEach(l=>{const li=el('li',l[0]+' '+l[1],u);li.tabIndex=0;li.href=l[2];li.onclick=travel;li.onkeydown=e=>{if(e.key==='Enter')travel(e)}});if(!m.length)el('li','لا توجد أداة بهذا الاسم',u)};
+const searchEndpoint='https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-discount-search';
+let searchTimer=0,searchController=null;
+function renderSearchResults(rows){
+ const list=$('sug');list.textContent='';
+ if(!rows.length){el('li','لا توجد نتائج مطابقة في قاعدة الروابط والزحف',list);return}
+ rows.forEach(row=>{
+  const li=el('li','',list);li.tabIndex=0;li.setAttribute('role','link');li.href=row.url;li.onclick=travel;
+  li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();travel(e)}};
+  const heading=el('span','',li);heading.className='sug-title';
+  el('span','✦',heading);el('span',row.title||'صفحة AQX',heading);
+  if(row.description){const desc=el('span',row.description,li);desc.className='sug-desc'}
+  const meta=el('span','',li);meta.className='sug-meta';
+  const typeLabels={article:'مقال',page:'صفحة',category:'تصنيف',post:'مقال',tool:'أداة'};
+  el('span',typeLabels[row.page_type]||'رابط مفهرس',meta);
+  if(row.crawl_status)el('span',row.crawl_status==='fetched'?'تم الزحف':row.crawl_status==='failed'?'تعثر الزحف':'قيد الفهرسة',meta);
+ });
+}
+$('q').addEventListener('input',()=>{
+ const term=$('q').value.trim(),list=$('sug');
+ clearTimeout(searchTimer);
+ if(searchController){searchController.abort();searchController=null}
+ list.textContent='';
+ if(!term)return;
+ const loading=el('li','جارٍ البحث في قاعدة AQX…',list);
+ searchTimer=setTimeout(async()=>{
+  searchController=new AbortController();
+  try{
+   const response=await fetch(searchEndpoint+'?q='+encodeURIComponent(term),{method:'GET',mode:'cors',cache:'no-store',signal:searchController.signal});
+   if(!response.ok)throw new Error('search_failed');
+   const payload=await response.json();
+   if($('q').value.trim()===term)renderSearchResults(Array.isArray(payload.results)?payload.results:[]);
+  }catch(error){
+   if(error.name!=='AbortError'&&$('q').value.trim()===term){
+    list.textContent='';el('li','تعذر الاتصال بقاعدة الروابط حالياً، حاول مرة أخرى',list);
+   }
+  }
+ },140);
+});
 
 let text='';
 function calc(){const p=n('price'),o=Math.min(100,n('off')),x=Math.min(100,n('extra')),q=n('qty')||1,c=$('cur').value;
