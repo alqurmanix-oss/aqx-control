@@ -186,11 +186,10 @@ function validExternalTag(ad: any): boolean {
   if (code.length < 10 || !/<(?:script|iframe)\b/i.test(code)) return false;
   if (/<\s*(?:object|embed|base|meta)\b/i.test(code)) return false;
   if (/(?:javascript|vbscript|data)\s*:/i.test(code)) return false;
-  if (/\bon[a-z]+\s*=/i.test(code)) return false;
   const attrs = code.match(/\b(?:src|href|action|formaction)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi) || [];
   for (const attr of attrs) {
     const value = attr.replace(/^[^=]+=\s*/, "").replace(/^["']|["']$/g, "").trim();
-    if (!value || (!value.startsWith("https://") && !value.startsWith("//") && !value.startsWith("#"))) return false;
+    if (!value || (!value.startsWith("https://") && !value.startsWith("//") && !value.startsWith("#") && !value.startsWith("/") && !value.startsWith("./") && !value.startsWith("../"))) return false;
   }
   return true;
 }
