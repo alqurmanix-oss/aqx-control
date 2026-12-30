@@ -268,7 +268,14 @@
         SERVER_CONFIGURATION_MISSING: "إعداد الاتصال الآمن غير مكتمل على الخادم.",
         INVALID_DATE_RANGE: "راجع نطاق التاريخ المحدد."
       };
-      throw new Error(messages[result.error] || result.error || "تعذر تحميل إحصائيات OnClickA.");
+      const detail = result.details ?? result.responsePreview ?? result.detail ?? null;
+      const diagnostic = [
+        messages[result.error] || result.error || "تعذر تحميل إحصائيات OnClickA.",
+        result.upstreamStatus ? "رمز استجابة OnClickA: " + result.upstreamStatus : "",
+        detail ? "تفاصيل الاستجابة: " + JSON.stringify(detail).slice(0, 900) : "",
+        result.status ? "رمز قاعدة البيانات: " + result.status : ""
+      ].filter(Boolean).join(" · ");
+      throw new Error(diagnostic);
     }
     return result;
   }
