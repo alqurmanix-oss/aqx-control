@@ -331,6 +331,33 @@
   $("onclicka-date2").value = isoDay(0);
   $("onclicka-sync").addEventListener("click", syncOnclicka);
   $("onclicka-refresh").addEventListener("click", loadOnclickaStats);
+  async function loadOnclickaSpots() {
+    const button = $("onclicka-spots");
+    const panel = $("onclicka-spots-panel");
+    $("onclicka-error").hidden = true;
+    button.disabled = true;
+    button.textContent = "جارٍ جلب المساحات…";
+    try {
+      const result = await onclickaRequest("spots");
+      const data = result.data;
+      const list = Array.isArray(data) ? data :
+        (Array.isArray(data?.data) ? data.data :
+        (Array.isArray(data?.spots) ? data.spots :
+        (Array.isArray(data?.results) ? data.results : null)));
+      $("onclicka-spots-count").textContent = list ? list.length + " مساحة" : "استجابة الحساب";
+      $("onclicka-spots-data").textContent = JSON.stringify(data, null, 2);
+      panel.hidden = false;
+      $("onclicka-status").textContent = "تم الاتصال بمساحات OnClickA · HTTP " + result.upstreamStatus;
+    } catch (e) {
+      $("onclicka-error").textContent = e.message;
+      $("onclicka-error").hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = "جلب المساحات الإعلانية";
+    }
+  }
+  $("onclicka-spots").addEventListener("click", loadOnclickaSpots);
+
   async function load() {
     if (state.busy) return;
     state.busy = true; $("refresh").disabled = true; $("refresh").textContent = "جارٍ التحديث…";
