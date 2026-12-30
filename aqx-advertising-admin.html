@@ -114,7 +114,9 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
         <label style="font-size:12px">إلى <input id="onclicka-date2" type="date" style="padding:8px;border:1px solid #e2e6ef;border-radius:9px"></label>
         <button class="refresh" id="onclicka-sync" type="button">مزامنة الآن</button>
         <button class="refresh" id="onclicka-refresh" type="button">عرض المحفوظ</button>
+        <button class="refresh" id="onclicka-spots" type="button">جلب المساحات الإعلانية</button>
       </div>
+      <div id="onclicka-spots-panel" class="report-panel" style="margin:14px 0;padding:14px" hidden><div class="queue-head"><h3>مساحات OnClickA الإعلانية</h3><small id="onclicka-spots-count"></small></div><pre id="onclicka-spots-data" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font:12px/1.7 ui-monospace,monospace;background:#f7f8fc;padding:12px;border-radius:10px"></pre></div>
       <p id="onclicka-error" class="error" hidden role="alert"></p>
       <div class="stats-grid">
         <article class="stats-card"><small>مرات الظهور</small><strong id="onclicka-impressions">—</strong></article>
@@ -143,7 +145,7 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
     <div class="queue-head" id="creative-review" style="margin-top:28px"><h2>المواد الإعلانية المنتظرة <span class="muted" id="creative-count">0</span></h2></div>
     <div class="queue-grid" id="creative-queue"><div class="empty">جارٍ تحميل المواد…</div></div>
   </section>
-  <script src="aqx-advertising-admin.js?v=20261230-onclicka-diagnostics-2"></script></main>
+  <script src="aqx-advertising-admin.js?v=20261230-user-spots-1"></script></main>
   </div>
 </div>
 <script>
