@@ -77,7 +77,6 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
     <nav class="sidebar-nav">
       <a class="active" href="#top"><span class="nav-dot"></span>الرئيسية</a>
       <a href="#placement-stats"><span class="nav-dot"></span>إحصائيات الإعلانات</a>
-      <a href="#onclicka-stats"><span class="nav-dot"></span>إحصائيات OnClickA</a>
       <a href="#campaign-review"><span class="nav-dot"></span>مراجعة الحملات</a>
       <a href="#creative-review"><span class="nav-dot"></span>مراجعة المواد الإعلانية</a>
       <a href="aqx-favorites-ad-space.html"><span class="nav-dot"></span>مساحة المفضلة</a>
@@ -107,25 +106,6 @@ main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,52px)}.eyebrow{fon
       <article class="stats-card"><small>قيمة الفوترة بالدولار</small><strong id="stat-spend">0.00 USD</strong></article>
       <article class="stats-card"><small>أحداث مستبعدة من الفوترة</small><strong id="stat-excluded">0</strong></article>
     </div>
-    <section class="report-panel" id="onclicka-stats" style="margin:18px 0;padding:18px">
-      <div class="queue-head"><div><h2>إحصائيات شبكة OnClickA</h2><small id="onclicka-status">بيانات الشركة — تتطلب جلسة إدارة صالحة</small></div></div>
-      <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-        <label style="font-size:12px">من <input id="onclicka-date1" type="date" style="padding:8px;border:1px solid #e2e6ef;border-radius:9px"></label>
-        <label style="font-size:12px">إلى <input id="onclicka-date2" type="date" style="padding:8px;border:1px solid #e2e6ef;border-radius:9px"></label>
-        <button class="refresh" id="onclicka-sync" type="button">مزامنة الآن</button>
-        <button class="refresh" id="onclicka-refresh" type="button">عرض المحفوظ</button>
-        <button class="refresh" id="onclicka-spots" type="button">جلب المساحات الإعلانية</button>
-      </div>
-      <div id="onclicka-spots-panel" class="report-panel" style="margin:14px 0;padding:14px" hidden><div class="queue-head"><h3>مساحات OnClickA الإعلانية</h3><small id="onclicka-spots-count"></small></div><pre id="onclicka-spots-data" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font:12px/1.7 ui-monospace,monospace;background:#f7f8fc;padding:12px;border-radius:10px"></pre></div>
-      <p id="onclicka-error" class="error" hidden role="alert"></p>
-      <div class="stats-grid">
-        <article class="stats-card"><small>مرات الظهور</small><strong id="onclicka-impressions">—</strong></article>
-        <article class="stats-card"><small>النقرات</small><strong id="onclicka-clicks">—</strong></article>
-        <article class="stats-card"><small>العائد</small><strong id="onclicka-money">—</strong></article>
-        <article class="stats-card"><small>السجلات المحفوظة</small><strong id="onclicka-count">—</strong></article>
-      </div>
-      <div class="table-scroll"><table class="report-table"><thead><tr><th>التاريخ</th><th>الظهور</th><th>النقرات</th><th>العائد</th></tr></thead><tbody id="onclicka-days"><tr><td colspan="4">اضغط «عرض المحفوظ» أو «مزامنة الآن».</td></tr></tbody></table></div>
-    </section>
     <div class="report-grid">
       <section class="report-panel"><h3>الأداء اليومي</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>اليوم</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th></tr></thead><tbody id="stats-days"></tbody></table></div></section>
       <section class="report-panel"><h3>الدول</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>الدولة</th><th>الظهور</th><th>المؤهل</th><th>النقرات</th><th>الزوار</th></tr></thead><tbody id="stats-countries"></tbody></table></div></section>
