@@ -248,115 +248,7 @@
       $("stats-refresh").disabled = false;
     }
   }
-  const ONCLICKA_ADMIN_API = "https://waogeijdnbuwylqppthr.supabase.co/functions/v1/aqx-onclicka-admin";
-  function isoDay(offset = 0) { const d = new Date(); d.setUTCDate(d.getUTCDate() + offset); return d.toISOString().slice(0, 10); }
-  async function onclickaRequest(action) {
-    const { data, error } = await window.AQXAdmin.client.auth.getSession();
-    const token = data?.session?.access_token;
-    if (error || !token) throw new Error("انتهت جلسة الإدارة. سجّل الدخول مرة أخرى.");
-    const response = await fetch(ONCLICKA_ADMIN_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
-      body: JSON.stringify({ action, date1: $("onclicka-date1").value, date2: $("onclicka-date2").value }),
-      cache: "no-store", credentials: "omit"
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.success !== true) {
-      const messages = {
-        ADMIN_SESSION_INVALID_OR_FORBIDDEN: "جلسة الإدارة غير صالحة أو لا تملك صلاحية الوصول.",
-        ONCLICKA_REQUEST_FAILED: "رفضت OnClickA طلب الإحصاءات. تحقق من صلاحية الاتصال.",
-        SERVER_CONFIGURATION_MISSING: "إعداد الاتصال الآمن غير مكتمل على الخادم.",
-        INVALID_DATE_RANGE: "راجع نطاق التاريخ المحدد."
-      };
-      const detail = result.details ?? result.responsePreview ?? result.detail ?? null;
-      const diagnostic = [
-        messages[result.error] || result.error || "تعذر تحميل إحصائيات OnClickA.",
-        result.upstreamStatus ? "رمز استجابة OnClickA: " + result.upstreamStatus : "",
-        detail ? "تفاصيل الاستجابة: " + JSON.stringify(detail).slice(0, 900) : "",
-        result.status ? "رمز قاعدة البيانات: " + result.status : ""
-      ].filter(Boolean).join(" · ");
-      throw new Error(diagnostic);
-    }
-    return result;
-  }
-  function renderOnclicka(data) {
-    const totals = data?.totals || {};
-    $("onclicka-impressions").textContent = number(totals.impressions);
-    $("onclicka-clicks").textContent = number(totals.clicks);
-    $("onclicka-money").textContent = money(totals.money);
-    $("onclicka-count").textContent = number(data?.saved ?? data?.count ?? data?.rows?.length ?? 0);
-    const body = $("onclicka-days");
-    body.replaceChildren();
-    const rows = Array.isArray(data?.records) ? data.records :
-      (Array.isArray(data?.rows) ? data.rows.map(x => x.record && typeof x.record === "object" ? { date: x.report_date, ...x.record } : x) : []);
-    if (!rows.length) {
-      const tr = node("tr"); tr.append(node("td", "", "لا توجد بيانات محفوظة في هذا النطاق حتى الآن."));
-      body.append(tr);
-    } else {
-      rows.forEach(r => {
-        const tr = node("tr");
-        tr.append(node("td", "", r.date || r.day || r.report_date || "—"),
-          node("td", "", number(r.impressions)), node("td", "", number(r.clicks)),
-          node("td", "", money(r.money)));
-        body.append(tr);
-      });
-    }
-    $("onclicka-status").textContent = "الفترة: " + data.date1 + " — " + data.date2 + " · المصدر: OnClickA Partners API";
-  }
-  async function loadOnclickaStats() {
-    $("onclicka-error").hidden = true;
-    $("onclicka-refresh").disabled = true;
-    try { renderOnclicka(await onclickaRequest("stats")); }
-    catch (e) { $("onclicka-error").textContent = e.message; $("onclicka-error").hidden = false; }
-    finally { $("onclicka-refresh").disabled = false; }
-  }
-  async function syncOnclicka() {
-    $("onclicka-error").hidden = true;
-    $("onclicka-sync").disabled = true;
-    $("onclicka-sync").textContent = "جارٍ الاتصال…";
-    try {
-      const result = await onclickaRequest("sync");
-      renderOnclicka(result);
-      $("onclicka-status").textContent = "اكتملت المزامنة · " + result.saved + " سجل · " + result.date1 + " — " + result.date2;
-      await loadOnclickaStats();
-    } catch (e) {
-      $("onclicka-error").textContent = e.message;
-      $("onclicka-error").hidden = false;
-    } finally {
-      $("onclicka-sync").disabled = false;
-      $("onclicka-sync").textContent = "مزامنة الآن";
-    }
-  }
-  $("onclicka-date1").value = isoDay(-29);
-  $("onclicka-date2").value = isoDay(0);
-  $("onclicka-sync").addEventListener("click", syncOnclicka);
-  $("onclicka-refresh").addEventListener("click", loadOnclickaStats);
-  async function loadOnclickaSpots() {
-    const button = $("onclicka-spots");
-    const panel = $("onclicka-spots-panel");
-    $("onclicka-error").hidden = true;
-    button.disabled = true;
-    button.textContent = "جارٍ جلب المساحات…";
-    try {
-      const result = await onclickaRequest("spots");
-      const data = result.data;
-      const list = Array.isArray(data) ? data :
-        (Array.isArray(data?.data) ? data.data :
-        (Array.isArray(data?.spots) ? data.spots :
-        (Array.isArray(data?.results) ? data.results : null)));
-      $("onclicka-spots-count").textContent = list ? list.length + " مساحة" : "استجابة الحساب";
-      $("onclicka-spots-data").textContent = JSON.stringify(data, null, 2);
-      panel.hidden = false;
-      $("onclicka-status").textContent = "تم الاتصال بمساحات OnClickA · HTTP " + result.upstreamStatus;
-    } catch (e) {
-      $("onclicka-error").textContent = e.message;
-      $("onclicka-error").hidden = false;
-    } finally {
-      button.disabled = false;
-      button.textContent = "جلب المساحات الإعلانية";
-    }
-  }
-  $("onclicka-spots").addEventListener("click", loadOnclickaSpots);
+
 
   async function load() {
     if (state.busy) return;
@@ -403,6 +295,6 @@
   $("stats-refresh").addEventListener("click", loadStats);
   window.AQXAdvertisingAdminReady = (async () => {
     const ready = await window.AQX_PAGE_SESSION_READY;
-    if (ready) { await load(); await loadOnclickaStats(); }
+    if (ready) { await load(); }
   })();
 })();
